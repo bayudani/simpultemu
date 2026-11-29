@@ -68,7 +68,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
             <a href="https://wa.me/6285113272182" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-xs">
-                <span>Chat WhatsApp (0851-1327-2182)</span>
+                <span>Chat WhatsApp (+6285113272182)</span>
             </a>
             <a href="mailto:simpultemu2026@gmail.com" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold transition">
                 <span>Email Dukungan</span>

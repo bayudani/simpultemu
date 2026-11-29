@@ -88,7 +88,7 @@
                     </div>
                     <div class="min-w-0">
                         <span class="text-xs uppercase font-semibold text-slate-400 tracking-wider">WhatsApp</span>
-                        <p class="text-sm font-semibold text-slate-900 group-hover:text-[#25D366] transition-colors truncate">085113272182</p>
+                        <p class="text-sm font-semibold text-slate-900 group-hover:text-[#25D366] transition-colors truncate">+6285113272182</p>
                     </div>
                 </a>
             </div>

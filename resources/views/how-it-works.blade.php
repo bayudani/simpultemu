@@ -18,7 +18,7 @@
                 Cara Kerja Membuat <span class="italic text-[#FF2E3A]">Undangan Impian</span>
             </h1>
             <p class="font-sans text-slate-600 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-                Tanpa ribet instal aplikasi, tanpa koding. Wujudkan undangan pernikahan digital elegan yang siap dibagikan dalam 6 langkah terstruktur.
+                Tanpa ribet instal aplikasi, tanpa koding. Wujudkan undangan pernikahan digital praktis yang siap dibagikan dalam 6 langkah terstruktur.
             </p>
         </div>
 

@@ -330,5 +330,6 @@
         });
     </script>
     @stack('scripts')
+    @include('auth.partials.floating-auth-sheet')
 </body>
 </html>

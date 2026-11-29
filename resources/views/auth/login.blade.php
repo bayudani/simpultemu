@@ -166,7 +166,7 @@ body {
                         <div class="w-full border-t border-slate-200"></div>
                     </div>
                     <div class="relative flex justify-center text-[10px] sm:text-[11px] uppercase tracking-wider">
-                        <span class="px-2.5 bg-[#FAF7F2] text-slate-400 font-medium">atau masuk dengan email</span>
+                        <span class="auth-divider-label px-2.5 bg-[#FAF7F2] text-slate-400 font-medium">atau masuk dengan email</span>
                     </div>
                 </div>
 

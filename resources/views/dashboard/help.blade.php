@@ -18,9 +18,9 @@
     </div>
 
     <!-- Panduan 6 Langkah -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
         <h2 class="font-heading text-base sm:text-lg font-bold text-slate-900">Cara Membuat Undangan dalam 6 Langkah</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
             @php
                 $guideSteps = [
                     ['no' => '1', 'title' => 'Pilih Tema', 'desc' => 'Pilih salah satu dari 10 tema Basic atau 10 tema Premium di menu Tema Undangan atau Wizard Langkah 1.'],
@@ -32,30 +32,30 @@
                 ];
             @endphp
             @foreach($guideSteps as $g)
-                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1.5">
-                    <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold bg-[#DBF6FF] text-[#0284C7]">Langkah {{ $g['no'] }}</span>
-                    <h3 class="font-heading font-bold text-sm text-slate-900">{{ $g['title'] }}</h3>
-                    <p class="text-xs text-slate-600 leading-relaxed">{{ $g['desc'] }}</p>
+                <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80 space-y-1 sm:space-y-1.5">
+                    <span class="inline-block px-2 py-0.5 rounded-md text-[9.5px] sm:text-[10px] font-bold bg-[#DBF6FF] text-[#0284C7]">Langkah {{ $g['no'] }}</span>
+                    <h3 class="font-heading font-bold text-xs sm:text-sm text-slate-900">{{ $g['title'] }}</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-600 leading-snug sm:leading-relaxed">{{ $g['desc'] }}</p>
                 </div>
             @endforeach
         </div>
     </div>
 
     <!-- Pertanyaan yang Sering Diajukan -->
-    <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs space-y-4">
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-xs space-y-3 sm:space-y-4">
         <h2 class="font-heading text-base sm:text-lg font-bold text-slate-900">Informasi Penting Seputar Paket &amp; Kuota</h2>
-        <div class="space-y-3 text-xs sm:text-sm">
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 class="font-bold text-slate-900">1. Mengapa undangan kedua berbayar Rp10.000?</h3>
-                <p class="text-slate-600 mt-1 leading-relaxed">Paket Basic Gratis hanya berlaku khusus untuk <strong>1 undangan pertama</strong> per akun. Setelah undangan pertama selesai diterbitkan, kuota gratis dianggap terpakai (tidak reset meskipun undangan dihapus). Undangan ke-2 dan seterusnya dikenakan biaya <strong>Rp10.000/undangan</strong>.</p>
+        <div class="grid grid-cols-2 gap-2.5 sm:gap-3 text-[11px] sm:text-sm">
+            <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 class="font-bold text-slate-900 leading-snug">1. Mengapa undangan kedua berbayar Rp10.000?</h3>
+                <p class="text-slate-600 mt-1 leading-snug sm:leading-relaxed">Paket Basic Gratis hanya berlaku khusus untuk <strong>1 undangan pertama</strong> per akun. Setelah undangan pertama selesai diterbitkan, kuota gratis dianggap terpakai (tidak reset meskipun undangan dihapus). Undangan ke-2 dan seterusnya dikenakan biaya <strong>Rp10.000/undangan</strong>.</p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 class="font-bold text-slate-900">2. Apakah paket Add-On atau Premium berlaku untuk semua undangan saya?</h3>
-                <p class="text-slate-600 mt-1 leading-relaxed">Tidak. Setiap undangan memiliki paket dan status pembayaran masing-masing. Pembelian Add-On Basic 1 (Rp17.000), Add-On Basic 2 (Rp25.000), maupun Premium (Rp59.000) hanya berlaku untuk <strong>satu undangan yang dibeli</strong>.</p>
+            <div class="p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 class="font-bold text-slate-900 leading-snug">2. Apakah paket Add-On atau Premium berlaku untuk semua undangan saya?</h3>
+                <p class="text-slate-600 mt-1 leading-snug sm:leading-relaxed">Tidak. Setiap undangan memiliki paket dan status pembayaran masing-masing. Pembelian Add-On Basic 1 (Rp17.000), Add-On Basic 2 (Rp25.000), maupun Premium (Rp59.000) hanya berlaku untuk <strong>satu undangan yang dibeli</strong>.</p>
             </div>
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
-                <h3 class="font-bold text-slate-900">3. Bisakah saya mengedit undangan setelah dipublikasikan?</h3>
-                <p class="text-slate-600 mt-1 leading-relaxed">Bisa dan bebas revisi kapan saja melalui menu <strong>Undangan Saya &gt; Editor</strong>. Perubahan data akan langsung tampil pada link undangan Anda.</p>
+            <div class="col-span-2 p-3 sm:p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <h3 class="font-bold text-slate-900 leading-snug">3. Bisakah saya mengedit undangan setelah dipublikasikan?</h3>
+                <p class="text-slate-600 mt-1 leading-snug sm:leading-relaxed">Bisa dan bebas revisi kapan saja melalui menu <strong>Undangan Saya &gt; Editor</strong>. Perubahan data akan langsung tampil pada link undangan Anda.</p>
             </div>
         </div>
     </div>

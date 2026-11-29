@@ -153,8 +153,18 @@
                 </div>
 
                 <!-- Right Column: 3D Dual-Phone Mockup (Naik & Memudar Saat Scroll) -->
-                <div id="hero-parallax-phones" class="lg:col-span-5 relative w-full flex items-center justify-center lg:justify-center z-20 mt-6 lg:mt-0 pt-2 sm:pt-4" style="will-change: transform, opacity;">
-                    <div class="reveal-init reveal-scale delay-200 relative w-full max-w-xs sm:max-w-sm lg:max-w-[390px] xl:max-w-[430px] group">
+                <style>
+                    @media (max-width: 639px) {
+                        .hero-phone-container {
+                            max-width: 245px !important;
+                        }
+                        .hero-phone-img {
+                            max-height: 270px !important;
+                        }
+                    }
+                </style>
+                <div id="hero-parallax-phones" class="lg:col-span-5 relative w-full flex items-center justify-center lg:justify-center z-20 mt-4 sm:mt-6 lg:mt-0 pt-1 sm:pt-4" style="will-change: transform, opacity;">
+                    <div class="hero-phone-container reveal-init reveal-scale delay-200 relative w-full max-w-xs sm:max-w-sm lg:max-w-[390px] xl:max-w-[430px] group">
                         <!-- Soft Ambient Radial Glow Behind Phones (dikurangi agar tidak ada bayangan putih berlebih) -->
                         <div class="absolute inset-0 bg-gradient-to-tr from-[#FF2E3A]/10 via-[#DBF6FF]/5 to-transparent rounded-full blur-3xl -z-10 transform scale-95 pointer-events-none opacity-40"></div>
 
@@ -163,7 +173,7 @@
                             <img
                                 src="{{ asset('images/hero-3d-phones.png') }}?v=20261128_01"
                                 alt="Model 3D Undangan Digital SimpulTemu"
-                                class="w-full h-auto mx-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] select-none"
+                                class="hero-phone-img w-full h-auto mx-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] select-none"
                                 style="max-height: clamp(300px, 48vh, 430px);"
                                 loading="eager"
                             />

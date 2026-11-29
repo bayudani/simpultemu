@@ -120,53 +120,66 @@
     </div>
 
     <!-- Quick Top Action Buttons -->
-    <div class="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2.5 w-full sm:w-auto">
-        <button type="button" id="btn-preview-invitation" onclick="openPreviewInvitation()" class="px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-[11px] sm:text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center" title="Lihat pratinjau langsung di tab baru">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto lg:justify-end">
+        <button type="button" id="btn-preview-invitation" onclick="openPreviewInvitation()" class="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer text-center" title="Lihat pratinjau langsung di tab baru">
+            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
-            <span class="truncate">
+            <span class="whitespace-nowrap">
                 <span class="sm:hidden">Pratinjau</span>
                 <span class="hidden sm:inline">Pratinjau Undangan</span>
             </span>
         </button>
 
-        <button type="button" onclick="submitFormWithAction('save')" class="px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-[11px] sm:text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <button type="button" id="header-btn-prev" onclick="prevStep()" class="hidden flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-xs items-center justify-center gap-1.5 cursor-pointer text-center">
+            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+            </svg>
+            <span class="whitespace-nowrap">Sebelumnya</span>
+        </button>
+
+        <button type="button" onclick="submitFormWithAction('save')" class="flex-1 sm:flex-none px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1.5 cursor-pointer text-center">
+            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
             </svg>
-            <span class="truncate">
+            <span class="whitespace-nowrap">
                 @if(isset($invitation) && $invitation->exists && $invitation->isPublished())
                     <span class="sm:hidden">Simpan</span>
                     <span class="hidden sm:inline">Simpan Perubahan</span>
                 @else
-                    <span>Simpan Draf</span>
+                    <span>Simpan Draft</span>
                 @endif
             </span>
         </button>
 
-        @if(isset($invitation) && $invitation->exists && $invitation->isPublished())
-        <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#1E3A5F] hover:bg-[#162D4A] shadow-[0_4px_14px_rgba(30,58,95,0.25)] text-[11px] sm:text-xs font-semibold transition flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center" title="Buka tautan website publik undangan ini">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+        <button type="button" id="header-btn-next" onclick="nextStep()" class="flex-1 sm:flex-none px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-[0_4px_14px_rgba(255,46,58,0.25)] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
+            <span class="whitespace-nowrap">Selanjutnya</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
             </svg>
-            <span class="truncate">
-                <span class="sm:hidden">Buka Link</span>
-                <span class="hidden sm:inline">Buka Undangan Publik</span>
-            </span>
-        </a>
-        @else
-        <button type="button" onclick="submitFormWithAction('publish')" class="px-2 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#FF2E3A] hover:bg-[#E01E2A] text-white shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] text-[11px] sm:text-xs font-semibold transition flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center">
-            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-            </svg>
-            <span class="truncate">
-                <span class="sm:hidden">Publikasi</span>
-                <span class="hidden sm:inline">Publikasikan Undangan</span>
-            </span>
         </button>
-        @endif
+
+        <div id="header-btn-publish-wrap" class="hidden flex-1 sm:flex-none">
+            @if(isset($invitation) && $invitation->exists && $invitation->isPublished())
+            <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="w-full px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#1E3A5F] hover:bg-[#162D4A] shadow-[0_4px_14px_rgba(30,58,95,0.25)] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-center" title="Buka tautan website publik undangan ini">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+                <span class="whitespace-nowrap">
+                    <span class="sm:hidden">Buka Link</span>
+                    <span class="hidden sm:inline">Buka Undangan Publik</span>
+                </span>
+            </a>
+            @else
+            <button type="button" onclick="submitFormWithAction('publish')" class="w-full px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] text-xs font-semibold transition flex items-center justify-center gap-1.5 cursor-pointer text-center">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+                <span class="whitespace-nowrap">Publikasikan Undangan</span>
+            </button>
+            @endif
+        </div>
     </div>
 </div>
 
@@ -213,15 +226,23 @@
                     <!-- Scrollable Stepper Track -->
                     <div id="stepper-scroll-container" class="overflow-x-auto scroll-smooth py-1 px-1 touch-pan-x flex-1 scrollbar-none" style="-webkit-overflow-scrolling: touch; touch-action: pan-x;">
                         <div class="flex items-center justify-between min-w-[560px] sm:min-w-0 relative px-2">
-                            <!-- Background connecting line across all steps -->
-                            <div class="absolute left-6 right-6 top-5 -translate-y-1/2 h-1 bg-stone-200 z-0"></div>
-                            <!-- Dynamic active progress bar overlay -->
-                            <div id="stepper-progress-line" class="absolute left-6 top-5 -translate-y-1/2 h-1 bg-[#FF2E3A] z-0 transition-all duration-300" style="width: 0%;"></div>
+                            <!-- Background connecting line & dynamic active progress bar -->
+                            <div class="absolute left-8 right-8 top-5 -translate-y-1/2 h-1 bg-slate-200 rounded-full overflow-hidden z-0">
+                                <div id="stepper-progress-line" class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
+                            </div>
 
-                            <!-- Step 1 Button -->
+                            <!-- Step 1 Button: Pilih Tema (Palette) -->
                             <button type="button" onclick="goToStep(1)" id="step-btn-1" class="step-nav-btn relative z-10 flex flex-col items-center group cursor-pointer focus:outline-none shrink-0 sm:shrink">
                                 <div id="step-circle-1" class="w-10 h-10 rounded-xl bg-[#FF2E3A] text-white flex items-center justify-center font-bold text-sm shadow-md ring-4 ring-[#FF2E3A]/20 transition-all duration-200">
-                                    <span id="step-num-1">1</span>
+                                    <span id="step-icon-1" class="flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 0 1-9-9c0-4.97 4.03-9 9-9s9 3.6 9 8a4 4 0 0 1-4 4h-1.7a1.5 1.5 0 0 0-1.4 2.04l.3.8A2 2 0 0 1 12.34 21H12Z"/>
+                                            <circle cx="7.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                                            <circle cx="10.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                                            <circle cx="14.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                                            <circle cx="16.5" cy="11.5" r="1" fill="currentColor" stroke="none"/>
+                                        </svg>
+                                    </span>
                                     <svg id="step-check-1" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
@@ -231,68 +252,100 @@
                                 </span>
                             </button>
 
-                            <!-- Step 2 Button -->
+                            <!-- Step 2 Button: Header & Foto Tema (Image) -->
                             <button type="button" onclick="goToStep(2)" id="step-btn-2" class="step-nav-btn relative z-10 flex flex-col items-center group cursor-pointer focus:outline-none shrink-0 sm:shrink">
-                                <div id="step-circle-2" class="w-10 h-10 rounded-xl bg-stone-100 text-stone-500 border border-stone-300 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-stone-200">
-                                    <span id="step-num-2">2</span>
+                                <div id="step-circle-2" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-slate-200">
+                                    <span id="step-icon-2" class="flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 15-5-5L5 21"/>
+                                        </svg>
+                                    </span>
                                     <svg id="step-check-2" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
                                 </div>
-                                <span id="step-label-2" class="text-[11px] font-medium text-stone-500 mt-2 transition text-center whitespace-nowrap">
+                                <span id="step-label-2" class="text-[11px] font-medium text-slate-400 mt-2 transition text-center whitespace-nowrap">
                                     Header &amp; Foto Tema
                                 </span>
                             </button>
 
-                            <!-- Step 3 Button -->
+                            <!-- Step 3 Button: Data Mempelai (Heart) -->
                             <button type="button" onclick="goToStep(3)" id="step-btn-3" class="step-nav-btn relative z-10 flex flex-col items-center group cursor-pointer focus:outline-none shrink-0 sm:shrink">
-                                <div id="step-circle-3" class="w-10 h-10 rounded-xl bg-stone-100 text-stone-500 border border-stone-300 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-stone-200">
-                                    <span id="step-num-3">3</span>
+                                <div id="step-circle-3" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-slate-200">
+                                    <span id="step-icon-3" class="flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                        </svg>
+                                    </span>
                                     <svg id="step-check-3" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
                                 </div>
-                                <span id="step-label-3" class="text-[11px] font-medium text-stone-500 mt-2 transition text-center whitespace-nowrap">
+                                <span id="step-label-3" class="text-[11px] font-medium text-slate-400 mt-2 transition text-center whitespace-nowrap">
                                     Data Mempelai
                                 </span>
                             </button>
 
-                            <!-- Step 4 Button -->
+                            <!-- Step 4 Button: Acara (Calendar) -->
                             <button type="button" onclick="goToStep(4)" id="step-btn-4" class="step-nav-btn relative z-10 flex flex-col items-center group cursor-pointer focus:outline-none shrink-0 sm:shrink">
-                                <div id="step-circle-4" class="w-10 h-10 rounded-xl bg-stone-100 text-stone-500 border border-stone-300 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-stone-200">
-                                    <span id="step-num-4">4</span>
+                                <div id="step-circle-4" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-slate-200">
+                                    <span id="step-icon-4" class="flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                    </span>
                                     <svg id="step-check-4" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
                                 </div>
-                                <span id="step-label-4" class="text-[11px] font-medium text-stone-500 mt-2 transition text-center whitespace-nowrap">
+                                <span id="step-label-4" class="text-[11px] font-medium text-slate-400 mt-2 transition text-center whitespace-nowrap">
                                     Acara
                                 </span>
                             </button>
 
-                            <!-- Step 5 Button -->
+                            <!-- Step 5 Button: Fitur & Kado (Gift) -->
                             <button type="button" onclick="goToStep(5)" id="step-btn-5" class="step-nav-btn relative z-10 flex flex-col items-center group cursor-pointer focus:outline-none shrink-0 sm:shrink">
-                                <div id="step-circle-5" class="w-10 h-10 rounded-xl bg-stone-100 text-stone-500 border border-stone-300 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-stone-200">
-                                    <span id="step-num-5">5</span>
+                                <div id="step-circle-5" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-slate-200">
+                                    <span id="step-icon-5" class="flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <polyline points="20 12 20 22 4 22 4 12"/>
+                                            <rect x="2" y="7" width="20" height="5"/>
+                                            <line x1="12" y1="22" x2="12" y2="7"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+                                        </svg>
+                                    </span>
                                     <svg id="step-check-5" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
                                 </div>
-                                <span id="step-label-5" class="text-[11px] font-medium text-stone-500 mt-2 transition text-center whitespace-nowrap">
-                                    Fitur & Kado
+                                <span id="step-label-5" class="text-[11px] font-medium text-slate-400 mt-2 transition text-center whitespace-nowrap">
+                                    Fitur &amp; Kado
                                 </span>
                             </button>
 
-                            <!-- Step 6 Button -->
+                            <!-- Step 6 Button: Sebar & Tamu (Users) -->
                             <button type="button" onclick="goToStep(6)" id="step-btn-6" class="step-nav-btn relative z-10 flex flex-col items-center group cursor-pointer focus:outline-none shrink-0 sm:shrink">
-                                <div id="step-circle-6" class="w-10 h-10 rounded-xl bg-stone-100 text-stone-500 border border-stone-300 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-stone-200">
-                                    <span id="step-num-6">6</span>
+                                <div id="step-circle-6" class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-slate-200">
+                                    <span id="step-icon-6" class="flex items-center justify-center">
+                                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                                            <circle cx="9" cy="7" r="4"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                                        </svg>
+                                    </span>
                                     <svg id="step-check-6" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                     </svg>
                                 </div>
-                                <span id="step-label-6" class="text-[11px] font-medium text-stone-500 mt-2 transition text-center whitespace-nowrap">
-                                    Sebar & Tamu
+                                <span id="step-label-6" class="text-[11px] font-medium text-slate-400 mt-2 transition text-center whitespace-nowrap">
+                                    Sebar &amp; Tamu
                                 </span>
                             </button>
                         </div>
@@ -410,12 +463,15 @@
                 </div>
 
                 <!-- Bottom Navigation Step 1 -->
-                <div class="p-5 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <a href="{{ route('dashboard.invitations.index') }}" class="px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition text-center cursor-pointer">
-                        Batal & Kembali
-                    </a>
-                    <button type="button" onclick="nextStep()" class="px-6 py-2.5 rounded-xl font-medium text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Lanjut: Header & URL</span>
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col-reverse sm:flex-row sm:items-center justify-end gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+                    <button type="button" onclick="submitFormWithAction('save')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                        <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                        </svg>
+                        <span>{{ isset($invitation) && $invitation->exists && $invitation->isPublished() ? 'Simpan Perubahan' : 'Simpan Draft' }}</span>
+                    </button>
+                    <button type="button" onclick="nextStep()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span>Selanjutnya</span>
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
                         </svg>
@@ -731,19 +787,27 @@
                 </div>
 
                 <!-- Bottom Navigation Step 2 -->
-                <div class="p-5 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <button type="button" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+                    <button type="button" onclick="prevStep()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
-                        <span>Sebelumnya: Pilih Tema</span>
+                        <span>Sebelumnya</span>
                     </button>
-                    <button type="button" onclick="nextStep()" class="px-6 py-2.5 rounded-xl font-medium text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Lanjut: Data Mempelai</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+                        <button type="button" onclick="submitFormWithAction('save')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                            </svg>
+                            <span>{{ isset($invitation) && $invitation->exists && $invitation->isPublished() ? 'Simpan Perubahan' : 'Simpan Draft' }}</span>
+                        </button>
+                        <button type="button" onclick="nextStep()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Selanjutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -882,19 +946,27 @@
                 </div>
 
                 <!-- Bottom Navigation Step 3 -->
-                <div class="p-5 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <button type="button" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+                    <button type="button" onclick="prevStep()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
-                        <span>Sebelumnya: Header & URL</span>
+                        <span>Sebelumnya</span>
                     </button>
-                    <button type="button" onclick="nextStep()" class="px-6 py-2.5 rounded-xl font-medium text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Lanjut: Rangkaian Acara</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+                        <button type="button" onclick="submitFormWithAction('save')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                            </svg>
+                            <span>{{ isset($invitation) && $invitation->exists && $invitation->isPublished() ? 'Simpan Perubahan' : 'Simpan Draft' }}</span>
+                        </button>
+                        <button type="button" onclick="nextStep()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Selanjutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -990,19 +1062,27 @@
                 </div>
 
                 <!-- Bottom Navigation Step 4 -->
-                <div class="p-5 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <button type="button" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+                    <button type="button" onclick="prevStep()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
-                        <span>Sebelumnya: Data Mempelai</span>
+                        <span>Sebelumnya</span>
                     </button>
-                    <button type="button" onclick="nextStep()" class="px-6 py-2.5 rounded-xl font-medium text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Lanjut: Fitur & Kado</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+                        <button type="button" onclick="submitFormWithAction('save')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                            </svg>
+                            <span>{{ isset($invitation) && $invitation->exists && $invitation->isPublished() ? 'Simpan Perubahan' : 'Simpan Draft' }}</span>
+                        </button>
+                        <button type="button" onclick="nextStep()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Selanjutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -1341,19 +1421,27 @@
                 </div>
 
                 <!-- Bottom Navigation Step 5 -->
-                <div class="p-5 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <button type="button" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+                    <button type="button" onclick="prevStep()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
-                        <span>Sebelumnya: Rangkaian Acara</span>
+                        <span>Sebelumnya</span>
                     </button>
-                    <button type="button" onclick="nextStep()" class="px-6 py-2.5 rounded-xl font-medium text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
-                        <span>Lanjut: Sebar Undangan & Tamu</span>
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                        </svg>
-                    </button>
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+                        <button type="button" onclick="submitFormWithAction('save')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+                            </svg>
+                            <span>{{ isset($invitation) && $invitation->exists && $invitation->isPublished() ? 'Simpan Perubahan' : 'Simpan Draft' }}</span>
+                        </button>
+                        <button type="button" onclick="nextStep()" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-sm text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <span>Selanjutnya</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                            </svg>
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -1775,62 +1863,37 @@
                 <input type="hidden" name="guests_json" id="guestsJsonInput" value="">
                 <input type="hidden" id="new_guest_phone_input" value="">
                 <div id="guest-table-body" class="hidden"></div>
-                </div>
 
                 <!-- Bottom Navigation Step 6 -->
-                <div class="p-5 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
-                    <button type="button" onclick="goToStep(5)" class="px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                <div class="p-4 sm:p-6 bg-white rounded-2xl border border-[#E7E0D6] flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 shadow-[0_4px_20px_rgba(0,0,0,0.02)]">
+                    <button type="button" onclick="prevStep()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
                         <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
                         </svg>
-                        <span>Sebelumnya: Fitur & Kado</span>
+                        <span>Sebelumnya</span>
                     </button>
 
-                    <div class="grid grid-cols-3 gap-1.5 sm:flex sm:items-center sm:gap-2.5 w-full sm:w-auto">
-                        <button type="button" onclick="openPreviewInvitation()" class="px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-800 hover:bg-stone-50 text-[11px] sm:text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center" title="Lihat pratinjau langsung di tab baru">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-                            </svg>
-                            <span class="truncate">
-                                <span class="sm:hidden">Pratinjau</span>
-                                <span class="hidden sm:inline">Pratinjau Undangan</span>
-                            </span>
-                        </button>
-
-                        <button type="button" onclick="submitFormWithAction('save')" class="px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-800 hover:bg-stone-50 text-[11px] sm:text-xs font-semibold transition shadow-xs flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-stone-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto">
+                        <button type="button" onclick="submitFormWithAction('save')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#E7E0D6] bg-white text-stone-700 hover:bg-stone-50 text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-2 cursor-pointer">
+                            <svg class="w-4 h-4 text-stone-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
                             </svg>
-                            <span class="truncate">
-                                @if(isset($invitation) && $invitation->exists && $invitation->isPublished())
-                                    <span class="sm:hidden">Simpan</span>
-                                    <span class="hidden sm:inline">Simpan Perubahan</span>
-                                @else
-                                    <span>Simpan Draf</span>
-                                @endif
-                            </span>
+                            <span>{{ isset($invitation) && $invitation->exists && $invitation->isPublished() ? 'Simpan Perubahan' : 'Simpan Draft' }}</span>
                         </button>
 
                         @if(isset($invitation) && $invitation->exists && $invitation->isPublished())
-                        <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium text-white bg-[#1E3A5F] hover:bg-[#162D4A] shadow-[0_4px_14px_rgba(30,58,95,0.25)] text-[11px] sm:text-xs transition flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a href="{{ route('invitation.show', $invitation->slug) }}" target="_blank" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#1E3A5F] hover:bg-[#162D4A] shadow-[0_4px_14px_rgba(30,58,95,0.25)] text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer text-center">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
                             </svg>
-                            <span class="truncate">
-                                <span class="sm:hidden">Buka Link</span>
-                                <span class="hidden sm:inline">Buka Undangan Publik</span>
-                            </span>
+                            <span>Buka Undangan Publik</span>
                         </a>
                         @else
-                        <button type="button" onclick="submitFormWithAction('publish')" class="px-2 sm:px-4 py-2 sm:py-2.5 rounded-xl font-medium text-white bg-[#FF2E3A] hover:bg-[#E01E2A] text-white shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] active:scale-[0.99] text-[11px] sm:text-xs transition flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer text-center">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <button type="button" onclick="submitFormWithAction('publish')" class="w-full sm:w-auto px-6 py-2.5 rounded-xl font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:scale-[1.01] active:scale-[0.99] text-xs sm:text-sm transition flex items-center justify-center gap-2 cursor-pointer text-center">
+                            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
-                            <span class="truncate">
-                                <span class="sm:hidden">Publikasi</span>
-                                <span class="hidden sm:inline">Publikasikan Undangan</span>
-                            </span>
+                            <span>Publikasikan Undangan</span>
                         </button>
                         @endif
                     </div>
@@ -2059,30 +2122,63 @@ function updateStepperBar() {
 
     for (let i = 1; i <= TOTAL_STEPS; i++) {
         const circle = document.getElementById('step-circle-' + i);
-        const numSpan = document.getElementById('step-num-' + i);
+        const iconSpan = document.getElementById('step-icon-' + i);
         const checkSvg = document.getElementById('step-check-' + i);
         const label = document.getElementById('step-label-' + i);
 
         if (!circle) continue;
 
         if (i < currentStep) {
-            // Selesai (Completed): Hijau emerald dengan ceklis
+            // Selesai (Completed): Hijau emerald dengan ikon centang
             circle.className = 'w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shadow-xs transition-all duration-200 cursor-pointer';
-            if (numSpan) numSpan.classList.add('hidden');
+            if (iconSpan) iconSpan.classList.add('hidden');
             if (checkSvg) checkSvg.classList.remove('hidden');
-            if (label) label.className = 'text-[11px] font-semibold text-stone-700 mt-2 transition text-center whitespace-nowrap';
+            if (label) label.className = 'text-[11px] font-semibold text-emerald-700 mt-2 transition text-center whitespace-nowrap';
         } else if (i === currentStep) {
-            // Aktif (Current): Warna tegas dengan focus ring
+            // Aktif (Current): Merah dengan focus ring dan ikon langkah
             circle.className = 'w-10 h-10 rounded-xl bg-[#FF2E3A] text-white flex items-center justify-center font-bold text-sm shadow-md ring-4 ring-[#FF2E3A]/20 transition-all duration-200 cursor-pointer';
-            if (numSpan) numSpan.classList.remove('hidden');
+            if (iconSpan) iconSpan.classList.remove('hidden');
             if (checkSvg) checkSvg.classList.add('hidden');
             if (label) label.className = 'text-[11px] font-bold text-[#FF2E3A] mt-2 transition text-center whitespace-nowrap';
         } else {
-            // Belum (Inactive): Netral stone
-            circle.className = 'w-10 h-10 rounded-xl bg-stone-100 text-stone-500 border border-stone-300 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-stone-200 cursor-pointer';
-            if (numSpan) numSpan.classList.remove('hidden');
+            // Belum dikerjakan (Inactive): Abu-abu netral dengan ikon langkah
+            circle.className = 'w-10 h-10 rounded-xl bg-slate-100 text-slate-400 border border-slate-200 flex items-center justify-center font-bold text-sm transition-all duration-200 group-hover:bg-slate-200 cursor-pointer';
+            if (iconSpan) iconSpan.classList.remove('hidden');
             if (checkSvg) checkSvg.classList.add('hidden');
-            if (label) label.className = 'text-[11px] font-medium text-stone-400 mt-2 transition text-center whitespace-nowrap';
+            if (label) label.className = 'text-[11px] font-medium text-slate-400 mt-2 transition text-center whitespace-nowrap';
+        }
+    }
+
+    // Toggle header navigation buttons based on currentStep
+    const headerPrevBtn = document.getElementById('header-btn-prev');
+    const headerNextBtn = document.getElementById('header-btn-next');
+    const headerPublishWrap = document.getElementById('header-btn-publish-wrap');
+
+    if (headerPrevBtn) {
+        if (currentStep > 1) {
+            headerPrevBtn.classList.remove('hidden');
+            headerPrevBtn.classList.add('flex');
+        } else {
+            headerPrevBtn.classList.add('hidden');
+            headerPrevBtn.classList.remove('flex');
+        }
+    }
+
+    if (headerNextBtn) {
+        if (currentStep < TOTAL_STEPS) {
+            headerNextBtn.classList.remove('hidden');
+            headerNextBtn.classList.add('flex');
+        } else {
+            headerNextBtn.classList.add('hidden');
+            headerNextBtn.classList.remove('flex');
+        }
+    }
+
+    if (headerPublishWrap) {
+        if (currentStep === TOTAL_STEPS) {
+            headerPublishWrap.classList.remove('hidden');
+        } else {
+            headerPublishWrap.classList.add('hidden');
         }
     }
 
@@ -2100,6 +2196,10 @@ function updateStepperBar() {
         });
     }
 }
+
+document.addEventListener('DOMContentLoaded', () => {
+    updateStepperBar();
+});
 
 // Toast notification helper
 function showToast(msg) {

@@ -32,57 +32,72 @@
     </div>
 
     <!-- 20 Themes Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <style>
+        .dash-theme-mockup-wrap {
+            transform: scale(0.56);
+            transform-origin: center;
+            margin-top: -3.2rem;
+            margin-bottom: -3.2rem;
+        }
+        @media (min-width: 640px) {
+            .dash-theme-mockup-wrap {
+                transform: scale(0.84);
+                margin-top: -1rem;
+                margin-bottom: -1rem;
+            }
+        }
+    </style>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         @foreach($themes as $theme)
             @php
                 $isPremium = !empty($theme['is_premium']) || ($theme['tier'] ?? '') === 'premium';
                 $priceFormatted = ($theme['price'] ?? 0) > 0 ? 'Rp ' . number_format($theme['price'], 0, ',', '.') : 'Gratis';
             @endphp
-            <div class="dash-theme-card bg-white rounded-2xl overflow-hidden shadow-xs hover:shadow-lg border border-slate-200 transition-all duration-300 flex flex-col justify-between group" data-tier="{{ $isPremium ? 'premium' : 'basic' }}">
+            <div class="dash-theme-card bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-lg border border-slate-200 transition-all duration-300 flex flex-col justify-between group" data-tier="{{ $isPremium ? 'premium' : 'basic' }}">
                 <!-- Top Section with Phone Mockup -->
-                <div class="p-2.5 sm:p-3 bg-gradient-to-b from-[#F7F4EE] to-[#EBE4D8] flex flex-col items-center justify-center relative overflow-hidden">
-                    <div class="w-full flex items-center justify-between mb-1.5 z-10">
-                        <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider bg-white/90 text-stone-700 border border-stone-200">
+                <div class="p-1.5 sm:p-3 bg-gradient-to-b from-[#F7F4EE] to-[#EBE4D8] flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="w-full flex items-center justify-between mb-1 sm:mb-1.5 z-10">
+                        <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider bg-white/90 text-stone-700 border border-stone-200">
                             {{ $isPremium ? 'Premium' : 'Basic' }}
                         </span>
-                        <span class="px-2 py-0.5 rounded-full text-[9px] font-semibold uppercase tracking-wider {{ $isPremium ? 'bg-amber-500 text-stone-950 font-bold' : 'bg-emerald-600 text-white' }}">
+                        <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-semibold uppercase tracking-wider {{ $isPremium ? 'bg-amber-500 text-stone-950 font-bold' : 'bg-emerald-600 text-white' }}">
                             {{ $priceFormatted }}
                         </span>
                     </div>
 
-                    <div style="transform: scale(0.86); transform-origin: center; margin-top: -0.9rem; margin-bottom: -0.9rem;">
+                    <div class="dash-theme-mockup-wrap">
                         {!! $theme['mockup_html'] !!}
                     </div>
                 </div>
 
                 <!-- Details & Actions -->
-                <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between space-y-2.5 bg-white">
+                <div class="p-2.5 sm:p-4 flex-1 flex flex-col justify-between space-y-2 sm:space-y-2.5 bg-white">
                     <div>
                         <div class="flex items-center justify-between gap-1">
                             <h3 class="font-heading font-serif text-xs sm:text-sm font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors truncate" title="{{ $theme['name'] }}">
                                 {{ $theme['name'] }}
                             </h3>
                             @if(!empty($theme['layout']))
-                                <span class="text-[8px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">
+                                <span class="hidden sm:inline-block text-[8px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 shrink-0">
                                     {{ $theme['layout'] }}
                                 </span>
                             @endif
                         </div>
-                        <p class="text-[10.5px] sm:text-xs text-slate-600 line-clamp-2 mt-1 leading-relaxed">
+                        <p class="text-[10.5px] sm:text-xs text-slate-600 line-clamp-2 mt-0.5 sm:mt-1 leading-snug sm:leading-relaxed">
                             {{ $theme['description'] }}
                         </p>
                     </div>
 
-                    <div class="pt-2.5 border-t border-slate-100 grid grid-cols-2 gap-1.5">
-                        <a href="{{ route('themes.demo', $theme['id']) }}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg text-[10.5px] sm:text-xs font-semibold text-center bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                    <div class="pt-2 sm:pt-2.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                        <a href="{{ route('themes.demo', $theme['id']) }}" target="_blank" rel="noopener noreferrer" class="py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-semibold text-center bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                             Lihat Demo
                         </a>
                         @if($canStartNew)
-                            <a href="{{ route('dashboard.invitations.create', ['theme_id' => $theme['id']]) }}" class="py-1.5 px-2 rounded-lg text-[10.5px] sm:text-xs font-bold text-center bg-[#FF2E3A] hover:bg-[#E01E2A] text-white transition">
+                            <a href="{{ route('dashboard.invitations.create', ['theme_id' => $theme['id']]) }}" class="py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-bold text-center bg-[#FF2E3A] hover:bg-[#E01E2A] text-white transition">
                                 Pakai Tema
                             </a>
                         @else
-                            <button type="button" onclick="openNewInvitationModal(null, 'Kuota undangan gratis pertama sudah digunakan. Beli slot undangan baru untuk memakai tema ini.')" class="py-1.5 px-2 rounded-lg text-[10.5px] sm:text-xs font-bold text-center bg-[#FF2E3A] hover:bg-[#E01E2A] text-white transition cursor-pointer">
+                            <button type="button" onclick="openNewInvitationModal(null, 'Kuota undangan gratis pertama sudah digunakan. Beli slot undangan baru untuk memakai tema ini.')" class="py-1.5 px-2 rounded-lg text-[11px] sm:text-xs font-bold text-center bg-[#FF2E3A] hover:bg-[#E01E2A] text-white transition cursor-pointer">
                                 Pakai Tema
                             </button>
                         @endif

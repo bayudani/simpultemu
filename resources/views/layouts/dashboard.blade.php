@@ -253,6 +253,30 @@
                         <span class="sidebar-text truncate">Pesan &amp; RSVP Masuk</span>
                     </a>
 
+                    <!-- 4. Menu: Tema Undangan (20 Tema) -->
+                    <a href="{{ route('dashboard.themes') }}" data-sidebar-tooltip="Tema Undangan" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 {{ request()->routeIs('dashboard.themes') ? 'bg-[#DBF6FF] text-[#FF2E3A] font-semibold border-r-2 border-[#FF2E3A] shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-[#DBF6FF]/20' }}">
+                        <svg class="w-4 h-4 mr-2.5 shrink-0 {{ request()->routeIs('dashboard.themes') ? 'text-[#FF2E3A]' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+                        </svg>
+                        <span class="sidebar-text truncate">Tema Undangan</span>
+                    </a>
+
+                    <!-- 5. Menu: Paket & Pembayaran -->
+                    <a href="{{ route('dashboard.billing') }}" data-sidebar-tooltip="Paket &amp; Pembayaran" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 {{ request()->routeIs('dashboard.billing') ? 'bg-[#DBF6FF] text-[#FF2E3A] font-semibold border-r-2 border-[#FF2E3A] shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-[#DBF6FF]/20' }}">
+                        <svg class="w-4 h-4 mr-2.5 shrink-0 {{ request()->routeIs('dashboard.billing') ? 'text-[#FF2E3A]' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
+                        </svg>
+                        <span class="sidebar-text truncate">Paket &amp; Pembayaran</span>
+                    </a>
+
+                    <!-- 6. Menu: Bantuan -->
+                    <a href="{{ route('dashboard.help') }}" data-sidebar-tooltip="Bantuan" class="sidebar-nav-item group relative flex items-center px-3 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 {{ request()->routeIs('dashboard.help') ? 'bg-[#DBF6FF] text-[#FF2E3A] font-semibold border-r-2 border-[#FF2E3A] shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-[#DBF6FF]/20' }}">
+                        <svg class="w-4 h-4 mr-2.5 shrink-0 {{ request()->routeIs('dashboard.help') ? 'text-[#FF2E3A]' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span class="sidebar-text truncate">Bantuan</span>
+                    </a>
+
                     <!-- 4. Bagian Khusus Admin & Aksi Cepat Admin -->
                     @if(auth()->user()->isAdmin())
                     <div class="my-2 border-t border-slate-200/80"></div>

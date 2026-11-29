@@ -93,6 +93,9 @@ Route::post('/api/duitku/callback', [DuitkuController::class, 'callback'])->name
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/pesan', [DashboardController::class, 'messages'])->name('dashboard.messages');
+    Route::get('/dashboard/tema', [DashboardController::class, 'themes'])->name('dashboard.themes');
+    Route::get('/dashboard/paket-pembayaran', [DashboardController::class, 'billing'])->name('dashboard.billing');
+    Route::get('/dashboard/bantuan', [DashboardController::class, 'help'])->name('dashboard.help');
 
     // Invitation management
     Route::get('/dashboard/undangan', [InvitationController::class, 'index'])->name('dashboard.invitations.index');

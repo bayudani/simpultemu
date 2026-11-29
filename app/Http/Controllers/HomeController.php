@@ -8,10 +8,17 @@ class HomeController extends Controller
 {
     public function index()
     {
-        $themes = Theme::where('is_active', true)
+        $basicThemes = Theme::where('is_active', true)
             ->where('tier', 'basic')
-            ->limit(8)
-            ->get()
+            ->limit(5)
+            ->get();
+
+        $premiumThemes = Theme::where('is_active', true)
+            ->where('tier', 'premium')
+            ->limit(5)
+            ->get();
+
+        $themes = $basicThemes->concat($premiumThemes)
             ->map(function ($theme) {
                 $config = is_array($theme->theme_config) ? $theme->theme_config : (json_decode($theme->theme_config, true) ?? []);
                 $layout = $config['layout'] ?? 'vertical_stack';

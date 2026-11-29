@@ -138,12 +138,12 @@
             background-attachment: local, local, local;
         }
 
-        /* User Dashboard Square Grid Background (Biru Muda Lembut + Jaring Kotak) */
+        /* User & Admin Dashboard Square Grid Background (Biru Muda Lebih Terasa + Jaring Putih) */
         .user-square-grid-canvas {
-            background-color: #F2FBFF;
+            background-color: #E4F5FF;
             background-image:
-                linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px);
+                linear-gradient(to right, rgba(255, 255, 255, 0.80) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.80) 1px, transparent 1px);
             background-size: 40px 40px;
             background-attachment: local;
         }
@@ -369,7 +369,7 @@
         </aside>
 
         <!-- Main Content Area -->
-        <main id="dashboard-main" class="flex-1 overflow-y-auto min-w-0 {{ request()->routeIs('admin.*') ? 'admin-geometric-canvas' : 'user-square-grid-canvas' }}">
+        <main id="dashboard-main" class="flex-1 overflow-y-auto min-w-0 user-square-grid-canvas">
             <!-- Desktop Top Bar -->
             <div class="hidden md:flex items-center justify-between px-6 lg:px-10 py-3.5 bg-white/80 backdrop-blur-md border-b border-slate-200 sticky top-0 z-20">
                 <div class="flex items-center gap-3">

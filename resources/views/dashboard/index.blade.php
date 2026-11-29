@@ -5,31 +5,31 @@
 @section('content')
 <!-- Header & Welcome Banner Card -->
 <div
-    class="relative overflow-hidden rounded-2xl sm:rounded-3xl border border-[#BAEAF8] shadow-xs mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-between sm:justify-center"
-    style="background: linear-gradient(180deg, #87CEFA 0%, #BCE7FE 68%, #E1E7F9 86%, #D8DCF5 100%);"
+    class="relative overflow-hidden rounded-2xl sm:rounded-3xl mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-between sm:justify-center"
+    style="background-color: #F5F9FD; border: 1px solid #D4E7F5; box-shadow: 0 8px 28px rgba(23, 43, 69, 0.06);"
 >
     <!-- Desktop/Tablet Panoramic Background Image (Full Height, Uncropped Floor & Couple on Right) -->
     <img
-        src="{{ asset('images/dashboard-welcome-banner.jpg') }}"
+        src="{{ asset('images/dashboard-welcome-banner.webp') }}?v=20261128_01"
         alt="Banner Selamat Datang SimpulTemu"
         class="hidden sm:block absolute inset-y-0 right-0 h-full w-auto max-w-none object-contain object-right-bottom pointer-events-none select-none"
-        style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 16%); mask-image: linear-gradient(to right, transparent 0%, black 16%);"
+        style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%); mask-image: linear-gradient(to right, transparent 0%, black 22%);"
     >
 
-    <!-- Desktop/Tablet Readability Scrim (Hanya di sisi kiri agar sisi kanan & lantai tetap cerah utuh) -->
+    <!-- Gradient Overlay Putih Kebiruan (#F5F9FD) pada sisi kiri memudar transparan ke kanan -->
     <div
         class="hidden sm:block absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(90deg, rgba(240, 249, 255, 0.90) 0%, rgba(224, 242, 254, 0.74) 38%, rgba(224, 242, 254, 0.25) 54%, rgba(224, 242, 254, 0) 68%);"
+        style="background: linear-gradient(90deg, #F5F9FD 0%, rgba(245, 249, 253, 0.96) 28%, rgba(245, 249, 253, 0.72) 48%, rgba(245, 249, 253, 0.16) 66%, rgba(245, 249, 253, 0) 78%);"
     ></div>
 
     <div class="relative z-10 p-5 pb-3 sm:p-7 lg:p-9 sm:max-w-[54%] lg:max-w-[52%]">
-        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF]/95 border border-[#BAEAF8] mb-2 sm:mb-2.5 shadow-2xs">
+        <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF]/95 border border-[#D4E7F5] mb-2 sm:mb-2.5 shadow-2xs">
             Ringkasan Akun
         </span>
-        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 leading-tight">
-            Selamat Datang, <span class="text-[#FF2E3A]">{{ auth()->user()->name }}</span>
+        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold leading-tight" style="color: #172B45;">
+            Selamat Datang, <span style="color: #FF3349;">{{ auth()->user()->name }}</span>
         </h1>
-        <p class="text-slate-700 text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed max-w-md">
+        <p class="text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed max-w-md" style="color: #475569;">
             Kelola dan pantau seluruh undangan pernikahan digital Anda di satu tempat.
         </p>
         @php
@@ -76,7 +76,7 @@
     <!-- Mobile Panoramic Image (Tampil utuh tanpa crop di bawah teks) -->
     <div class="sm:hidden relative z-10 w-full mt-1">
         <img
-            src="{{ asset('images/dashboard-welcome-banner.jpg') }}"
+            src="{{ asset('images/dashboard-welcome-banner.webp') }}?v=20261128_01"
             alt="Banner Selamat Datang SimpulTemu"
             class="w-full h-auto block object-cover pointer-events-none select-none"
         >

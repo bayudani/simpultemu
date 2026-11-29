@@ -16,7 +16,7 @@
                 height: 100vh;
             }
             #tema-pilihan-stage {
-                height: calc(100vh + 680px);
+                height: calc(100vh + 900px);
             }
             #tema-pilihan {
                 position: sticky;
@@ -26,6 +26,28 @@
                 flex-direction: column;
                 justify-content: center;
             }
+        }
+
+        /* Navy Glassmorphism Card (Section Fitur) */
+        .feature-navy-glass-card {
+            background-color: rgba(15, 28, 54, 0.22);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(191, 239, 255, 0.42);
+            box-shadow: 0 10px 28px rgba(7, 14, 30, 0.22);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+        }
+        .feature-navy-glass-card:hover {
+            border-color: rgba(255, 64, 85, 0.65);
+            box-shadow: 0 14px 32px rgba(7, 14, 30, 0.42), 0 0 18px rgba(255, 64, 85, 0.22);
+        }
+        .feature-navy-glass-icon {
+            background-color: #BFEFFF;
+            color: #FF4055;
+            border: 1px solid rgba(191, 239, 255, 0.7);
+        }
+        .feature-navy-glass-icon svg {
+            color: #FF4055 !important;
         }
     </style>
 
@@ -74,7 +96,7 @@
                     </h1>
 
                     <p class="reveal-init reveal-up delay-400 font-sans text-slate-300 text-xs sm:text-sm lg:text-base font-normal leading-relaxed max-w-lg mx-auto lg:mx-0">
-                        Rayakan momen berharga pernikahanmu dengan undangan digital eksklusif yang dirancang elegan, interaktif, dan mudah dibagikan kepada keluarga serta kerabat tercinta.
+                        Hadirkan undangan pernikahan digital yang menarik dan praktis, dengan tampilan yang berkesan serta mudah dibagikan kepada keluarga, teman, dan orang-orang terdekat.  
                     </p>
 
                     <div class="reveal-init reveal-up delay-550 flex flex-row gap-2.5 sm:gap-4 justify-center lg:justify-start pt-1 sm:pt-2">
@@ -199,10 +221,10 @@
                     Koleksi Desain Pernikahan
                 </span>
                 <h2 class="reveal-init reveal-up delay-250 font-heading text-3xl sm:text-4xl md:text-5xl font-bold" style="color: #162E54;">
-                    Pilihan Tema <span class="text-[#FF2E3A]">Eksklusif</span>
+                    Koleksi Tema <span class="text-[#FF2E3A]">Pilihan</span>
                 </h2>
                 <p class="reveal-init reveal-up delay-400 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal">
-                    Dirancang khusus dengan estetika modern, sentuhan editorial, dan palet warna romantis untuk hari istimewa Anda.
+                    Dibuat dengan desain menarik, pilihan warna yang serasi, dan tampilan yang nyaman dilihat untuk momen spesial Anda.
                 </p>
             </div>
 
@@ -213,7 +235,7 @@
                 <div class="hidden sm:block absolute inset-y-0 right-0 w-10 sm:w-16 z-20 pointer-events-none" style="background: linear-gradient(to left, #F2FBFF, transparent);"></div>
 
                 <div id="featured-themes-track" class="flex items-stretch will-change-transform px-2 md:px-0" style="gap: 1rem; width: max-content;">
-                    @foreach($themes->take(8) as $theme)
+                    @foreach($themes->take(10) as $theme)
                         @php
                             $isPremium = !empty($theme['is_premium']) || ($theme['tier'] ?? '') === 'premium';
                             $priceFormatted = ($theme['price'] ?? 0) > 0 ? 'Rp ' . number_format($theme['price'], 0, ',', '.') : 'Gratis';
@@ -311,7 +333,7 @@
                     Semua Kebutuhan Acara dalam <span class="text-[#FF2E3A]">Satu Tautan</span>
                 </h2>
                 <p class="reveal-init reveal-up delay-400 text-xs sm:text-lg text-slate-300 max-w-2xl mx-auto font-normal">
-                    Dilengkapi beragam fitur modern yang membuat undangan digital Anda terasa interaktif, personal, dan berkesan bagi para tamu.
+                   Beragam fitur praktis hadir untuk memudahkan pengelolaan undangan sekaligus memberikan pengalaman menarik, interaktif, dan personal bagi para tamu.
                 </p>
             </div>
 
@@ -359,11 +381,11 @@
                         $rowIdx = floor($fIdx / 4);
                         $featDelay = 'delay-' . (100 + $colIdx * 150 + $rowIdx * 100);
                     @endphp
-                    <div class="reveal-init reveal-up {{ $featDelay }} p-3 sm:p-6 rounded-xl sm:rounded-2xl bg-white border border-slate-200 hover:border-[#FF2E3A] text-center shadow-xs hover:shadow-md hover:-translate-y-1 transition-all duration-300 flex flex-col items-center justify-center">
-                        <div class="inline-flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#FF2E3A] mb-2 sm:mb-4 border border-[#BAEAF8] shrink-0 [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-7 sm:[&>svg]:h-7">
+                    <div class="reveal-init reveal-up {{ $featDelay }} feature-navy-glass-card p-3 sm:p-6 rounded-xl sm:rounded-2xl text-center hover:-translate-y-1 flex flex-col items-center justify-center">
+                        <div class="feature-navy-glass-icon inline-flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl mb-2 sm:mb-4 shrink-0 [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-7 sm:[&>svg]:h-7">
                             {!! $feat['svg'] !!}
                         </div>
-                        <h3 class="font-heading font-bold text-xs sm:text-base text-slate-900 line-clamp-2">
+                        <h3 class="font-heading font-bold text-xs sm:text-base line-clamp-2" style="color: #F1F6FC;">
                             {{ $feat['title'] }}
                         </h3>
                     </div>

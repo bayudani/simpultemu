@@ -6,6 +6,30 @@
 
 @push('styles')
 <style>
+/* Fixed Wedding Couple Background for Wizard Create/Edit Page */
+.user-square-grid-canvas {
+    background-color: #DDF0FF !important;
+    background-image: none !important;
+}
+.wizard-fixed-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url('{{ asset('images/wizard-couple-bg.webp') }}');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+}
+@media (max-width: 767px) {
+    .wizard-fixed-bg {
+        background-position: 95% 62%;
+    }
+    #dashboard-main {
+        overflow: hidden !important;
+    }
+}
+
 /* Floating Draggable Bottom Sheet for Wizard Steps 1-6 (Smartphone Only < 768px) */
 @media (max-width: 767px) {
     .wizard-sheet-overlay {
@@ -175,8 +199,11 @@
 @endpush
 
 @section('content')
+<!-- Fixed Background Image (Desktop Full + Smartphone Framed on Couple) -->
+<div class="wizard-fixed-bg" aria-hidden="true"></div>
+
 <!-- Header & Form Actions Bar -->
-<div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="relative z-10 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
     <div>
         <div class="flex items-center gap-2 mb-1">
             <a href="{{ route('dashboard.invitations.index') }}" class="text-xs font-semibold text-[#FF2E3A] hover:underline flex items-center gap-1">
@@ -261,7 +288,7 @@
 </div>
 
 <!-- Form Builder & Live Mockup Container -->
-<form action="{{ isset($invitation) && $invitation->exists ? route('dashboard.invitations.update', $invitation) : route('dashboard.invitations.store') }}" method="POST" enctype="multipart/form-data" id="invitationForm">
+<form action="{{ isset($invitation) && $invitation->exists ? route('dashboard.invitations.update', $invitation) : route('dashboard.invitations.store') }}" method="POST" enctype="multipart/form-data" id="invitationForm" class="relative z-10">
     @csrf
     @if(isset($invitation) && $invitation->exists)
         @method('PUT')
@@ -455,16 +482,16 @@
             <!-- Floating Draggable Bottom Sheet Wrapping Steps 1-6 (Smartphone Only, Static on Desktop) -->
             <div id="wizardBottomSheet" class="wizard-bottom-sheet">
                 <!-- Drag Handle & Header (Smartphone Only) -->
-                <div id="wizardSheetHandle" class="wizard-sheet-handle md:hidden shrink-0 px-4 pt-3 pb-2.5 border-b border-slate-100 cursor-grab active:cursor-grabbing select-none touch-none">
-                    <div class="relative flex items-center justify-center mb-1.5">
+                <div id="wizardSheetHandle" class="wizard-sheet-handle md:hidden shrink-0 px-4 pt-4 pb-3 border-b border-slate-100 cursor-grab active:cursor-grabbing select-none touch-none">
+                    <div class="relative flex items-center justify-center mb-3.5">
                         <span class="w-11 h-1.5 rounded-full" style="background-color: #64748B;"></span>
-                        <button type="button" id="wizardSheetClose" class="absolute right-0 -top-0.5 w-7 h-7 rounded-full bg-slate-100 hover:bg-[#FF2E3A]/10 text-slate-500 hover:text-[#FF2E3A] flex items-center justify-center transition cursor-pointer" aria-label="Tutup panel form">
+                        <button type="button" id="wizardSheetClose" class="absolute right-0 -top-1 w-7 h-7 rounded-full bg-slate-100 hover:bg-[#FF2E3A]/10 text-slate-500 hover:text-[#FF2E3A] flex items-center justify-center transition cursor-pointer" aria-label="Tutup panel form">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
                             </svg>
                         </button>
                     </div>
-                    <div class="flex items-center justify-between text-xs">
+                    <div class="flex items-center justify-between text-xs pt-1">
                         <span id="wizardSheetStepTitle" class="font-heading font-bold text-slate-900 truncate pr-2">Langkah 1: Pilih Tema Undangan</span>
                     </div>
                 </div>

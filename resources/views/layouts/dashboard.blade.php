@@ -151,10 +151,36 @@
 </head>
 <body class="bg-[#F8FAFC] text-slate-800 font-sans antialiased min-h-screen selection:bg-[#DBF6FF] selection:text-[#FF2E3A]">
     
-    <!-- Mobile Sticky Top Bar (< md) -->
-    <header class="md:hidden sticky top-0 z-40 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between shadow-xs">
+    <!-- Mobile Floating Top Bar (< md) -->
+    <style>
+        @media (max-width: 767px) {
+            #mobile-dashboard-navbar {
+                position: fixed;
+                top: 8px;
+                left: 10px;
+                right: 10px;
+                z-index: 40;
+                border-radius: 16px;
+                background-color: transparent;
+                border: 1px solid transparent;
+                box-shadow: none;
+                transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, backdrop-filter 0.25s ease;
+            }
+            #mobile-dashboard-navbar.is-scrolled {
+                background-color: rgba(255, 255, 255, 0.96);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+                border-color: rgba(226, 232, 240, 0.85);
+                box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+            }
+            #dashboard-main {
+                padding-top: 4.25rem;
+            }
+        }
+    </style>
+    <header id="mobile-dashboard-navbar" class="md:hidden px-3.5 py-2.5 flex items-center justify-between">
         <div class="flex items-center gap-2.5">
-            <button type="button" onclick="openMobileSidebar()" class="p-2 -ml-1 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition cursor-pointer" aria-label="Buka Menu Sidebar">
+            <button type="button" onclick="openMobileSidebar()" class="p-2 -ml-1 text-slate-700 hover:text-slate-900 hover:bg-white/60 rounded-xl transition cursor-pointer" aria-label="Buka Menu Sidebar">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                 </svg>
@@ -603,6 +629,27 @@
                     document.documentElement.classList.add('sidebar-is-collapsed');
                 }
             } catch (e) {}
+
+            // Mobile floating navbar scroll state (transparent at top, white when scrolled)
+            const mobileNav = document.getElementById('mobile-dashboard-navbar');
+            const mainEl = document.getElementById('dashboard-main');
+            function updateMobileNavBg() {
+                if (!mobileNav) return;
+                const sheetBody = document.querySelector('.wizard-sheet-scroll-body');
+                const scrolled =
+                    window.scrollY > 10 ||
+                    (mainEl && mainEl.scrollTop > 10) ||
+                    (sheetBody && sheetBody.scrollTop > 10);
+                if (scrolled) {
+                    mobileNav.classList.add('is-scrolled');
+                } else {
+                    mobileNav.classList.remove('is-scrolled');
+                }
+            }
+            window.addEventListener('scroll', updateMobileNavBg, { passive: true });
+            if (mainEl) mainEl.addEventListener('scroll', updateMobileNavBg, { passive: true });
+            document.addEventListener('scroll', updateMobileNavBg, true);
+            updateMobileNavBg();
         });
     </script>
 

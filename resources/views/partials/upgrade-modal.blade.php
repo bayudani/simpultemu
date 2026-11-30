@@ -205,7 +205,7 @@
                                 <span class="w-3.5 h-3.5 rounded-full bg-white text-[#FF2E3A] flex items-center justify-center shrink-0 font-bold">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
-                                <span><strong>Buka Seluruh 20 Tema</strong> (Basic + 10 Tema Premium)</span>
+                                <span><strong>Pilih 1 dari 10 Tema Premium Eksklusif</strong></span>
                             </li>
                             <li class="flex items-center gap-1.5 sm:gap-2">
                                 <span class="w-3.5 h-3.5 rounded-full bg-white/20 text-white flex items-center justify-center shrink-0 font-bold">

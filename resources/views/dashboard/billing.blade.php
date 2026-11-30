@@ -74,7 +74,7 @@
             <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/80 block leading-tight">Full Akses Per Undangan</span>
             <h3 class="font-heading text-sm sm:text-base font-bold text-white">Premium</h3>
             <p class="font-serif text-base sm:text-xl font-extrabold text-white">Rp59.000</p>
-            <p class="text-[10.5px] sm:text-[11px] text-white/90 leading-snug sm:leading-relaxed">Tamu &amp; lagu tak terbatas + upload MP3, seluruh 20 tema eksklusif, dan seluruh fitur Premium.</p>
+            <p class="text-[10.5px] sm:text-[11px] text-white/90 leading-snug sm:leading-relaxed">Tamu &amp; lagu tak terbatas + upload MP3, pilih 1 dari 10 tema Premium eksklusif, dan seluruh fitur Premium.</p>
         </div>
     </div>
 

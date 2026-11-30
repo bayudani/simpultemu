@@ -6,6 +6,83 @@
 
 @push('styles')
 <style>
+/* Floating Draggable Bottom Sheet for Wizard Steps 1-6 (Smartphone Only < 768px) */
+@media (max-width: 767px) {
+    .wizard-sheet-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.52);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 30;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .wizard-sheet-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .wizard-bottom-sheet {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 84dvh;
+        max-height: 84dvh;
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(226, 232, 240, 0.85);
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.25), 0 -2px 12px rgba(15, 23, 42, 0.08);
+        z-index: 35;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transform: translateY(50%);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+    .wizard-bottom-sheet.state-expanded {
+        transform: translateY(0);
+    }
+    .wizard-bottom-sheet.state-collapsed {
+        transform: translateY(50%);
+    }
+    .wizard-bottom-sheet.state-closed {
+        transform: translateY(100%);
+        pointer-events: none;
+    }
+    .wizard-bottom-sheet.is-dragging {
+        transition: none !important;
+    }
+
+    .wizard-sheet-scroll-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.75rem 0.85rem 1.75rem;
+    }
+    .wizard-bottom-sheet.state-collapsed .wizard-sheet-scroll-body {
+        overflow-y: hidden;
+    }
+
+    .wizard-mobile-spacer {
+        padding-bottom: 44dvh;
+    }
+}
+
+@media (min-width: 768px) {
+    .wizard-sheet-overlay,
+    .wizard-sheet-handle,
+    .wizard-sheet-reopen-bar {
+        display: none !important;
+    }
+}
+
 /* Keyframe Animations untuk Ornamen Dynamic Multi-Theme Engine */
 @keyframes gentle-sway {
     0%, 100% { transform: rotate(-3deg); }
@@ -359,6 +436,40 @@
                     </button>
                 </div>
             </div>
+
+            <div class="wizard-mobile-spacer md:hidden" aria-hidden="true"></div>
+
+            <!-- Dark Transparent Overlay for Expanded Wizard Sheet (Smartphone Only) -->
+            <div id="wizardSheetOverlay" class="wizard-sheet-overlay md:hidden" aria-hidden="true"></div>
+
+            <!-- Reopen Floating Pill when Wizard Sheet is Closed (Smartphone Only) -->
+            <div id="wizardSheetReopenBar" class="wizard-sheet-reopen-bar hidden md:hidden fixed bottom-4 left-4 right-4 z-35 flex justify-center pointer-events-none">
+                <button type="button" id="wizardSheetReopenBtn" class="pointer-events-auto px-5 py-3 rounded-full bg-[#FF2E3A] hover:bg-[#E01E2A] text-white text-xs font-bold shadow-[0_10px_28px_rgba(255,46,58,0.4)] flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+                    </svg>
+                    <span id="wizardSheetReopenLabel">Buka Form Langkah 1</span>
+                </button>
+            </div>
+
+            <!-- Floating Draggable Bottom Sheet Wrapping Steps 1-6 (Smartphone Only, Static on Desktop) -->
+            <div id="wizardBottomSheet" class="wizard-bottom-sheet">
+                <!-- Drag Handle & Header (Smartphone Only) -->
+                <div id="wizardSheetHandle" class="wizard-sheet-handle md:hidden shrink-0 px-4 pt-3 pb-2.5 border-b border-slate-100 cursor-grab active:cursor-grabbing select-none touch-none">
+                    <div class="relative flex items-center justify-center mb-1.5">
+                        <span class="w-11 h-1.5 rounded-full" style="background-color: #64748B;"></span>
+                        <button type="button" id="wizardSheetClose" class="absolute right-0 -top-0.5 w-7 h-7 rounded-full bg-slate-100 hover:bg-[#FF2E3A]/10 text-slate-500 hover:text-[#FF2E3A] flex items-center justify-center transition cursor-pointer" aria-label="Tutup panel form">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between text-xs">
+                        <span id="wizardSheetStepTitle" class="font-heading font-bold text-slate-900 truncate pr-2">Langkah 1: Pilih Tema Undangan</span>
+                    </div>
+                </div>
+
+                <div class="wizard-sheet-scroll-body">
 
             <!-- ================= STEP 1: PILIH TEMA ================= -->
             <div id="step-content-1" class="wizard-step-pane space-y-6">
@@ -1900,6 +2011,9 @@
                 </div>
             </div>
 
+                </div>
+            </div>
+
         </div>
 </form>
 
@@ -2182,6 +2296,23 @@ function updateStepperBar() {
         }
     }
 
+    const wizardSheetTitleEl = document.getElementById('wizardSheetStepTitle');
+    const wizardReopenLabelEl = document.getElementById('wizardSheetReopenLabel');
+    if (wizardSheetTitleEl) wizardSheetTitleEl.innerText = `Langkah ${currentStep}: ${STEP_TITLES[currentStep - 1]}`;
+    if (wizardReopenLabelEl) wizardReopenLabelEl.innerText = `Buka Form Langkah ${currentStep}`;
+
+    // Scroll inside bottom sheet body to top when changing steps on mobile
+    const wizardSheetBody = document.querySelector('#wizardBottomSheet .wizard-sheet-scroll-body');
+    if (wizardSheetBody && window.innerWidth <= 767) {
+        wizardSheetBody.scrollTop = 0;
+        if (typeof window.setWizardSheetState === 'function') {
+            const ws = document.getElementById('wizardBottomSheet');
+            if (ws && ws.classList.contains('state-closed')) {
+                window.setWizardSheetState('expanded');
+            }
+        }
+    }
+
     // Auto-scroll stepper container on mobile to center the active step
     const activeBtn = document.getElementById('step-btn-' + currentStep);
     const scrollContainer = document.getElementById('stepper-scroll-container');
@@ -2200,6 +2331,163 @@ function updateStepperBar() {
 document.addEventListener('DOMContentLoaded', () => {
     updateStepperBar();
 });
+
+// Floating Draggable Bottom Sheet Controller for Wizard Steps 1-6 (Smartphone Only)
+(function () {
+    const MOBILE_MAX_WIDTH = 767;
+    const sheet = document.getElementById('wizardBottomSheet');
+    const overlay = document.getElementById('wizardSheetOverlay');
+    const handle = document.getElementById('wizardSheetHandle');
+    const closeBtn = document.getElementById('wizardSheetClose');
+    const reopenBar = document.getElementById('wizardSheetReopenBar');
+    const reopenBtn = document.getElementById('wizardSheetReopenBtn');
+
+    if (!sheet || !overlay || !handle) return;
+
+    let currentState = 'collapsed'; // 'expanded' | 'collapsed' | 'closed'
+    let isDragging = false;
+    let dragMoved = false;
+    let startY = 0;
+    let deltaY = 0;
+    let baseY = 0;
+
+    function isMobile() {
+        return window.innerWidth <= MOBILE_MAX_WIDTH;
+    }
+
+    function getCollapsedY() {
+        return Math.round(sheet.offsetHeight * 0.50);
+    }
+
+    function setWizardSheetState(state) {
+        if (!isMobile()) {
+            sheet.style.transform = '';
+            sheet.classList.remove('state-expanded', 'state-collapsed', 'state-closed', 'is-dragging');
+            overlay.classList.remove('is-open');
+            if (reopenBar) reopenBar.classList.add('hidden');
+            return;
+        }
+
+        currentState = state;
+        sheet.style.transform = '';
+        sheet.classList.remove('state-expanded', 'state-collapsed', 'state-closed', 'is-dragging');
+
+        if (state === 'expanded') {
+            sheet.classList.add('state-expanded');
+            overlay.classList.add('is-open');
+            if (reopenBar) reopenBar.classList.add('hidden');
+        } else if (state === 'collapsed') {
+            sheet.classList.add('state-collapsed');
+            overlay.classList.remove('is-open');
+            if (reopenBar) reopenBar.classList.add('hidden');
+        } else {
+            sheet.classList.add('state-closed');
+            overlay.classList.remove('is-open');
+            if (reopenBar) reopenBar.classList.remove('hidden');
+        }
+    }
+
+    window.setWizardSheetState = setWizardSheetState;
+
+    function beginDrag(y) {
+        if (!isMobile()) return;
+        isDragging = true;
+        dragMoved = false;
+        startY = y;
+        deltaY = 0;
+        baseY = currentState === 'collapsed' ? getCollapsedY() : 0;
+        sheet.classList.add('is-dragging');
+    }
+
+    function moveDrag(y) {
+        if (!isDragging || !isMobile()) return;
+        const diff = y - startY;
+        if (Math.abs(diff) > 4) dragMoved = true;
+        deltaY = diff;
+        const maxTranslate = sheet.offsetHeight;
+        const nextY = Math.max(0, Math.min(maxTranslate, baseY + deltaY));
+        sheet.style.transform = 'translateY(' + nextY + 'px)';
+    }
+
+    function finishDrag() {
+        if (!isDragging || !isMobile()) return;
+        isDragging = false;
+        sheet.classList.remove('is-dragging');
+
+        if (!dragMoved) {
+            setWizardSheetState(currentState === 'expanded' ? 'collapsed' : 'expanded');
+            return;
+        }
+
+        const finalY = baseY + deltaY;
+        const collapsedY = getCollapsedY();
+        const closeThreshold = Math.round(sheet.offsetHeight * 0.78);
+
+        if (finalY > closeThreshold) {
+            setWizardSheetState('closed');
+        } else if (finalY > collapsedY * 0.55) {
+            setWizardSheetState('collapsed');
+        } else {
+            setWizardSheetState('expanded');
+        }
+    }
+
+    handle.addEventListener('touchstart', function (e) {
+        if (e.target.closest('#wizardSheetClose')) return;
+        if (e.touches.length === 1) beginDrag(e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (e) {
+        if (isDragging && e.touches.length === 1) moveDrag(e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchend', finishDrag);
+
+    handle.addEventListener('mousedown', function (e) {
+        if (e.target.closest('#wizardSheetClose')) return;
+        beginDrag(e.clientY);
+    });
+
+    window.addEventListener('mousemove', function (e) {
+        if (isDragging) moveDrag(e.clientY);
+    });
+
+    window.addEventListener('mouseup', finishDrag);
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            setWizardSheetState('closed');
+        });
+    }
+
+    overlay.addEventListener('click', function () {
+        setWizardSheetState('collapsed');
+    });
+
+    if (reopenBtn) {
+        reopenBtn.addEventListener('click', function () {
+            setWizardSheetState('expanded');
+        });
+    }
+
+    window.addEventListener('resize', function () {
+        if (!isMobile()) {
+            setWizardSheetState('collapsed');
+        } else if (
+            !sheet.classList.contains('state-expanded') &&
+            !sheet.classList.contains('state-collapsed') &&
+            !sheet.classList.contains('state-closed')
+        ) {
+            setWizardSheetState('collapsed');
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (isMobile()) {
+            setWizardSheetState('collapsed');
+        }
+    });
+})();
 
 // Toast notification helper
 function showToast(msg) {

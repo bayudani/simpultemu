@@ -72,6 +72,87 @@
         margin-bottom: -43px;
     }
 }
+
+/* Floating Draggable Bottom Sheet for Theme Catalog (Smartphone Only < 768px) */
+@media (max-width: 767px) {
+    .theme-sheet-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(15, 23, 42, 0.55);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        z-index: 35;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .theme-sheet-overlay.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .theme-catalog-sheet {
+        position: fixed !important;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 86dvh;
+        max-height: 86dvh;
+        background-color: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-top: 1px solid rgba(226, 232, 240, 0.85);
+        border-radius: 24px 24px 0 0;
+        box-shadow: 0 -14px 40px rgba(15, 23, 42, 0.28), 0 -2px 12px rgba(15, 23, 42, 0.08);
+        z-index: 40;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 0 !important;
+        transform: translateY(58%);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: transform;
+    }
+    .theme-catalog-sheet.state-expanded {
+        transform: translateY(0);
+    }
+    .theme-catalog-sheet.state-collapsed {
+        transform: translateY(58%);
+    }
+    .theme-catalog-sheet.state-closed {
+        transform: translateY(100%);
+        pointer-events: none;
+    }
+    .theme-catalog-sheet.is-dragging {
+        transition: none !important;
+    }
+
+    .theme-sheet-scroll-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        padding: 0.5rem 1rem 2rem;
+    }
+    .theme-catalog-sheet.state-collapsed .theme-sheet-scroll-body {
+        overflow-y: hidden;
+    }
+
+    .theme-hero-mobile-pad {
+        min-height: 100dvh !important;
+        justify-content: flex-start !important;
+        padding-top: 5.5rem !important;
+        padding-bottom: 42dvh !important;
+    }
+}
+
+@media (min-width: 768px) {
+    .theme-sheet-overlay,
+    .theme-sheet-handle,
+    .theme-sheet-reopen-bar {
+        display: none !important;
+    }
+}
 </style>
 @endpush
 
@@ -81,7 +162,7 @@
     @include('partials.light-blue-square-grid')
 
     <!-- Top Hero Banner with Flowing Multi-Layer Wave Divider -->
-    <section class="relative z-10 pt-24 sm:pt-28 md:pt-32 pb-28 sm:pb-32 md:pb-36 min-h-[460px] sm:min-h-[500px] md:min-h-[540px] flex flex-col justify-center text-center overflow-hidden">
+    <section class="theme-hero-mobile-pad relative z-10 pt-24 sm:pt-28 md:pt-32 pb-28 sm:pb-32 md:pb-36 min-h-[460px] sm:min-h-[500px] md:min-h-[540px] flex flex-col justify-center text-center overflow-hidden">
         <!-- Dark Navy Background with Couple Photo & Navy Atmosphere -->
         <div class="absolute inset-0 pointer-events-none -z-10" style="background-color: #0F172A;">
             <div class="absolute inset-0 bg-cover" style="background-image: url('{{ asset('images/themes-banner-mint.jpg') }}?v=20261128_01'); background-position: center 82%; opacity: 0.30;"></div>
@@ -138,8 +219,37 @@
         </div>
     </section>
 
-    <!-- Theme Cards Section (Below the Curved Banner) -->
-    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
+    <!-- Dark Transparent Overlay for Expanded Theme Sheet (Smartphone Only) -->
+    <div id="themeSheetOverlay" class="theme-sheet-overlay md:hidden" aria-hidden="true"></div>
+
+    <!-- Reopen Floating Pill when Sheet is Closed (Smartphone Only) -->
+    <div id="themeSheetReopenBar" class="theme-sheet-reopen-bar hidden md:hidden fixed bottom-4 left-4 right-4 z-40 flex justify-center pointer-events-none">
+        <button type="button" id="themeSheetReopenBtn" class="pointer-events-auto px-5 py-3 rounded-full bg-[#FF2E3A] hover:bg-[#E01E2A] text-white text-xs font-bold shadow-[0_10px_28px_rgba(255,46,58,0.4)] flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/>
+            </svg>
+            <span>Lihat Katalog Tema (20)</span>
+        </button>
+    </div>
+
+    <!-- Theme Cards Section (Static on Desktop, Floating Draggable Bottom Sheet on Smartphone) -->
+    <div id="themeCatalogSheet" class="theme-catalog-sheet relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">
+        <!-- Drag Handle & Header (Smartphone Only) -->
+        <div id="themeSheetHandle" class="theme-sheet-handle md:hidden shrink-0 px-4 pt-3 pb-2.5 border-b border-slate-100 cursor-grab active:cursor-grabbing select-none touch-none">
+            <div class="relative flex items-center justify-center mb-1.5">
+                <span class="w-11 h-1.5 rounded-full" style="background-color: #64748B;"></span>
+                <button type="button" id="themeSheetClose" class="absolute right-0 -top-0.5 w-7 h-7 rounded-full bg-slate-100 hover:bg-[#FF2E3A]/10 text-slate-500 hover:text-[#FF2E3A] flex items-center justify-center transition cursor-pointer" aria-label="Tutup daftar tema">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex items-center justify-between text-xs">
+                <span class="font-heading font-bold text-slate-900">Koleksi 20 Tema Undangan</span>
+            </div>
+        </div>
+
+        <div class="theme-sheet-scroll-body">
 
         <!-- ================= 10 TEMA BASIC (GRATIS) ================= -->
         <div id="section-basic" class="mb-20">
@@ -353,6 +463,7 @@
             </div>
         </div>
 
+        </div>
     </div>
 </div>
 
@@ -393,7 +504,174 @@ function filterCategory(category) {
         btnAll.classList.remove(...inactiveClasses);
         btnAll.classList.add(...activeClasses);
     }
+
+    // Ensure bottom sheet is visible/expanded when filter button is tapped on smartphone
+    if (window.innerWidth < 768 && typeof window.setThemeSheetState === 'function') {
+        const sheetEl = document.getElementById('themeCatalogSheet');
+        if (sheetEl && sheetEl.classList.contains('state-closed')) {
+            window.setThemeSheetState('collapsed');
+        }
+        const bodyEl = sheetEl ? sheetEl.querySelector('.theme-sheet-scroll-body') : null;
+        if (bodyEl) bodyEl.scrollTop = 0;
+    }
 }
+
+// Floating Draggable Bottom Sheet Controller for Theme Catalog (Smartphone Only)
+(function () {
+    const MOBILE_MAX_WIDTH = 767;
+    const sheet = document.getElementById('themeCatalogSheet');
+    const overlay = document.getElementById('themeSheetOverlay');
+    const handle = document.getElementById('themeSheetHandle');
+    const closeBtn = document.getElementById('themeSheetClose');
+    const reopenBar = document.getElementById('themeSheetReopenBar');
+    const reopenBtn = document.getElementById('themeSheetReopenBtn');
+
+    if (!sheet || !overlay || !handle) return;
+
+    let currentState = 'collapsed'; // 'expanded' | 'collapsed' | 'closed'
+    let isDragging = false;
+    let dragMoved = false;
+    let startY = 0;
+    let deltaY = 0;
+    let baseY = 0;
+
+    function isMobile() {
+        return window.innerWidth <= MOBILE_MAX_WIDTH;
+    }
+
+    function getCollapsedY() {
+        return Math.round(sheet.offsetHeight * 0.58);
+    }
+
+    function setThemeSheetState(state) {
+        if (!isMobile()) {
+            sheet.style.transform = '';
+            sheet.classList.remove('state-expanded', 'state-collapsed', 'state-closed', 'is-dragging');
+            overlay.classList.remove('is-open');
+            if (reopenBar) reopenBar.classList.add('hidden');
+            return;
+        }
+
+        currentState = state;
+        sheet.style.transform = '';
+        sheet.classList.remove('state-expanded', 'state-collapsed', 'state-closed', 'is-dragging');
+
+        if (state === 'expanded') {
+            sheet.classList.add('state-expanded');
+            overlay.classList.add('is-open');
+            if (reopenBar) reopenBar.classList.add('hidden');
+        } else if (state === 'collapsed') {
+            sheet.classList.add('state-collapsed');
+            overlay.classList.remove('is-open');
+            if (reopenBar) reopenBar.classList.add('hidden');
+        } else {
+            sheet.classList.add('state-closed');
+            overlay.classList.remove('is-open');
+            if (reopenBar) reopenBar.classList.remove('hidden');
+        }
+    }
+
+    window.setThemeSheetState = setThemeSheetState;
+
+    function beginDrag(y) {
+        if (!isMobile()) return;
+        isDragging = true;
+        dragMoved = false;
+        startY = y;
+        deltaY = 0;
+        baseY = currentState === 'collapsed' ? getCollapsedY() : 0;
+        sheet.classList.add('is-dragging');
+    }
+
+    function moveDrag(y) {
+        if (!isDragging || !isMobile()) return;
+        const diff = y - startY;
+        if (Math.abs(diff) > 4) dragMoved = true;
+        deltaY = diff;
+        const maxTranslate = sheet.offsetHeight;
+        const nextY = Math.max(0, Math.min(maxTranslate, baseY + deltaY));
+        sheet.style.transform = 'translateY(' + nextY + 'px)';
+    }
+
+    function finishDrag() {
+        if (!isDragging || !isMobile()) return;
+        isDragging = false;
+        sheet.classList.remove('is-dragging');
+
+        if (!dragMoved) {
+            setThemeSheetState(currentState === 'expanded' ? 'collapsed' : 'expanded');
+            return;
+        }
+
+        const finalY = baseY + deltaY;
+        const collapsedY = getCollapsedY();
+        const closeThreshold = Math.round(sheet.offsetHeight * 0.80);
+
+        if (finalY > closeThreshold) {
+            setThemeSheetState('closed');
+        } else if (finalY > collapsedY * 0.55) {
+            setThemeSheetState('collapsed');
+        } else {
+            setThemeSheetState('expanded');
+        }
+    }
+
+    handle.addEventListener('touchstart', function (e) {
+        if (e.target.closest('#themeSheetClose')) return;
+        if (e.touches.length === 1) beginDrag(e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', function (e) {
+        if (isDragging && e.touches.length === 1) moveDrag(e.touches[0].clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchend', finishDrag);
+
+    handle.addEventListener('mousedown', function (e) {
+        if (e.target.closest('#themeSheetClose')) return;
+        beginDrag(e.clientY);
+    });
+
+    window.addEventListener('mousemove', function (e) {
+        if (isDragging) moveDrag(e.clientY);
+    });
+
+    window.addEventListener('mouseup', finishDrag);
+
+    if (closeBtn) {
+        closeBtn.addEventListener('click', function () {
+            setThemeSheetState('closed');
+        });
+    }
+
+    overlay.addEventListener('click', function () {
+        setThemeSheetState('collapsed');
+    });
+
+    if (reopenBtn) {
+        reopenBtn.addEventListener('click', function () {
+            setThemeSheetState('expanded');
+        });
+    }
+
+    window.addEventListener('resize', function () {
+        if (!isMobile()) {
+            setThemeSheetState('collapsed');
+        } else if (
+            !sheet.classList.contains('state-expanded') &&
+            !sheet.classList.contains('state-collapsed') &&
+            !sheet.classList.contains('state-closed')
+        ) {
+            setThemeSheetState('collapsed');
+        }
+    });
+
+    document.addEventListener('DOMContentLoaded', function () {
+        if (isMobile()) {
+            setThemeSheetState('collapsed');
+        }
+    });
+})();
 
 // Close modal on Escape key
 document.addEventListener('keydown', function(e) {

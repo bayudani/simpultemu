@@ -35,127 +35,127 @@
         </div>
 
         <!-- Cards Container -->
-        <div class="flex-1 overflow-y-auto p-3 sm:p-4 lg:p-4.5 bg-slate-50/50">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 sm:gap-3.5 lg:gap-4 items-stretch">
+        <div class="flex-1 overflow-y-auto p-2.5 sm:p-4 lg:p-4.5 bg-slate-50/50">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 sm:gap-3.5 lg:gap-4 items-stretch">
                 
                 <!-- CARD 1: Add-On Paket Basic 1 -->
-                <div id="card-package-basic_addon_1" class="relative bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 lg:p-4 flex flex-col justify-between shadow-xs transition group">
-                    <div class="space-y-2.5 sm:space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="w-8 h-8 rounded-xl bg-rose-50 text-[#FF2E3A] flex items-center justify-center border border-rose-200 shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <div id="card-package-basic_addon_1" class="relative bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4 flex flex-col justify-between shadow-xs transition group">
+                    <div class="space-y-2 sm:space-y-3">
+                        <div class="flex items-center justify-between gap-1">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-rose-50 text-[#FF2E3A] flex items-center justify-center border border-rose-200 shrink-0">
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                                 </svg>
                             </div>
-                            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">
+                            <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">
                                 Add-On 1
                             </span>
                         </div>
                         <div>
-                            <h4 class="font-serif text-sm sm:text-base font-bold text-slate-900 leading-tight">Add-On Paket Basic 1</h4>
-                            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 leading-snug">Solusi pas untuk menambah undangan keluarga dekat.</p>
-                            <div id="badge-addon1-theme-warning" class="hidden mt-1.5 p-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[9px] sm:text-[9.5px] font-bold text-center flex items-center justify-center gap-1">
+                            <h4 class="font-serif text-xs sm:text-base font-bold text-slate-900 leading-tight">Add-On Paket Basic 1</h4>
+                            <p class="text-[9.5px] sm:text-[11px] text-slate-500 mt-0.5 leading-snug">Solusi pas untuk menambah undangan keluarga dekat.</p>
+                            <div id="badge-addon1-theme-warning" class="hidden mt-1.5 p-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] sm:text-[9.5px] font-bold text-center flex items-center justify-center gap-1 leading-tight">
                                 <svg class="w-3 h-3 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                                 <span>Hanya Tambah Tamu (Tidak Buka Tema Premium)</span>
                             </div>
                         </div>
-                        <div class="pt-2 sm:pt-2.5 border-t border-slate-100">
-                            <div class="font-serif text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">
+                        <div class="pt-1.5 sm:pt-2.5 border-t border-slate-100">
+                            <div class="font-serif text-base sm:text-2xl font-extrabold text-slate-900 leading-none">
                                 Rp17.000
                             </div>
-                            <span class="text-[9.5px] sm:text-[10px] text-slate-400 mt-0.5 block">Sekali bayar per undangan</span>
+                            <span class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5 block">Sekali bayar per undangan</span>
                         </div>
-                        <ul class="space-y-1.5 sm:space-y-2 pt-1 text-[10.5px] sm:text-[11px] text-slate-700">
-                            <li class="flex items-center gap-1.5 sm:gap-2">
-                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <ul class="space-y-1 sm:space-y-2 pt-0.5 sm:pt-1 text-[9.5px] sm:text-[11px] text-slate-700 leading-snug">
+                            <li class="flex items-start sm:items-center gap-1.5 sm:gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
                                 <span>Tambahan 7 Nama Tamu (<strong>Total 12 Tamu</strong>)</span>
                             </li>
-                            <li class="flex items-center gap-1.5 sm:gap-2">
-                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <li class="flex items-start sm:items-center gap-1.5 sm:gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
                                 <span>Tambahan 5 Lagu (<strong>Total 10 Lagu</strong>)</span>
                             </li>
-                            <li class="flex items-center gap-1.5 sm:gap-2 text-slate-500">
-                                <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                            <li class="flex items-start sm:items-center gap-1.5 sm:gap-2 text-slate-500">
+                                <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
                                 <span>Akses 10 Tema Basic Pilihan</span>
                             </li>
                         </ul>
                     </div>
-                    <div class="pt-3 sm:pt-3.5">
-                        <button type="button" id="btn-checkout-addon-1" onclick="checkoutPackage('basic_addon_1', this)" class="w-full py-1.5 sm:py-2 px-3 rounded-xl border-2 border-[#FF2E3A] text-[#FF2E3A] hover:bg-[#FF2E3A] hover:text-white font-bold text-[11px] sm:text-xs text-center transition cursor-pointer flex items-center justify-center gap-1 shadow-2xs">
+                    <div class="pt-2.5 sm:pt-3.5">
+                        <button type="button" id="btn-checkout-addon-1" onclick="checkoutPackage('basic_addon_1', this)" class="w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl border-2 border-[#FF2E3A] text-[#FF2E3A] hover:bg-[#FF2E3A] hover:text-white font-bold text-[10px] sm:text-xs text-center transition cursor-pointer flex items-center justify-center gap-1 shadow-2xs">
                             <span>Dapatkan Sekarang</span>
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </button>
                     </div>
                 </div>
 
                 <!-- CARD 2: Add-On Paket Basic 2 -->
-                <div id="card-package-basic_addon_2" class="relative bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl sm:rounded-2xl p-3 sm:p-3.5 lg:p-4 flex flex-col justify-between shadow-xs transition group">
-                    <div class="space-y-2.5 sm:space-y-3">
-                        <div class="flex items-center justify-between">
-                            <div class="w-8 h-8 rounded-xl bg-rose-50 text-[#FF2E3A] flex items-center justify-center border border-rose-200 shrink-0">
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <div id="card-package-basic_addon_2" class="relative bg-white border-2 border-slate-200 hover:border-slate-300 rounded-xl sm:rounded-2xl p-2.5 sm:p-3.5 lg:p-4 flex flex-col justify-between shadow-xs transition group">
+                    <div class="space-y-2 sm:space-y-3">
+                        <div class="flex items-center justify-between gap-1">
+                            <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-rose-50 text-[#FF2E3A] flex items-center justify-center border border-rose-200 shrink-0">
+                                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
                                 </svg>
                             </div>
-                            <span class="px-2 py-0.5 rounded-full text-[9px] sm:text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">
+                            <span class="px-1.5 sm:px-2 py-0.5 rounded-full text-[8.5px] sm:text-[10px] font-bold uppercase tracking-wider bg-slate-100 text-slate-700">
                                 Add-On 2
                             </span>
                         </div>
                         <div>
-                            <h4 class="font-serif text-sm sm:text-base font-bold text-slate-900 leading-tight">Add-On Paket Basic 2</h4>
-                            <p class="text-[10px] sm:text-[11px] text-slate-500 mt-0.5 leading-snug">Pilihan terbaik untuk undangan kerabat &amp; teman kantor.</p>
-                            <div id="badge-addon2-theme-warning" class="hidden mt-1.5 p-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[9px] sm:text-[9.5px] font-bold text-center flex items-center justify-center gap-1">
+                            <h4 class="font-serif text-xs sm:text-base font-bold text-slate-900 leading-tight">Add-On Paket Basic 2</h4>
+                            <p class="text-[9.5px] sm:text-[11px] text-slate-500 mt-0.5 leading-snug">Pilihan terbaik untuk undangan kerabat &amp; teman kantor.</p>
+                            <div id="badge-addon2-theme-warning" class="hidden mt-1.5 p-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-[8.5px] sm:text-[9.5px] font-bold text-center flex items-center justify-center gap-1 leading-tight">
                                 <svg class="w-3 h-3 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
                                 </svg>
                                 <span>Hanya Tambah Tamu (Tidak Buka Tema Premium)</span>
                             </div>
                         </div>
-                        <div class="pt-2 sm:pt-2.5 border-t border-slate-100">
-                            <div class="font-serif text-xl sm:text-2xl font-extrabold text-slate-900 leading-none">
+                        <div class="pt-1.5 sm:pt-2.5 border-t border-slate-100">
+                            <div class="font-serif text-base sm:text-2xl font-extrabold text-slate-900 leading-none">
                                 Rp25.000
                             </div>
-                            <span class="text-[9.5px] sm:text-[10px] text-slate-400 mt-0.5 block">Sekali bayar per undangan</span>
+                            <span class="text-[9px] sm:text-[10px] text-slate-400 mt-0.5 block">Sekali bayar per undangan</span>
                         </div>
-                        <ul class="space-y-1.5 sm:space-y-2 pt-1 text-[10.5px] sm:text-[11px] text-slate-700">
-                            <li class="flex items-center gap-1.5 sm:gap-2">
-                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <ul class="space-y-1 sm:space-y-2 pt-0.5 sm:pt-1 text-[9.5px] sm:text-[11px] text-slate-700 leading-snug">
+                            <li class="flex items-start sm:items-center gap-1.5 sm:gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
                                 <span>Tambahan 12 Nama Tamu (<strong>Total 17 Tamu</strong>)</span>
                             </li>
-                            <li class="flex items-center gap-1.5 sm:gap-2">
-                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                            <li class="flex items-start sm:items-center gap-1.5 sm:gap-2">
+                                <span class="w-3.5 h-3.5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
                                 <span>Akses Lengkap 20 Lagu (<strong>Total 20 Lagu</strong>)</span>
                             </li>
-                            <li class="flex items-center gap-1.5 sm:gap-2 text-slate-500">
-                                <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0">
+                            <li class="flex items-start sm:items-center gap-1.5 sm:gap-2 text-slate-500">
+                                <span class="w-3.5 h-3.5 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0">
                                     <svg class="w-2 h-2" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
                                 <span>Akses 10 Tema Basic Pilihan</span>
                             </li>
                         </ul>
                     </div>
-                    <div class="pt-3 sm:pt-3.5">
-                        <button type="button" id="btn-checkout-addon-2" onclick="checkoutPackage('basic_addon_2', this)" class="w-full py-1.5 sm:py-2 px-3 rounded-xl border-2 border-[#FF2E3A] text-[#FF2E3A] hover:bg-[#FF2E3A] hover:text-white font-bold text-[11px] sm:text-xs text-center transition cursor-pointer flex items-center justify-center gap-1 shadow-2xs">
+                    <div class="pt-2.5 sm:pt-3.5">
+                        <button type="button" id="btn-checkout-addon-2" onclick="checkoutPackage('basic_addon_2', this)" class="w-full py-1.5 sm:py-2 px-2 sm:px-3 rounded-lg sm:rounded-xl border-2 border-[#FF2E3A] text-[#FF2E3A] hover:bg-[#FF2E3A] hover:text-white font-bold text-[10px] sm:text-xs text-center transition cursor-pointer flex items-center justify-center gap-1 shadow-2xs">
                             <span>Dapatkan Sekarang</span>
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                            <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                         </button>
                     </div>
                 </div>
 
                 <!-- CARD 3: Premium (Highlighted Red) -->
-                <div id="card-package-premium" class="relative bg-gradient-to-br from-[#FF2E3A] to-[#D61824] text-white rounded-xl sm:rounded-2xl p-3 sm:p-3.5 lg:p-4 flex flex-col justify-between shadow-xl ring-2 ring-[#FF2E3A]/40 transition group">
+                <div id="card-package-premium" class="col-span-2 md:col-span-1 relative bg-gradient-to-br from-[#FF2E3A] to-[#D61824] text-white rounded-xl sm:rounded-2xl p-3 sm:p-3.5 lg:p-4 flex flex-col justify-between shadow-xl ring-2 ring-[#FF2E3A]/40 transition group mt-1 md:mt-0">
                     <div class="absolute -top-2.5 right-3">
                         <span class="px-2.5 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider bg-white text-[#FF2E3A] shadow-md border border-rose-200">
                             Paling Populer

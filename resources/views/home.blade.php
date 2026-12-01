@@ -49,6 +49,21 @@
         .feature-navy-glass-icon svg {
             color: #FF4055 !important;
         }
+        @media (min-width: 1024px) {
+            .hero-main-heading {
+                font-size: 42px !important;
+            }
+        }
+        @media (min-width: 1280px) {
+            .hero-main-heading {
+                font-size: 48px !important;
+            }
+        }
+        @media (min-width: 1536px) {
+            .hero-main-heading {
+                font-size: 52px !important;
+            }
+        }
     </style>
 
     <!-- Hero Scroll Stage (Banner Sticky Sementara Teks & HP Naik Memudar Sebelum Masuk Section Tema) -->
@@ -89,7 +104,7 @@
                     </div>
 
                     <!-- Main Heading: Solusi Undangan Digital Modern & Praktis Untuk Hari Pernikahanmu (3 Baris) -->
-                    <h1 class="reveal-init reveal-up delay-250 text-white font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[38px] xl:text-[44px] 2xl:text-[48px] leading-[1.18] tracking-tight">
+                    <h1 class="hero-main-heading reveal-init reveal-up delay-250 text-white font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[38px] xl:text-[44px] 2xl:text-[48px] leading-[1.18] tracking-tight">
                         <span class="block">Platform Undangan Digital</span>
                         <span class="block text-[#FF2E3A]">Modern &amp; Praktis</span>
                         <span class="block">Untuk Hari Pernikahanmu</span>

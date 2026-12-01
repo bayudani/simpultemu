@@ -190,7 +190,7 @@
                     <svg class="w-3.5 h-3.5 text-[#FF2E3A] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
                     </svg>
-                    <span>Dynamic Multi-Theme Engine</span>
+                    <span>WEDDING INVITATION COLLECTION</span>
                 </span>
             </div>
 
@@ -256,7 +256,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-[#E7E0D6] gap-2">
                 <div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 flex items-center gap-3">
-                        <span>Tema Basic Harmony</span>
+                        <span>Tema Basic</span>
                         <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-sans">
                             Gratis Undangan Pertama
                         </span>
@@ -362,7 +362,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-slate-200 gap-2">
                 <div>
                     <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 flex items-center gap-3">
-                        <span>Tema Premium Serenade</span>
+                        <span>Tema Premium</span>
                         <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8] font-sans">
                             Rp 59.000
                         </span>

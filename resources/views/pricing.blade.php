@@ -324,12 +324,15 @@
                     </p>
                 </div>
 
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5 shrink-0">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5 shrink-0">
                     <div class="flex items-center justify-center px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-slate-50/90 border border-slate-200 hover:border-[#0284C7]/40 transition">
                         <img src="{{ asset('images/payments/dana.png') }}" alt="DANA" class="h-5 sm:h-6 w-auto object-contain">
                     </div>
                     <div class="flex items-center justify-center px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-slate-50/90 border border-slate-200 hover:border-[#0284C7]/40 transition">
                         <img src="{{ asset('images/payments/shopeepay.png') }}" alt="ShopeePay" class="h-5 sm:h-6 w-auto object-contain">
+                    </div>
+                    <div class="flex items-center justify-center px-3 sm:px-5 py-2 sm:py-2.5 rounded-xl bg-slate-50/90 border border-slate-200 hover:border-[#0284C7]/40 transition">
+                        <img src="{{ asset('images/payments/qris-shopeepay.png') }}" alt="QRIS ShopeePay" class="h-8 sm:h-9 w-auto object-contain">
                     </div>
                     <div class="flex items-center justify-center px-3 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-slate-50/90 border border-slate-200 hover:border-[#0284C7]/40 transition">
                         <img src="{{ asset('images/payments/briva.png') }}" alt="BRIVA - BRI Virtual Account" class="h-6 sm:h-7 w-auto object-contain">

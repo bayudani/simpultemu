@@ -122,7 +122,7 @@
                 transform: translate3d(var(--to-x), var(--to-y), 0) scale(1, 1);
             }
         }
-        #dashboard-sidebar.has-sliding-indicator .sidebar-nav-item.is-active-nav {
+        #dashboard-sidebar.has-sliding-indicator #dashboard-sidebar-nav .sidebar-nav-item.is-active-nav {
             background-color: transparent !important;
             box-shadow: none !important;
         }
@@ -238,7 +238,6 @@
     <div class="min-h-screen flex flex-col md:flex-row">
         <!-- Sidebar Kiri (Desktop Sticky & Mobile Drawer) -->
         <aside id="dashboard-sidebar" class="fixed md:sticky top-0 inset-y-0 left-0 z-50 md:z-30 w-56 h-screen bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 shadow-2xl md:shadow-none -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out">
-            <div id="sidebar-active-indicator" aria-hidden="true"></div>
             <div class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 <!-- Sidebar Header: Logo & Tombol Tutup/Buka Sidebar di dalam Sidebar (Seperti Google) -->
                 <div class="sidebar-header-box px-3.5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 min-h-[58px]">
@@ -290,7 +289,8 @@
                 </div>
 
                 <!-- Navigation Menu -->
-                <nav class="p-2.5 sm:p-3 space-y-1.5 overflow-y-auto overflow-x-hidden flex-1">
+                <nav id="dashboard-sidebar-nav" class="relative p-2.5 sm:p-3 space-y-1.5 overflow-y-auto overflow-x-hidden flex-1">
+                    <div id="sidebar-active-indicator" aria-hidden="true"></div>
                     <!-- 1. Menu: Dashboard -->
                     <a href="{{ route('dashboard') }}" data-sidebar-tooltip="Dashboard" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -456,19 +456,20 @@
             </div>
         </aside>
         <script>
-            // Experimental: Smooth Card Slide Active Indicator di Sidebar
+            // Experimental: Smooth Card Slide Active Indicator di Sidebar (Scoped di dalam nav agar terklip rapi saat scroll)
             (function() {
                 var STORAGE_KEY = 'simpultemu_sidebar_prev_rect';
                 var sidebar = document.getElementById('dashboard-sidebar');
+                var navEl = document.getElementById('dashboard-sidebar-nav');
                 var indicator = document.getElementById('sidebar-active-indicator');
-                if (!sidebar || !indicator) return;
+                if (!sidebar || !navEl || !indicator) return;
 
                 function getRelativeRect(el) {
-                    var sRect = sidebar.getBoundingClientRect();
+                    var nRect = navEl.getBoundingClientRect();
                     var eRect = el.getBoundingClientRect();
                     return {
-                        top: eRect.top - sRect.top,
-                        left: eRect.left - sRect.left,
+                        top: (eRect.top - nRect.top) + navEl.scrollTop,
+                        left: (eRect.left - nRect.left) + navEl.scrollLeft,
                         width: eRect.width,
                         height: eRect.height
                     };
@@ -483,7 +484,7 @@
                 }
 
                 function syncIndicator() {
-                    var active = sidebar.querySelector('.sidebar-nav-item.is-active-nav');
+                    var active = navEl.querySelector('.sidebar-nav-item.is-active-nav');
                     if (!active) {
                         indicator.style.opacity = '0';
                         return;
@@ -493,7 +494,11 @@
 
                 sidebar.classList.add('has-sliding-indicator');
 
-                var activeItem = sidebar.querySelector('.sidebar-nav-item.is-active-nav');
+                var activeItem = navEl.querySelector('.sidebar-nav-item.is-active-nav');
+                if (activeItem && typeof activeItem.scrollIntoView === 'function') {
+                    activeItem.scrollIntoView({ block: 'nearest' });
+                }
+
                 var prevData = null;
                 try {
                     var raw = sessionStorage.getItem(STORAGE_KEY);
@@ -542,9 +547,9 @@
                     syncIndicator();
                 }
 
-                sidebar.querySelectorAll('.sidebar-nav-item').forEach(function(link) {
+                navEl.querySelectorAll('.sidebar-nav-item').forEach(function(link) {
                     link.addEventListener('click', function() {
-                        var currentActive = sidebar.querySelector('.sidebar-nav-item.is-active-nav');
+                        var currentActive = navEl.querySelector('.sidebar-nav-item.is-active-nav');
                         var rectToSave = currentActive ? getRelativeRect(currentActive) : getRelativeRect(link);
                         try {
                             sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
@@ -558,10 +563,6 @@
                     });
                 });
 
-                var navEl = sidebar.querySelector('nav');
-                if (navEl) {
-                    navEl.addEventListener('scroll', syncIndicator, { passive: true });
-                }
                 window.addEventListener('resize', syncIndicator);
                 sidebar.addEventListener('transitionend', function(e) {
                     if (e.target === sidebar && (e.propertyName === 'width' || e.propertyName === 'transform')) {

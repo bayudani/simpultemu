@@ -8,7 +8,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Daftar Seluruh Undangan</h1>
+            <h1 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Daftar Seluruh Undangan</h1>
             <p class="text-sm text-slate-500 mt-1">Pantau seluruh undangan digital yang dibuat oleh pengguna di sistem.</p>
         </div>
         <div class="text-xs font-semibold text-slate-500 bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-xs">

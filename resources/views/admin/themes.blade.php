@@ -8,7 +8,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Katalog Tema Undangan</h1>
+            <h1 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Katalog Tema Undangan</h1>
             <p class="text-sm text-slate-500 mt-1">Kelola status aktif/nonaktif, tier harga, dan konfigurasi template lagu preset seluruh 20 tema pernikahan.</p>
         </div>
         <div class="flex items-center gap-2 flex-wrap">

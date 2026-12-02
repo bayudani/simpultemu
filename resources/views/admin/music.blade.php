@@ -8,7 +8,7 @@
     <!-- Header -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Pustaka Musik Undangan</h1>
+            <h1 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Pustaka Musik Undangan</h1>
             <p class="text-sm text-slate-500 mt-1">Kelola musik latar yang dapat dipilih oleh calon pengantin untuk undangan pernikahan mereka.</p>
         </div>
         <div class="flex items-center gap-2.5">

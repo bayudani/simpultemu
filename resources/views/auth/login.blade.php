@@ -99,7 +99,7 @@ body {
             </div>
 
             <!-- Headline Utama (Gaya Banner Beranda / Satu Platform) -->
-            <h1 class="font-heading text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-[1.18] mb-3">
+            <h1 class="font-heading text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-[1.18] mb-3" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Mulai Undangan Digital Anda dalam <span class="text-[#FF2E3A] inline-block">Satu Platform</span>
             </h1>
 
@@ -143,7 +143,7 @@ body {
                     <a href="{{ route('home') }}" class="inline-block mb-1.5 transition-transform hover:scale-105 focus:outline-none" aria-label="SimpulTemu Beranda">
                         <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-7 sm:h-8 w-auto mx-auto object-contain">
                     </a>
-                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900 leading-tight">Masuk ke SimpulTemu</h2>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Masuk ke SimpulTemu</h2>
                     <p class="mt-0.5 text-xs text-slate-500 font-sans">Buat undangan pernikahan impianmu</p>
                 </div>
 

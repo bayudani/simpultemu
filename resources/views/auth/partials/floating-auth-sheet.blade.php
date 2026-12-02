@@ -99,7 +99,7 @@
                 <a href="{{ route('home') }}" class="inline-block mb-1.5 focus:outline-none" aria-label="SimpulTemu Beranda">
                     <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-7 w-auto mx-auto object-contain">
                 </a>
-                <h2 class="text-lg font-heading font-bold text-slate-900 leading-tight">Masuk ke SimpulTemu</h2>
+                <h2 class="text-lg font-heading font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Masuk ke SimpulTemu</h2>
                 <p class="mt-0.5 text-xs text-slate-500 font-sans">Buat undangan pernikahan impianmu</p>
             </div>
 
@@ -181,7 +181,7 @@
                 <a href="{{ route('home') }}" class="inline-block mb-1.5 focus:outline-none" aria-label="SimpulTemu Beranda">
                     <img src="{{ asset('images/logo/logo-simpultemu.png') }}" alt="SimpulTemu" class="h-7 w-auto mx-auto object-contain">
                 </a>
-                <h2 class="text-lg font-heading font-bold text-slate-900 leading-tight">Daftar SimpulTemu</h2>
+                <h2 class="text-lg font-heading font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Daftar SimpulTemu</h2>
                 <p class="mt-0.5 text-xs text-slate-500 font-sans">Mulai buat undangan pernikahan digitalmu</p>
             </div>
 

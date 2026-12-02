@@ -20,7 +20,7 @@
             <span class="inline-block px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-100 text-amber-800 border border-amber-200 mb-3">
                 Kuota Undangan Pertama Sudah Digunakan
             </span>
-            <h1 class="font-heading text-2xl sm:text-3xl font-bold text-slate-900">
+            <h1 class="font-heading text-2xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Buat Undangan Berikutnya
             </h1>
             <p class="text-sm text-slate-600 mt-1.5 leading-relaxed max-w-2xl">

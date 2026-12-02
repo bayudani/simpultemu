@@ -49,19 +49,62 @@
         .feature-navy-glass-icon svg {
             color: #FF4055 !important;
         }
-        @media (min-width: 1024px) {
+        .hero-main-heading {
+            font-size: clamp(29px, 8vw, 36px) !important;
+            line-height: 1.06 !important;
+            letter-spacing: -0.025em !important;
+        }
+        @media (min-width: 640px) {
             .hero-main-heading {
-                font-size: 46px !important;
+                font-size: 42px !important;
             }
         }
-        @media (min-width: 1280px) {
+        @media (min-width: 768px) {
+            .hero-main-heading {
+                font-size: 48px !important;
+            }
+        }
+        @media (min-width: 1024px) {
             .hero-main-heading {
                 font-size: 52px !important;
             }
         }
+        @media (min-width: 1280px) {
+            .hero-main-heading {
+                font-size: 58px !important;
+            }
+        }
         @media (min-width: 1536px) {
             .hero-main-heading {
-                font-size: 56px !important;
+                font-size: 64px !important;
+            }
+        }
+        .hero-wave-svg {
+            height: 150px !important;
+        }
+        @media (min-width: 640px) {
+            .hero-wave-svg {
+                height: 195px !important;
+            }
+        }
+        @media (min-width: 768px) {
+            .hero-wave-svg {
+                height: 240px !important;
+            }
+        }
+        @media (min-width: 1024px) {
+            .hero-wave-svg {
+                height: 280px !important;
+            }
+        }
+        @media (min-width: 1280px) {
+            .hero-wave-svg {
+                height: 325px !important;
+            }
+        }
+        @media (min-width: 1536px) {
+            .hero-wave-svg {
+                height: 365px !important;
             }
         }
         @keyframes heroFeatureMarquee {
@@ -129,12 +172,12 @@
         <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
                 <!-- Left Column: Slogan, Typewriter, Description, CTAs (Naik & Memudar Saat Scroll) -->
-                <div id="hero-parallax-text" class="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-5 z-10 lg:pr-2 xl:pr-4 lg:-mt-4" style="will-change: transform, opacity;">
+                <div id="hero-parallax-text" class="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-3.5 z-10 lg:pr-2 xl:pr-4 lg:-mt-4" style="will-change: transform, opacity;">
                     <!-- Main Heading: Solusi Undangan Digital Modern & Praktis Untuk Hari Pernikahanmu (3 Baris) -->
-                    <h1 class="hero-main-heading reveal-init reveal-up delay-250 text-white font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[38px] xl:text-[44px] 2xl:text-[48px] leading-[1.18] tracking-tight">
-                        <span class="block">Solusi Undangan Digital</span>
+                    <h1 class="hero-main-heading reveal-init reveal-up delay-250 text-white font-heading font-bold text-[32px] sm:text-[40px] md:text-[50px] lg:text-[52px] xl:text-[58px] 2xl:text-[64px]" style="font-family: 'Outfit', var(--font-heading); line-height: 1.06; letter-spacing: -0.025em;">
+                        <span class="block">Undangan Digital</span>
                         <span class="block text-[#FF2E3A]">Modern &amp; Praktis</span>
-                        <span class="block">Untuk Hari Pernikahanmu</span>
+                        <span class="block">Untuk Hari Bahagiamu</span>
                     </h1>
 
                     <p class="reveal-init reveal-up delay-400 font-sans text-slate-300 text-xs sm:text-sm lg:text-base font-normal leading-relaxed max-w-lg mx-auto lg:mx-0">
@@ -235,6 +278,12 @@
                             max-height: 270px !important;
                         }
                     }
+                    @media (min-width: 1024px) {
+                        #hero-parallax-phones {
+                            margin-top: -32px !important;
+                            padding-top: 0 !important;
+                        }
+                    }
                 </style>
                 <div id="hero-parallax-phones" class="lg:col-span-5 relative w-full flex items-center justify-center lg:justify-center z-20 mt-4 sm:mt-6 lg:mt-0 pt-1 sm:pt-4" style="will-change: transform, opacity;">
                     <div class="hero-phone-container reveal-init reveal-scale delay-200 relative w-full max-w-xs sm:max-w-sm lg:max-w-[390px] xl:max-w-[430px] group">
@@ -271,7 +320,7 @@
 
         <!-- Multi-Layer Sweeping Wave Divider (Persis Referensi: Melengkung Naik ke Kanan Membingkai HP) -->
         <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
-            <svg class="relative block w-full h-[120px] sm:h-[160px] md:h-[200px] lg:h-[240px] xl:h-[280px] 2xl:h-[320px]" viewBox="0 0 1440 300" preserveAspectRatio="none">
+            <svg class="hero-wave-svg relative block w-full h-[120px] sm:h-[160px] md:h-[200px] lg:h-[240px] xl:h-[280px] 2xl:h-[320px]" viewBox="0 0 1440 300" preserveAspectRatio="none">
                 <!-- Layer 1: Pita Atas (Soft Translucent Ice-Blue) yang naik tinggi di belakang HP hingga 42/300 -->
                 <path d="M0,245 C360,260 540,210 720,150 C900,90 1180,45 1440,42 L1440,300 L0,300 Z" fill="#DBF6FF" opacity="0.30"></path>
                 <!-- Layer 2: Pita Tengah (Luminous Pastel Ice-Blue) membingkai di antara pita atas dan putih dasar -->
@@ -303,7 +352,7 @@
                 <span class="reveal-init reveal-down delay-100 inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                     Koleksi Desain Pernikahan
                 </span>
-                <h2 class="reveal-init reveal-up delay-250 font-heading text-3xl sm:text-4xl md:text-5xl font-bold" style="color: #162E54;">
+                <h2 class="reveal-init reveal-up delay-250 font-heading text-3xl sm:text-4xl md:text-5xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                     Koleksi Tema <span class="text-[#FF2E3A]">Pilihan</span>
                 </h2>
                 <p class="reveal-init reveal-up delay-400 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal">
@@ -412,7 +461,7 @@
                 <span class="reveal-init reveal-down delay-100 inline-block px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase backdrop-blur-md" style="background-color: rgba(219, 246, 255, 0.14); color: #DBF6FF; border: 1px solid rgba(219, 246, 255, 0.3);">
                     Fitur Terlengkap
                 </span>
-                <h2 class="reveal-init reveal-up delay-250 font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white">
+                <h2 class="reveal-init reveal-up delay-250 font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-white" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                     Semua Kebutuhan Acara dalam <span class="text-[#FF2E3A]">Satu Tautan</span>
                 </h2>
                 <p class="reveal-init reveal-up delay-400 text-xs sm:text-lg text-slate-300 max-w-2xl mx-auto font-normal">
@@ -486,7 +535,7 @@
                 <span class="reveal-init reveal-down delay-100 inline-block px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                     Keunggulan SimpulTemu
                 </span>
-                <h2 class="reveal-init reveal-up delay-250 font-heading text-2xl sm:text-4xl md:text-5xl font-bold" style="color: #162E54;">
+                <h2 class="reveal-init reveal-up delay-250 font-heading text-2xl sm:text-4xl md:text-5xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                     Mengapa <span class="text-[#FF2E3A]">Memilih</span> Kami?
                 </h2>
             </div>
@@ -538,7 +587,7 @@
             <span class="reveal-init reveal-down delay-100 inline-block px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                 Wujudkan Hari Istimewa
             </span>
-            <h2 class="reveal-init reveal-up delay-250 font-heading text-2xl sm:text-4xl md:text-5xl font-bold leading-tight" style="color: #162E54;">
+            <h2 class="reveal-init reveal-up delay-250 font-heading text-2xl sm:text-4xl md:text-5xl font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Siap Membagikan Kebahagiaan Anda dengan <span class="text-[#FF2E3A]">Undangan Sempurna?</span>
             </h2>
             <p class="reveal-init reveal-up delay-400 text-xs sm:text-lg text-slate-600 font-normal max-w-2xl mx-auto">

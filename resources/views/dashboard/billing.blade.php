@@ -10,7 +10,7 @@
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                 Status Akun &amp; Kuota
             </span>
-            <h1 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">
+            <h1 class="font-heading text-xl sm:text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Paket &amp; Riwayat Pembayaran
             </h1>
             <div class="pt-1 flex flex-wrap items-center gap-2 text-xs">
@@ -54,25 +54,25 @@
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-1 sm:space-y-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-[#0284C7] block leading-tight">Undangan Pertama &amp; Slot Basic</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold text-slate-900">Basic</h3>
+            <h3 class="font-heading text-sm sm:text-base font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Basic</h3>
             <p class="font-serif text-base sm:text-xl font-extrabold text-[#FF2E3A]">Gratis <span class="text-[10px] sm:text-xs font-sans font-semibold text-slate-500 block sm:inline">/ ke-2 Rp10.000</span></p>
             <p class="text-[10.5px] sm:text-[11px] text-slate-600 leading-snug sm:leading-relaxed">5 nama tamu, 5 pilihan lagu, 10 tema Basic. Tidak ada gratis ulang jika undangan pertama dihapus.</p>
         </div>
         <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-1 sm:space-y-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block leading-tight">Per Undangan Basic</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold text-slate-900">Add-On Basic 1</h3>
+            <h3 class="font-heading text-sm sm:text-base font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Add-On Basic 1</h3>
             <p class="font-serif text-base sm:text-xl font-extrabold text-[#FF2E3A]">Rp17.000</p>
             <p class="text-[10.5px] sm:text-[11px] text-slate-600 leading-snug sm:leading-relaxed">Tambahan 7 nama tamu (total 12) dan tambahan 5 lagu (total 10). Berlaku untuk 1 undangan.</p>
         </div>
         <div class="bg-white rounded-xl sm:rounded-2xl border border-slate-200 p-3 sm:p-4 shadow-xs space-y-1 sm:space-y-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-500 block leading-tight">Per Undangan Basic</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold text-slate-900">Add-On Basic 2</h3>
+            <h3 class="font-heading text-sm sm:text-base font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Add-On Basic 2</h3>
             <p class="font-serif text-base sm:text-xl font-extrabold text-[#FF2E3A]">Rp25.000</p>
             <p class="text-[10.5px] sm:text-[11px] text-slate-600 leading-snug sm:leading-relaxed">Tambahan 12 nama tamu (total 17) dan akses lengkap 20 pilihan lagu. Berlaku untuk 1 undangan.</p>
         </div>
         <div class="bg-gradient-to-br from-[#FF2E3A] to-[#D61824] text-white rounded-xl sm:rounded-2xl p-3 sm:p-4 shadow-md space-y-1 sm:space-y-1.5">
             <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-white/80 block leading-tight">Full Akses Per Undangan</span>
-            <h3 class="font-heading text-sm sm:text-base font-bold text-white">Premium</h3>
+            <h3 class="font-heading text-sm sm:text-base font-bold text-white" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">Premium</h3>
             <p class="font-serif text-base sm:text-xl font-extrabold text-white">Rp59.000</p>
             <p class="text-[10.5px] sm:text-[11px] text-white/90 leading-snug sm:leading-relaxed">Tamu &amp; lagu tak terbatas + upload MP3, pilih 1 dari 10 tema Premium eksklusif, dan seluruh fitur Premium.</p>
         </div>
@@ -81,7 +81,7 @@
     <!-- Status Paket & Pembayaran Tiap Undangan -->
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/60">
-            <h2 class="font-heading text-base sm:text-lg font-bold text-slate-900">Status Paket per Undangan</h2>
+            <h2 class="font-heading text-base sm:text-lg font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Status Paket per Undangan</h2>
             <p class="text-xs text-slate-500 mt-0.5">Paket Add-On dan Premium berlaku terpisah untuk masing-masing undangan.</p>
         </div>
         <div class="divide-y divide-slate-100">

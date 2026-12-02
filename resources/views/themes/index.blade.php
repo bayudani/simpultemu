@@ -189,7 +189,7 @@
             </div>
 
             <!-- Title -->
-            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-md">
+            <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-md" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Katalog Tema <span class="text-[#FF2E3A]">Pernikahan</span>
             </h1>
 
@@ -252,7 +252,7 @@
         <div id="section-basic" class="mb-20">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-[#E7E0D6] gap-2">
                 <div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 flex items-center gap-3">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold flex items-center gap-3" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                         <span>Tema Basic</span>
                         <span class="px-3 py-1 text-xs font-semibold rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 font-sans">
                             Gratis Undangan Pertama
@@ -358,7 +358,7 @@
         <div id="section-premium">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-8 pb-4 border-b border-slate-200 gap-2">
                 <div>
-                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900 flex items-center gap-3">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold flex items-center gap-3" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                         <span>Tema Premium</span>
                         <span class="px-3 py-1 text-xs font-semibold rounded-full bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8] font-sans">
                             Rp 59.000

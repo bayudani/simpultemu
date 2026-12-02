@@ -76,8 +76,8 @@ $faqSchema = [
             <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                 Pusat Bantuan & Edukasi
             </span>
-            <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight" style="color: #162E54;">
-                Pertanyaan yang <span class="italic text-[#FF2E3A]">Sering Diajukan</span>
+            <h1 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+                Pertanyaan yang <span class="text-[#FF2E3A]">Sering Diajukan</span>
             </h1>
             <p class="font-sans text-slate-600 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
                 Temukan jawaban lengkap seputar cara pembuatan, fitur undangan, pengelolaan tamu, dan paket SimpulTemu.
@@ -95,7 +95,7 @@ $faqSchema = [
                     onclick="toggleFaq({{ $index }})"
                     aria-expanded="{{ $index === 0 ? 'true' : 'false' }}"
                 >
-                    <span class="font-serif text-base sm:text-lg font-semibold text-slate-900 pr-4">
+                    <span class="font-heading text-base sm:text-lg font-semibold pr-4" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.015em;">
                         {{ $faq['q'] }}
                     </span>
                     <span class="faq-icon flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center text-sm transition-transform duration-300 {{ $index === 0 ? 'rotate-180 bg-[#FF2E3A] text-white' : 'bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]' }}">
@@ -123,7 +123,7 @@ $faqSchema = [
                 </svg>
             </div>
             <div class="space-y-2">
-                <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+                <h3 class="font-heading text-2xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                     Masih Memiliki Pertanyaan Lain?
                 </h3>
                 <p class="text-sm sm:text-base text-slate-600 font-light max-w-lg mx-auto">

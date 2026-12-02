@@ -52,6 +52,14 @@
         font-size: 0.95rem !important;
     }
 }
+#current-step-title,
+#wizardSheetStepTitle,
+.wizard-step-heading,
+.wizard-section-heading {
+    font-family: 'Outfit', var(--font-heading) !important;
+    color: #162E54 !important;
+    letter-spacing: -0.025em !important;
+}
 
 /* Floating Draggable Bottom Sheet for Wizard Steps 1-6 (Smartphone Only < 768px) */
 @media (max-width: 767px) {
@@ -238,7 +246,7 @@
             <span class="text-slate-300">•</span>
             <span class="text-xs font-medium text-slate-500">Edit Draf & Publikasi</span>
         </div>
-        <h1 class="wizard-banner-title font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+        <h1 class="wizard-banner-title font-heading text-2xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
             {{ isset($invitation) && $invitation->exists ? 'Edit Undangan: ' . $invitation->groom_nickname . ' & ' . $invitation->bride_nickname : 'Buat Undangan Baru' }}
         </h1>
         <p class="wizard-banner-subtitle text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -329,7 +337,7 @@
                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#FF2E3A] bg-amber-100/80 px-2.5 py-0.5 rounded-full">
                             Multi-Step Wizard
                         </span>
-                        <h2 id="current-step-title" class="font-serif text-base sm:text-lg font-bold text-stone-900 mt-1">
+                        <h2 id="current-step-title" class="wizard-step-heading font-heading text-base sm:text-lg font-bold mt-1">
                             Langkah 1: Pilih Tema Undangan
                         </h2>
                     </div>
@@ -526,7 +534,7 @@
                         </button>
                     </div>
                     <div class="flex items-center justify-between text-xs pt-1">
-                        <span id="wizardSheetStepTitle" class="font-heading font-bold text-slate-900 truncate pr-2">Langkah 1: Pilih Tema Undangan</span>
+                        <span id="wizardSheetStepTitle" class="wizard-step-heading font-heading font-bold truncate pr-2">Langkah 1: Pilih Tema Undangan</span>
                     </div>
                 </div>
 
@@ -539,7 +547,7 @@
                         <div class="flex items-center gap-2.5 sm:gap-3">
                             <span class="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-amber-100 text-[#FF2E3A] flex items-center justify-center font-bold text-xs sm:text-sm shrink-0">1</span>
                             <div>
-                                <h2 class="font-serif text-base sm:text-lg font-bold text-stone-900">Pilih Tema Undangan (20 Tema)</h2>
+                                <h2 class="wizard-step-heading font-heading text-base sm:text-lg font-bold">Pilih Tema Undangan (20 Tema)</h2>
                                 <p class="text-[11px] sm:text-xs text-stone-500">Pilih salah satu dari 20 tema visual eksklusif untuk desain undangan pernikahan Anda</p>
                             </div>
                         </div>
@@ -578,7 +586,7 @@
                         <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-stone-100">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 ring-4 ring-emerald-100"></span>
-                                <h3 class="font-serif text-sm sm:text-base font-bold text-stone-900">Koleksi Tema Basic</h3>
+                                <h3 class="wizard-section-heading font-heading text-sm sm:text-base font-bold">Koleksi Tema Basic</h3>
                                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
                                     {{ $basicThemes->count() }} Tema Gratis
                                 </span>
@@ -604,7 +612,7 @@
                                 </span>
                                 <div>
                                     <div class="flex items-center gap-2 flex-wrap">
-                                        <h3 class="font-serif text-sm sm:text-base font-bold text-stone-900">Koleksi Tema Eksklusif Premium</h3>
+                                        <h3 class="wizard-section-heading font-heading text-sm sm:text-base font-bold">Koleksi Tema Eksklusif Premium</h3>
                                         <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-gradient-to-r from-amber-500 to-rose-500 text-white shadow-xs">
                                             {{ $premiumThemes->count() }} Tema VIP
                                         </span>
@@ -659,7 +667,7 @@
                     <div class="flex items-center gap-3 pb-3 border-b border-[#E7E0D6]/70">
                         <span class="w-8 h-8 rounded-xl bg-amber-100 text-[#FF2E3A] flex items-center justify-center font-bold text-sm shrink-0">2</span>
                         <div>
-                            <h2 class="font-serif text-lg font-bold text-stone-900">Header Undangan &amp; Studio Foto Tema</h2>
+                            <h2 class="wizard-step-heading font-heading text-lg font-bold">Header Undangan &amp; Studio Foto Tema</h2>
                             <p class="text-xs text-stone-500">Judul headline pembuka, tautan URL kustom, serta upload foto khusus tema terpilih</p>
                         </div>
                     </div>
@@ -991,7 +999,7 @@
                     <div class="flex items-center gap-3 pb-3 border-b border-[#E7E0D6]/70">
                         <span class="w-8 h-8 rounded-xl bg-amber-100 text-[#FF2E3A] flex items-center justify-center font-bold text-sm shrink-0">3</span>
                         <div>
-                            <h2 class="font-serif text-lg font-bold text-stone-900">Data Mempelai</h2>
+                            <h2 class="wizard-step-heading font-heading text-lg font-bold">Data Mempelai</h2>
                             <p class="text-xs text-stone-500">Profil lengkap, avatar lingkaran, nama orang tua, dan akun Instagram</p>
                         </div>
                     </div>
@@ -1150,7 +1158,7 @@
                     <div class="flex items-center gap-3 pb-3 border-b border-[#E7E0D6]/70">
                         <span class="w-8 h-8 rounded-xl bg-amber-100 text-[#FF2E3A] flex items-center justify-center font-bold text-sm shrink-0">4</span>
                         <div>
-                            <h2 class="font-serif text-lg font-bold text-stone-900">Detail Rangkaian Acara (Akad & Resepsi)</h2>
+                            <h2 class="wizard-step-heading font-heading text-lg font-bold">Detail Rangkaian Acara (Akad & Resepsi)</h2>
                             <p class="text-xs text-stone-500">Jadwal tanggal, jam mulai-selesai, tempat, dan peta lokasi</p>
                         </div>
                     </div>
@@ -1266,7 +1274,7 @@
                     <div class="flex items-center gap-3 pb-3 border-b border-[#E7E0D6]/70">
                         <span class="w-8 h-8 rounded-xl bg-amber-100 text-[#FF2E3A] flex items-center justify-center font-bold text-sm shrink-0">5</span>
                         <div>
-                            <h2 class="font-serif text-lg font-bold text-stone-900">Fitur Pelengkap, Kado & Penutup</h2>
+                            <h2 class="wizard-step-heading font-heading text-lg font-bold">Fitur Pelengkap, Kado & Penutup</h2>
                             <p class="text-xs text-stone-500">Kutipan suci, amplop digital, musik latar, kado fisik, dan kartu ucapan terima kasih</p>
                         </div>
                     </div>
@@ -1634,7 +1642,7 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="font-heading text-lg font-bold text-slate-900">Bagikan Undangan</h3>
+                                <h3 class="wizard-step-heading font-heading text-lg font-bold">Bagikan Undangan</h3>
                                 <p id="step6-card-subtitle" class="text-xs text-slate-500 font-medium">
                                     {{ $invitation->groom_nickname ?? 'Rian' }} &amp; {{ $invitation->bride_nickname ?? 'Maya' }}
                                 </p>

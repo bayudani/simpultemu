@@ -11,7 +11,7 @@
         <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF] border border-[#BAEAF8] mb-1 sm:mb-2">
             Manajemen Undangan
         </span>
-        <h1 class="font-heading text-xl sm:text-3xl font-bold text-slate-900">Undangan Saya</h1>
+        <h1 class="font-heading text-xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Undangan Saya</h1>
         <p class="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Kelola, edit, bagikan, dan pantau status publikasi setiap undangan Anda.</p>
         <div class="mt-2 flex flex-wrap items-center gap-2">
             @if($invUser->hasLifetimePremium())

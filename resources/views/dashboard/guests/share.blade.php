@@ -4,7 +4,7 @@
 <div class="mb-8">
     <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">Sebar Undangan</h1>
+            <h1 class="font-heading text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Sebar Undangan</h1>
             <p class="mt-1 text-sm text-gray-500">{{ $invitation->groom_nickname }} & {{ $invitation->bride_nickname }}</p>
         </div>
         <a href="{{ route('dashboard.guests.index', $invitation) }}" class="inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50">

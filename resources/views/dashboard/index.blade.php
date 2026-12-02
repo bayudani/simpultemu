@@ -52,7 +52,7 @@
         <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF]/95 border border-[#D4E7F5] mb-2 sm:mb-2.5 shadow-2xs">
             Ringkasan Akun
         </span>
-        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold leading-tight" style="color: #172B45;">
+        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
             Selamat Datang, <span style="color: #FF3349;">{{ auth()->user()->name }}</span>
         </h1>
         <p class="text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed max-w-md" style="color: #475569;">
@@ -155,7 +155,7 @@
 <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
     <div class="p-3.5 sm:p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50/60">
         <div>
-            <h2 class="font-heading text-sm sm:text-xl font-bold text-slate-900">Undangan Terbaru</h2>
+            <h2 class="font-heading text-sm sm:text-xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Undangan Terbaru</h2>
             <p class="text-[10px] sm:text-xs text-slate-500 mt-0.5">Daftar undangan yang baru-baru ini Anda kelola</p>
         </div>
         <a href="{{ route('dashboard.invitations.index') }}" class="text-xs font-semibold text-[#FF2E3A] hover:text-[#E01E2A] hover:underline flex items-center gap-1 transition-colors">

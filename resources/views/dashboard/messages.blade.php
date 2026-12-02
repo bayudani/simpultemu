@@ -7,7 +7,7 @@
     <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF] border border-[#BAEAF8] mb-1 sm:mb-2">
         Interaksi Tamu
     </span>
-    <h1 class="font-heading text-xl sm:text-3xl font-bold text-slate-900">
+    <h1 class="font-heading text-xl sm:text-3xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
         Pesan &amp; RSVP Masuk
     </h1>
     <p class="text-slate-500 text-xs sm:text-sm mt-0.5 sm:mt-1">Daftar konfirmasi kehadiran serta ucapan dan doa restu dari para tamu undangan Anda.</p>
@@ -34,7 +34,7 @@
         <div>
             <div class="p-3.5 sm:p-6 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
                 <div>
-                    <h2 class="font-heading text-sm sm:text-lg font-bold text-slate-900 flex items-center gap-1.5 sm:gap-2">
+                    <h2 class="font-heading text-sm sm:text-lg font-bold flex items-center gap-1.5 sm:gap-2" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         <span>Konfirmasi Kehadiran (RSVP)</span>
                         <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-[#DBF6FF] text-[#FF2E3A] border border-[#BAEAF8]">
                             {{ $rsvps->total() }}
@@ -105,7 +105,7 @@
         <div>
             <div class="p-3.5 sm:p-6 border-b border-slate-200 bg-slate-50/60 flex items-center justify-between gap-2">
                 <div>
-                    <h2 class="font-heading text-sm sm:text-lg font-bold text-slate-900 flex items-center gap-1.5 sm:gap-2">
+                    <h2 class="font-heading text-sm sm:text-lg font-bold flex items-center gap-1.5 sm:gap-2" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         <span>Ucapan &amp; Doa Restu</span>
                         <span class="px-2 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-[#DBF6FF] text-[#FF2E3A] border border-[#BAEAF8]">
                             {{ $comments->total() }}

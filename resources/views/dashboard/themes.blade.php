@@ -10,7 +10,7 @@
             <span class="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8] mb-1.5">
                 Koleksi Desain Eksklusif
             </span>
-            <h1 class="font-heading text-xl sm:text-2xl font-bold text-slate-900">
+            <h1 class="font-heading text-xl sm:text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 20 Tema Undangan Pernikahan
             </h1>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">

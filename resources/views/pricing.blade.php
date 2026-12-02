@@ -21,7 +21,7 @@
             </div>
             
             <!-- Headline Title -->
-            <h1 class="font-heading text-2xl sm:text-4xl lg:text-4xl font-extrabold tracking-tight leading-tight" style="color: #162E54;">
+            <h1 class="font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Pilih Paket Yang Sesuai Dengan <span class="text-[#FF2E3A]">Kebutuhanmu</span>
             </h1>
             
@@ -46,7 +46,7 @@
 
                     <!-- Title & Price -->
                     <div>
-                        <h3 class="text-sm sm:text-base lg:text-lg font-bold sm:font-extrabold text-slate-900 leading-tight">
+                        <h3 class="font-heading text-sm sm:text-base lg:text-lg font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                             Basic
                         </h3>
                         <div class="mt-1 sm:mt-1.5">
@@ -110,7 +110,7 @@
 
                     <!-- Title & Price -->
                     <div>
-                        <h3 class="text-sm sm:text-base lg:text-lg font-bold sm:font-extrabold text-slate-900 leading-tight">
+                        <h3 class="font-heading text-sm sm:text-base lg:text-lg font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                             Add-On Paket<br class="hidden sm:inline"> Basic 1
                         </h3>
                         <div class="mt-1 sm:mt-1.5">
@@ -165,7 +165,7 @@
 
                     <!-- Title & Price -->
                     <div>
-                        <h3 class="text-sm sm:text-base lg:text-lg font-bold sm:font-extrabold text-slate-900 leading-tight">
+                        <h3 class="font-heading text-sm sm:text-base lg:text-lg font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                             Add-On Paket<br class="hidden sm:inline"> Basic 2
                         </h3>
                         <div class="mt-1 sm:mt-1.5">
@@ -220,7 +220,7 @@
 
                     <!-- Title & Price -->
                     <div>
-                        <h3 class="text-sm sm:text-base lg:text-lg font-bold sm:font-extrabold text-white leading-tight">
+                        <h3 class="font-heading text-sm sm:text-base lg:text-lg font-bold text-white leading-tight" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                             Premium
                         </h3>
                         <div class="mt-1 sm:mt-1.5">
@@ -280,7 +280,7 @@
                     </span>
                     <span class="text-xs sm:text-sm font-extrabold text-[#FF2E3A]">Rp10.000 / undangan</span>
                 </div>
-                <h2 class="font-heading text-lg sm:text-2xl font-bold text-slate-900">
+                <h2 class="font-heading text-lg sm:text-2xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                     Butuh Membuat Lebih dari 1 Undangan dalam Satu Akun?
                 </h2>
                 <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">

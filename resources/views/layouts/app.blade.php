@@ -52,7 +52,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/png" href="{{ asset('images/logo/logo-icon.png') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @stack('styles')
@@ -262,7 +262,27 @@
                     </ul>
                 </div>
             </div>
-            <div class="reveal-init reveal-up delay-700 mt-12 pt-8 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <!-- Mitra Resmi -->
+            <div class="reveal-init reveal-up delay-600 mt-10 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shrink-0 shadow-sm overflow-hidden">
+                        <img src="{{ asset('images/partners/studio-fotokita.jpg') }}" alt="Studio Fotokita - Photobooth Online" class="w-full h-full object-cover" style="transform: scale(1.85); transform-origin: center 44%;">
+                    </div>
+                    <div>
+                        <span class="inline-block text-[10px] font-bold uppercase tracking-wider text-[#DBF6FF]/90">Mitra Resmi</span>
+                        <h5 class="font-heading text-sm font-bold text-white leading-tight">Studio Fotokita &mdash; Photobooth Online &amp; Cetak Foto Strip Estetik</h5>
+                        <p class="text-xs text-slate-400 mt-0.5 leading-relaxed max-w-xl">Mau abadikan momen seru bareng pasangan atau sahabat? Coba photobooth online sekarang, pilih frame favoritmu, dan cetak foto strip estetik!</p>
+                    </div>
+                </div>
+                <a href="https://studio-fotokita.zoema.web.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-800 hover:bg-[#FF2E3A] border border-slate-700 hover:border-[#FF2E3A] text-white text-xs font-semibold transition-all duration-300 shadow-xs shrink-0">
+                    <span>Kunjungi Studio Fotokita</span>
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="reveal-init reveal-up delay-700 mt-8 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
                 <p>&copy; {{ date('Y') }} SimpulTemu Wedding. Hak Cipta Dilindungi.</p>
                 <div class="flex items-center gap-6 text-slate-400">
                     <span>Eksklusif & Modern</span>

@@ -14,8 +14,8 @@
             <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                 Alur Praktis 6 Langkah
             </span>
-            <h1 class="font-serif text-3xl sm:text-5xl font-bold tracking-tight" style="color: #162E54;">
-                Cara Kerja Membuat <span class="italic text-[#FF2E3A]">Undangan Impian</span>
+            <h1 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+                Cara Kerja Membuat <span class="text-[#FF2E3A]">Undangan Impian</span>
             </h1>
             <p class="font-sans text-slate-600 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
                 Tanpa ribet instal aplikasi, tanpa koding. Wujudkan undangan pernikahan digital praktis yang siap dibagikan dalam 6 langkah terstruktur.
@@ -90,7 +90,7 @@
                     <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
                         • Bebas Pilih
                     </div>
-                    <h3 class="font-serif text-xs sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]">
+                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         Pilih Desain &amp; Tema Undangan
                     </h3>
                     <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
@@ -120,7 +120,7 @@
                     <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
                         • Studio Foto Khusus
                     </div>
-                    <h3 class="font-serif text-xs sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]">
+                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         Header &amp; Studio Foto Tema
                     </h3>
                     <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
@@ -150,7 +150,7 @@
                     <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
                         • Data Pasangan
                     </div>
-                    <h3 class="font-serif text-xs sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]">
+                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         Lengkapi Data Mempelai
                     </h3>
                     <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
@@ -180,7 +180,7 @@
                     <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
                         • Waktu &amp; Lokasi
                     </div>
-                    <h3 class="font-serif text-xs sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]">
+                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         Jadwal &amp; Navigasi Lokasi
                     </h3>
                     <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
@@ -210,7 +210,7 @@
                     <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
                         • Amplop &amp; Musik
                     </div>
-                    <h3 class="font-serif text-xs sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]">
+                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         Fitur Amplop Digital &amp; Musik
                     </h3>
                     <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
@@ -240,7 +240,7 @@
                     <div class="text-[9.5px] sm:text-xs text-slate-400 font-medium mb-1 truncate">
                         • Sekali Klik
                     </div>
-                    <h3 class="font-serif text-xs sm:text-lg lg:text-xl font-bold text-slate-900 group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]">
+                    <h3 class="font-heading text-xs sm:text-lg lg:text-xl font-bold group-hover:text-[#FF2E3A] transition-colors leading-snug line-clamp-2 min-h-[2.5em] sm:min-h-[2.4em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.02em;">
                         Sebar Undangan WhatsApp &amp; Tamu
                     </h3>
                     <p class="text-slate-600 text-[10.5px] sm:text-xs lg:text-sm font-light leading-relaxed mt-1.5 sm:mt-2.5 line-clamp-3 sm:line-clamp-4">
@@ -256,7 +256,7 @@
 
         <!-- Action Card -->
         <div class="mt-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-br from-[#FF2E3A] to-[#C71722] text-white border border-[#E01E2A] text-center space-y-5 shadow-xl">
-            <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white">
+            <h3 class="font-heading text-2xl sm:text-3xl font-bold text-white" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Siap Membuat Undangan Pernikahan Anda?
             </h3>
             <p class="text-sm sm:text-base text-white/90 font-light max-w-lg mx-auto">

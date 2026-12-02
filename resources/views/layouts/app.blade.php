@@ -72,8 +72,6 @@
             box-shadow: none !important;
             backdrop-filter: none !important;
             -webkit-backdrop-filter: none !important;
-            padding-left: 0 !important;
-            padding-right: 0 !important;
         }
         #main-navbar.navbar-transparent .nav-logo-light {
             display: none !important;

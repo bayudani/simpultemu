@@ -30,7 +30,7 @@
 
         /* Navy Glassmorphism Card (Section Fitur) */
         .feature-navy-glass-card {
-            background-color: rgba(15, 28, 54, 0.22);
+            background-color: rgba(15, 28, 54, 0.12);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1px solid rgba(191, 239, 255, 0.42);
@@ -42,26 +42,63 @@
             box-shadow: 0 14px 32px rgba(7, 14, 30, 0.42), 0 0 18px rgba(255, 64, 85, 0.22);
         }
         .feature-navy-glass-icon {
-            background-color: #BFEFFF;
+            background-color: #FFFFFF;
             color: #FF4055;
-            border: 1px solid rgba(191, 239, 255, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.9);
         }
         .feature-navy-glass-icon svg {
             color: #FF4055 !important;
         }
         @media (min-width: 1024px) {
             .hero-main-heading {
-                font-size: 42px !important;
+                font-size: 46px !important;
             }
         }
         @media (min-width: 1280px) {
             .hero-main-heading {
-                font-size: 48px !important;
+                font-size: 52px !important;
             }
         }
         @media (min-width: 1536px) {
             .hero-main-heading {
-                font-size: 52px !important;
+                font-size: 56px !important;
+            }
+        }
+        @keyframes heroFeatureMarquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .hero-marquee-viewport {
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
+        }
+        .hero-marquee-track {
+            display: flex;
+            align-items: center;
+            width: max-content;
+            animation: heroFeatureMarquee 26s linear infinite;
+            will-change: transform;
+        }
+        .hero-marquee-viewport:hover .hero-marquee-track {
+            animation-play-state: paused;
+        }
+        .hero-marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-right: 1.5rem;
+            white-space: nowrap;
+        }
+        @media (min-width: 640px) {
+            .hero-marquee-group {
+                gap: 2.25rem;
+                padding-right: 2.25rem;
             }
         }
     </style>
@@ -92,20 +129,10 @@
         <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
                 <!-- Left Column: Slogan, Typewriter, Description, CTAs (Naik & Memudar Saat Scroll) -->
-                <div id="hero-parallax-text" class="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-5 z-10 lg:pr-2 xl:pr-4" style="will-change: transform, opacity;">
-                    <!-- Slogan Badge: Bersama Dalam Setiap Momen (Italic & Kapital di Awal Kata) -->
-                    <div class="reveal-init reveal-down delay-100">
-                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm backdrop-blur-md" style="background-color: rgba(255, 255, 255, 0.015); border: 1px solid rgba(255, 255, 255, 0.22);">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF2E3A] shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
-                            </svg>
-                            <span class="italic font-medium text-slate-100 tracking-wide">Bersama Dalam Setiap Momen</span>
-                        </div>
-                    </div>
-
+                <div id="hero-parallax-text" class="lg:col-span-7 text-center lg:text-left space-y-4 sm:space-y-5 z-10 lg:pr-2 xl:pr-4 lg:-mt-4" style="will-change: transform, opacity;">
                     <!-- Main Heading: Solusi Undangan Digital Modern & Praktis Untuk Hari Pernikahanmu (3 Baris) -->
                     <h1 class="hero-main-heading reveal-init reveal-up delay-250 text-white font-heading font-bold text-3xl sm:text-4xl md:text-5xl lg:text-[38px] xl:text-[44px] 2xl:text-[48px] leading-[1.18] tracking-tight">
-                        <span class="block">Platform Undangan Digital</span>
+                        <span class="block">Solusi Undangan Digital</span>
                         <span class="block text-[#FF2E3A]">Modern &amp; Praktis</span>
                         <span class="block">Untuk Hari Pernikahanmu</span>
                     </h1>
@@ -144,26 +171,57 @@
                         @endauth
                     </div>
 
-                    <!-- Trust badges -->
-                    <div class="reveal-init reveal-up delay-700 pt-1 sm:pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-6 text-[10px] sm:text-sm text-slate-300">
-                        <span class="flex items-center gap-1.5 font-medium">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF2E3A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" />
-                            </svg>
-                            20 Pilihan Tema
-                        </span>
-                        <span class="flex items-center gap-1.5 font-medium">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF2E3A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
-                            </svg>
-                            RSVP & Lagu
-                        </span>
-                        <span class="flex items-center gap-1.5 font-medium">
-                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF2E3A] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
-                            </svg>
-                            Amplop Digital
-                        </span>
+                    <!-- Trust badges (Auto Scroll Marquee Ke Kiri & Fade Out) -->
+                    <div class="reveal-init reveal-up delay-700 pt-2 sm:pt-3 hero-marquee-viewport text-xs sm:text-sm text-slate-300">
+                        <div class="hero-marquee-track">
+                            @for($m = 0; $m < 2; $m++)
+                            <div class="hero-marquee-group" @if($m === 1) aria-hidden="true" @endif>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.098 19.902a3.75 3.75 0 0 0 5.304 0l6.401-6.402M6.75 21A3.75 3.75 0 0 1 3 17.25V4.125C3 3.504 3.504 3 4.125 3h5.25c.621 0 1.125.504 1.125 1.125v4.072M6.75 21a3.75 3.75 0 0 0 3.75-3.75V8.197M6.75 21h13.125c.621 0 1.125-.504 1.125-1.125v-5.25c0-.621-.504-1.125-1.125-1.125h-4.072M10.5 8.197l2.88-2.88c.438-.439 1.15-.439 1.59 0l3.712 3.713c.44.44.44 1.152 0 1.59l-2.879 2.88M6.75 17.25h.008v.008H6.75v-.008Z" />
+                                    </svg>
+                                    <span>20 Pilihan Tema</span>
+                                </span>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m9 9 10.5-3m0 6.553v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 1 1-.99-3.467l2.31-.66a2.25 2.25 0 0 0 1.632-2.163Zm0 0V2.25L9 5.25v10.303m0 0v3.75a2.25 2.25 0 0 1-1.632 2.163l-1.32.377a1.803 1.803 0 0 1-.99-3.467l2.31-.66A2.25 2.25 0 0 0 9 15.553Z" />
+                                    </svg>
+                                    <span>RSVP &amp; Lagu</span>
+                                </span>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15a2.25 2.25 0 0 0-2.25 2.25v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
+                                    </svg>
+                                    <span>Amplop Digital</span>
+                                </span>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+                                    </svg>
+                                    <span>Navigasi Maps</span>
+                                </span>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                                    </svg>
+                                    <span>Countdown</span>
+                                </span>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
+                                    </svg>
+                                    <span>Gallery Foto</span>
+                                </span>
+                                <span class="inline-flex items-center gap-2 font-medium shrink-0">
+                                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186Zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185Z" />
+                                    </svg>
+                                    <span>Share</span>
+                                </span>
+                            </div>
+                            @endfor
+                        </div>
                     </div>
                 </div>
 
@@ -437,7 +495,7 @@
                 $benefitsList = [
                     [
                         'title' => 'Harga Terjangkau',
-                        'description' => 'Dengan harga terjangkau, kamu akan mendapatkan undangan digital premium berkualitas tinggi',
+                        'description' => 'Dengan harga terjangkau, kamu akan mendapatkan undangan digital premium desain yang menarik',
                         'svg' => '<svg class="w-8 h-8 text-[#FF2E3A]" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="12" x2="12" y1="2" y2="22"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>',
                         'class' => 'reveal-left delay-150',
                     ],

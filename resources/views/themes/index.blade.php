@@ -161,8 +161,8 @@
     <!-- Latar Jaring Kotak-Kotak Biru Muda -->
     @include('partials.light-blue-square-grid')
 
-    <!-- Top Hero Banner with Flowing Multi-Layer Wave Divider -->
-    <section class="theme-hero-mobile-pad relative z-10 pt-24 sm:pt-28 md:pt-32 pb-28 sm:pb-32 md:pb-36 min-h-[460px] sm:min-h-[500px] md:min-h-[540px] flex flex-col justify-center text-center overflow-hidden">
+    <!-- Top Hero Banner (Straight Bottom Edge with 2-Tier Gradient Bands) -->
+    <section class="theme-hero-mobile-pad relative z-10 pt-24 sm:pt-28 md:pt-32 pb-20 sm:pb-24 md:pb-28 min-h-[420px] sm:min-h-[460px] md:min-h-[500px] flex flex-col justify-center text-center overflow-hidden">
         <!-- Dark Navy Background with Couple Photo & Navy Atmosphere -->
         <div class="absolute inset-0 pointer-events-none -z-10" style="background-color: #0F172A;">
             <div class="absolute inset-0 bg-cover" style="background-image: url('{{ asset('images/themes-banner-mint.jpg') }}?v=20261128_01'); background-position: center 82%; opacity: 0.30;"></div>
@@ -170,16 +170,10 @@
             <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.45) 50%, rgba(15, 23, 42, 0.68) 100%);"></div>
         </div>
 
-        <!-- Multi-Layer Sweeping Wave Divider (Menyatu dengan latar #F2FBFF di bawah) -->
-        <div class="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none z-10 pointer-events-none">
-            <svg class="relative block w-full" style="height: clamp(58px, 8.5vw, 120px);" viewBox="0 0 1440 220" preserveAspectRatio="none">
-                <!-- Layer 1: Pita Atas (Ice-Blue Transparan) -->
-                <path d="M0,165 C280,198 540,122 840,142 C1120,162 1290,115 1440,98 L1440,220 L0,220 Z" fill="#DBF6FF" opacity="0.28"></path>
-                <!-- Layer 2: Pita Tengah (Pastel Ice-Blue) -->
-                <path d="M0,178 C310,204 580,142 880,160 C1150,176 1310,138 1440,128 L1440,220 L0,220 Z" fill="#DBF6FF" opacity="0.55"></path>
-                <!-- Layer 3: Gelombang Solid (#F2FBFF menyatu mulus dengan section tema di bawah) -->
-                <path d="M0,188 C340,210 620,156 920,172 C1180,186 1330,158 1440,154 L1440,220 L0,220 Z" fill="#F2FBFF"></path>
-            </svg>
+        <!-- 2-Tier Straight Gradient Divider -->
+        <div class="absolute bottom-0 left-0 right-0 w-full z-10 pointer-events-none flex flex-col">
+            <div class="w-full h-3 sm:h-4" style="background-color: rgba(219, 246, 255, 0.30);"></div>
+            <div class="w-full h-3 sm:h-4" style="background-color: rgba(219, 246, 255, 0.65);"></div>
         </div>
 
         <!-- Banner Content -->
@@ -231,6 +225,9 @@
             <span>Lihat Katalog Tema (20)</span>
         </button>
     </div>
+
+    <!-- Soft Top Gradient & Blur Fade Over Square Grid (Desktop) -->
+    <div class="hidden md:block relative z-10 w-full h-16 -mb-16 pointer-events-none" style="background: linear-gradient(180deg, rgba(219, 246, 255, 0.88) 0%, rgba(242, 251, 255, 0.58) 45%, rgba(242, 251, 255, 0) 100%); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px);" aria-hidden="true"></div>
 
     <!-- Theme Cards Section (Static on Desktop, Floating Draggable Bottom Sheet on Smartphone) -->
     <div id="themeCatalogSheet" class="theme-catalog-sheet relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-14 sm:pb-20">

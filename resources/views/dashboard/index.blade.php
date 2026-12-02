@@ -4,25 +4,51 @@
 
 @section('content')
 <!-- Header & Welcome Banner Card -->
+<style>
+    .dash-welcome-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 90% bottom;
+    }
+    .dash-welcome-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(245, 249, 253, 0.88) 0%, rgba(245, 249, 253, 0.58) 55%, rgba(245, 249, 253, 0.14) 100%);
+    }
+    @media (min-width: 640px) {
+        .dash-welcome-bg-img {
+            inset: 0 0 0 auto;
+            width: auto;
+            max-width: none;
+            height: 100%;
+            object-fit: contain;
+            object-position: right bottom;
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%);
+            mask-image: linear-gradient(to right, transparent 0%, black 22%);
+        }
+        .dash-welcome-overlay {
+            background: linear-gradient(90deg, #F5F9FD 0%, rgba(245, 249, 253, 0.96) 28%, rgba(245, 249, 253, 0.72) 48%, rgba(245, 249, 253, 0.16) 66%, rgba(245, 249, 253, 0) 78%);
+        }
+    }
+</style>
 <div
-    class="relative overflow-hidden rounded-2xl sm:rounded-3xl mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-between sm:justify-center"
+    class="relative overflow-hidden rounded-2xl sm:rounded-3xl mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-center"
     style="background-color: #F5F9FD; border: 1px solid #D4E7F5; box-shadow: 0 8px 28px rgba(23, 43, 69, 0.06);"
 >
-    <!-- Desktop/Tablet Panoramic Background Image (Full Height, Uncropped Floor & Couple on Right) -->
+    <!-- Panoramic Background Image (Merged Behind Text on Both Mobile & Desktop) -->
     <img
         src="{{ asset('images/dashboard-welcome-banner.webp') }}?v=20261128_01"
         alt="Banner Selamat Datang SimpulTemu"
-        class="hidden sm:block absolute inset-y-0 right-0 h-full w-auto max-w-none object-contain object-right-bottom pointer-events-none select-none"
-        style="-webkit-mask-image: linear-gradient(to right, transparent 0%, black 22%); mask-image: linear-gradient(to right, transparent 0%, black 22%);"
+        class="dash-welcome-bg-img pointer-events-none select-none"
     >
 
-    <!-- Gradient Overlay Putih Kebiruan (#F5F9FD) pada sisi kiri memudar transparan ke kanan -->
-    <div
-        class="hidden sm:block absolute inset-0 pointer-events-none"
-        style="background: linear-gradient(90deg, #F5F9FD 0%, rgba(245, 249, 253, 0.96) 28%, rgba(245, 249, 253, 0.72) 48%, rgba(245, 249, 253, 0.16) 66%, rgba(245, 249, 253, 0) 78%);"
-    ></div>
+    <!-- Gradient Overlay Putih Kebiruan (#F5F9FD) -->
+    <div class="dash-welcome-overlay pointer-events-none"></div>
 
-    <div class="relative z-10 p-5 pb-3 sm:p-7 lg:p-9 sm:max-w-[54%] lg:max-w-[52%]">
+    <div class="relative z-10 p-5 sm:p-7 lg:p-9 sm:max-w-[54%] lg:max-w-[52%]">
         <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF]/95 border border-[#D4E7F5] mb-2 sm:mb-2.5 shadow-2xs">
             Ringkasan Akun
         </span>
@@ -71,15 +97,6 @@
                 </button>
             @endif
         </div>
-    </div>
-
-    <!-- Mobile Panoramic Image (Tampil utuh tanpa crop di bawah teks) -->
-    <div class="sm:hidden relative z-10 w-full mt-1">
-        <img
-            src="{{ asset('images/dashboard-welcome-banner.webp') }}?v=20261128_01"
-            alt="Banner Selamat Datang SimpulTemu"
-            class="w-full h-auto block object-cover pointer-events-none select-none"
-        >
     </div>
 </div>
 

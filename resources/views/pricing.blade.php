@@ -242,7 +242,7 @@
                                 <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-white text-[#FF2E3A] flex items-center justify-center shrink-0 mt-0.5">
                                     <svg class="w-2 h-2 sm:w-2.5 sm:h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5"/></svg>
                                 </span>
-                                <span>Lagu Tak Terbatas</span>
+                                <span>Lagu Tak Terbatas + Upload Musik Sendiri</span>
                             </li>
                             <li class="flex items-start gap-1.5 sm:gap-2.5 text-white/95">
                                 <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-white text-[#FF2E3A] flex items-center justify-center shrink-0 mt-0.5">

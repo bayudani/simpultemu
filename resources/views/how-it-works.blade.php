@@ -23,10 +23,16 @@
         </div>
 
         <!-- Horizontal Step Indicator (Desktop & Tablet) -->
+        <style>
+            .how-step-line { top: 1.5rem; }
+            @media (min-width: 1024px) {
+                .how-step-line { top: 1.75rem; }
+            }
+        </style>
         <div class="mb-14 hidden md:block">
-            <div class="relative flex items-center justify-between">
-                <div class="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-0.5 bg-slate-200 -z-0"></div>
-                <div class="absolute top-1/2 left-8 right-8 -translate-y-1/2 h-0.5 bg-[#FF2E3A] -z-0"></div>
+            <div class="relative grid items-start" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
+                <div class="how-step-line absolute -translate-y-1/2 h-0.5 bg-slate-200 -z-0" style="left: calc(100% / 12); right: calc(100% / 12);"></div>
+                <div class="how-step-line absolute -translate-y-1/2 h-0.5 bg-[#FF2E3A] -z-0" style="left: calc(100% / 12); right: calc(100% / 12);"></div>
 
                 @php
                 $indicators = [

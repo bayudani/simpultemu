@@ -6,27 +6,50 @@
 
 @push('styles')
 <style>
-/* Fixed Wedding Couple Background for Wizard Create/Edit Page */
-.user-square-grid-canvas {
-    background-color: #DDF0FF !important;
-    background-image: none !important;
-}
-.wizard-fixed-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image: url('{{ asset('images/wizard-couple-bg.webp') }}');
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center bottom;
-}
+/* Fixed Wedding Couple Background (Smartphone) & Top Header Banner (Desktop) */
 @media (max-width: 767px) {
+    .user-square-grid-canvas {
+        background-color: #DDF0FF !important;
+        background-image: none !important;
+    }
     .wizard-fixed-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background-image: url('{{ asset('images/wizard-couple-bg.webp') }}');
+        background-size: cover;
+        background-repeat: no-repeat;
         background-position: 95% 62%;
     }
     #dashboard-main {
         overflow: hidden !important;
+    }
+}
+@media (min-width: 768px) {
+    .wizard-fixed-bg {
+        display: none !important;
+    }
+    #wizard-desktop-header-banner {
+        background-color: #F5F9FD;
+        background-image:
+            linear-gradient(90deg, #F5F9FD 0%, #F5F9FD 46%, rgba(245, 249, 253, 0.88) 54%, rgba(245, 249, 253, 0.35) 64%, rgba(245, 249, 253, 0) 74%),
+            url('{{ asset('images/wizard-desktop-banner.jpg') }}?v=20261202_01');
+        background-size: 100% 100%, auto 135%;
+        background-position: left center, right 80%;
+        background-repeat: no-repeat;
+        min-height: 195px;
+        border-radius: 1rem;
+        border: 1px solid #D4E7F5;
+        padding: 2.25rem 2.25rem;
+        box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    .wizard-banner-title {
+        font-size: 2.15rem !important;
+        line-height: 1.2 !important;
+    }
+    .wizard-banner-subtitle {
+        font-size: 0.95rem !important;
     }
 }
 
@@ -203,7 +226,7 @@
 <div class="wizard-fixed-bg" aria-hidden="true"></div>
 
 <!-- Header & Form Actions Bar -->
-<div class="relative z-10 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div id="wizard-desktop-header-banner" class="relative z-10 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
     <div>
         <div class="flex items-center gap-2 mb-1">
             <a href="{{ route('dashboard.invitations.index') }}" class="text-xs font-semibold text-[#FF2E3A] hover:underline flex items-center gap-1">
@@ -215,10 +238,10 @@
             <span class="text-slate-300">•</span>
             <span class="text-xs font-medium text-slate-500">Edit Draf & Publikasi</span>
         </div>
-        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">
+        <h1 class="wizard-banner-title font-serif text-2xl sm:text-3xl font-bold text-slate-900">
             {{ isset($invitation) && $invitation->exists ? 'Edit Undangan: ' . $invitation->groom_nickname . ' & ' . $invitation->bride_nickname : 'Buat Undangan Baru' }}
         </h1>
-        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+        <p class="wizard-banner-subtitle text-xs sm:text-sm text-slate-500 mt-0.5">
             Perbarui informasi dan sesuaikan detail undangan pernikahan Anda.
         </p>
     </div>
@@ -328,10 +351,21 @@
                     </button>
 
                     <!-- Scrollable Stepper Track -->
+                    <style>
+                        .wizard-stepper-track {
+                            min-width: 660px;
+                            grid-template-columns: repeat(6, minmax(0, 1fr));
+                        }
+                        @media (min-width: 640px) {
+                            .wizard-stepper-track {
+                                min-width: 0;
+                            }
+                        }
+                    </style>
                     <div id="stepper-scroll-container" class="overflow-x-auto scroll-smooth py-1 px-1 touch-pan-x flex-1 scrollbar-none" style="-webkit-overflow-scrolling: touch; touch-action: pan-x;">
-                        <div class="flex items-center justify-between min-w-[560px] sm:min-w-0 relative px-2">
+                        <div class="wizard-stepper-track grid items-start relative">
                             <!-- Background connecting line & dynamic active progress bar -->
-                            <div class="absolute left-8 right-8 top-5 -translate-y-1/2 h-1 bg-slate-200 rounded-full overflow-hidden z-0">
+                            <div class="absolute top-5 -translate-y-1/2 h-1 bg-slate-200 rounded-full overflow-hidden z-0" style="left: calc(100% / 12); right: calc(100% / 12);">
                                 <div id="stepper-progress-line" class="h-full bg-emerald-500 transition-all duration-300 rounded-full" style="width: 0%;"></div>
                             </div>
 

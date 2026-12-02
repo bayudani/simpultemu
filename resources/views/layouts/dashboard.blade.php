@@ -95,6 +95,41 @@
             margin-right: 0.75rem;
         }
 
+        /* Experimental: Smooth Card Slide Active Indicator di Sidebar */
+        #sidebar-active-indicator {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            background-color: #FF2E3A;
+            border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(255, 46, 58, 0.25);
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0;
+            transform-origin: top left;
+            will-change: transform;
+        }
+        #sidebar-active-indicator.is-sliding {
+            animation: sidebarCardSlide 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        @keyframes sidebarCardSlide {
+            0% {
+                transform: translate3d(var(--from-x), var(--from-y), 0) scale(var(--from-sx), var(--from-sy));
+            }
+            100% {
+                transform: translate3d(var(--to-x), var(--to-y), 0) scale(1, 1);
+            }
+        }
+        #dashboard-sidebar.has-sliding-indicator .sidebar-nav-item.is-active-nav {
+            background-color: transparent !important;
+            box-shadow: none !important;
+        }
+        #dashboard-sidebar .sidebar-nav-item {
+            z-index: 1;
+        }
+
         /* Prevent any horizontal scrollbar on sidebar or its nav in all states */
         #dashboard-sidebar,
         #dashboard-sidebar nav,
@@ -203,6 +238,7 @@
     <div class="min-h-screen flex flex-col md:flex-row">
         <!-- Sidebar Kiri (Desktop Sticky & Mobile Drawer) -->
         <aside id="dashboard-sidebar" class="fixed md:sticky top-0 inset-y-0 left-0 z-50 md:z-30 w-56 h-screen bg-white border-r border-slate-200 flex flex-col justify-between shrink-0 shadow-2xl md:shadow-none -translate-x-full md:translate-x-0 transition-all duration-300 ease-in-out">
+            <div id="sidebar-active-indicator" aria-hidden="true"></div>
             <div class="flex flex-col flex-1 min-h-0 overflow-hidden">
                 <!-- Sidebar Header: Logo & Tombol Tutup/Buka Sidebar di dalam Sidebar (Seperti Google) -->
                 <div class="sidebar-header-box px-3.5 py-3 border-b border-slate-100 flex items-center justify-between gap-2 min-h-[58px]">
@@ -256,7 +292,7 @@
                 <!-- Navigation Menu -->
                 <nav class="p-2.5 sm:p-3 space-y-1.5 overflow-y-auto overflow-x-hidden flex-1">
                     <!-- 1. Menu: Dashboard -->
-                    <a href="{{ route('dashboard') }}" data-sidebar-tooltip="Dashboard" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('dashboard') }}" data-sidebar-tooltip="Dashboard" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard') && !request()->routeIs('dashboard.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
@@ -264,7 +300,7 @@
                     </a>
 
                     <!-- 2. Menu: Undangan Saya -->
-                    <a href="{{ route('dashboard.invitations.index') }}" data-sidebar-tooltip="Undangan Saya" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.invitations.*') || request()->routeIs('dashboard.editor') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('dashboard.invitations.index') }}" data-sidebar-tooltip="Undangan Saya" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.invitations.*') || request()->routeIs('dashboard.editor') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.invitations.*') || request()->routeIs('dashboard.editor') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
@@ -272,7 +308,7 @@
                     </a>
 
                     <!-- 3. Menu: Pesan & RSVP Masuk -->
-                    <a href="{{ route('dashboard.messages') }}" data-sidebar-tooltip="Pesan &amp; RSVP Masuk" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.messages') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('dashboard.messages') }}" data-sidebar-tooltip="Pesan &amp; RSVP Masuk" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.messages') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.messages') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                         </svg>
@@ -280,7 +316,7 @@
                     </a>
 
                     <!-- 4. Menu: Tema Undangan (20 Tema) -->
-                    <a href="{{ route('dashboard.themes') }}" data-sidebar-tooltip="Tema Undangan" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.themes') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('dashboard.themes') }}" data-sidebar-tooltip="Tema Undangan" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.themes') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.themes') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
@@ -288,7 +324,7 @@
                     </a>
 
                     <!-- 5. Menu: Paket & Pembayaran -->
-                    <a href="{{ route('dashboard.billing') }}" data-sidebar-tooltip="Paket &amp; Pembayaran" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.billing') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('dashboard.billing') }}" data-sidebar-tooltip="Paket &amp; Pembayaran" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.billing') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.billing') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/>
                         </svg>
@@ -303,7 +339,7 @@
                     </div>
 
                     <!-- Admin Overview -->
-                    <a href="{{ route('admin.index') }}" data-sidebar-tooltip="Admin Overview" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.index') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('admin.index') }}" data-sidebar-tooltip="Admin Overview" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.index') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.index') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -312,7 +348,7 @@
                     </a>
 
                     <!-- Manage Users -->
-                    <a href="{{ route('admin.users.index') }}" data-sidebar-tooltip="Kelola Pengguna (Manage Users)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.users.*') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('admin.users.index') }}" data-sidebar-tooltip="Kelola Pengguna (Manage Users)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.users.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.users.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                         </svg>
@@ -320,7 +356,7 @@
                     </a>
 
                     <!-- Manage Themes -->
-                    <a href="{{ route('admin.themes.index') }}" data-sidebar-tooltip="Kelola Tema (Manage Themes)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.themes.*') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('admin.themes.index') }}" data-sidebar-tooltip="Kelola Tema (Manage Themes)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.themes.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.themes.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
                         </svg>
@@ -328,7 +364,7 @@
                     </a>
 
                     <!-- Moderate Comments -->
-                    <a href="{{ route('admin.comments.index') }}" data-sidebar-tooltip="Moderasi Komentar (Moderate Comments)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.comments.*') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('admin.comments.index') }}" data-sidebar-tooltip="Moderasi Komentar (Moderate Comments)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.comments.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.comments.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/>
                         </svg>
@@ -336,7 +372,7 @@
                     </a>
 
                     <!-- Manage Invitations -->
-                    <a href="{{ route('admin.invitations.index') }}" data-sidebar-tooltip="Kelola Undangan (Manage Invitations)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.invitations.*') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('admin.invitations.index') }}" data-sidebar-tooltip="Kelola Undangan (Manage Invitations)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.invitations.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.invitations.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
@@ -344,7 +380,7 @@
                     </a>
 
                     <!-- Manage Music -->
-                    <a href="{{ route('admin.music.index') }}" data-sidebar-tooltip="Pustaka Musik (Manage Music)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.music.*') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                    <a href="{{ route('admin.music.index') }}" data-sidebar-tooltip="Pustaka Musik (Manage Music)" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('admin.music.*') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                         <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('admin.music.*') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/>
                         </svg>
@@ -356,7 +392,7 @@
 
             <!-- Menu Bantuan (Di Bagian Bawah, Tepat Di Atas Profil) -->
             <div class="px-2.5 sm:px-3 py-2 border-t border-slate-100">
-                <a href="{{ route('dashboard.help') }}" data-sidebar-tooltip="Bantuan" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.help') ? 'bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+                <a href="{{ route('dashboard.help') }}" data-sidebar-tooltip="Bantuan" class="sidebar-nav-item group relative flex items-center px-3.5 py-2.5 text-[13px] font-medium rounded-md transition-all duration-200 {{ request()->routeIs('dashboard.help') ? 'is-active-nav bg-[#FF2E3A] text-white font-semibold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
                     <svg class="w-5 h-5 mr-3 shrink-0 {{ request()->routeIs('dashboard.help') ? 'text-white' : 'text-slate-400 group-hover:text-slate-700' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
@@ -419,6 +455,121 @@
                 </div>
             </div>
         </aside>
+        <script>
+            // Experimental: Smooth Card Slide Active Indicator di Sidebar
+            (function() {
+                var STORAGE_KEY = 'simpultemu_sidebar_prev_rect';
+                var sidebar = document.getElementById('dashboard-sidebar');
+                var indicator = document.getElementById('sidebar-active-indicator');
+                if (!sidebar || !indicator) return;
+
+                function getRelativeRect(el) {
+                    var sRect = sidebar.getBoundingClientRect();
+                    var eRect = el.getBoundingClientRect();
+                    return {
+                        top: eRect.top - sRect.top,
+                        left: eRect.left - sRect.left,
+                        width: eRect.width,
+                        height: eRect.height
+                    };
+                }
+
+                function applyRect(rect) {
+                    indicator.classList.remove('is-sliding');
+                    indicator.style.transform = 'translate3d(' + rect.left + 'px, ' + rect.top + 'px, 0)';
+                    indicator.style.width = rect.width + 'px';
+                    indicator.style.height = rect.height + 'px';
+                    indicator.style.opacity = '1';
+                }
+
+                function syncIndicator() {
+                    var active = sidebar.querySelector('.sidebar-nav-item.is-active-nav');
+                    if (!active) {
+                        indicator.style.opacity = '0';
+                        return;
+                    }
+                    applyRect(getRelativeRect(active));
+                }
+
+                sidebar.classList.add('has-sliding-indicator');
+
+                var activeItem = sidebar.querySelector('.sidebar-nav-item.is-active-nav');
+                var prevData = null;
+                try {
+                    var raw = sessionStorage.getItem(STORAGE_KEY);
+                    if (raw) {
+                        sessionStorage.removeItem(STORAGE_KEY);
+                        var parsed = JSON.parse(raw);
+                        if (parsed && typeof parsed.top === 'number' && (Date.now() - (parsed.ts || 0)) < 4000) {
+                            prevData = parsed;
+                        }
+                    }
+                } catch (e) {}
+
+                if (activeItem && prevData) {
+                    var target = getRelativeRect(activeItem);
+                    var prev = {
+                        top: prevData.top,
+                        left: target.left,
+                        width: prevData.width || target.width,
+                        height: prevData.height || target.height
+                    };
+
+                    if (Math.abs(target.top - prev.top) > 2) {
+                        indicator.style.width = target.width + 'px';
+                        indicator.style.height = target.height + 'px';
+
+                        indicator.style.setProperty('--from-x', prev.left + 'px');
+                        indicator.style.setProperty('--from-y', prev.top + 'px');
+                        indicator.style.setProperty('--from-sx', (prev.width / target.width).toFixed(4));
+                        indicator.style.setProperty('--from-sy', (prev.height / target.height).toFixed(4));
+                        indicator.style.setProperty('--to-x', target.left + 'px');
+                        indicator.style.setProperty('--to-y', target.top + 'px');
+
+                        indicator.style.opacity = '1';
+                        indicator.classList.remove('is-sliding');
+                        void indicator.offsetWidth;
+                        indicator.classList.add('is-sliding');
+
+                        indicator.addEventListener('animationend', function onEnd() {
+                            indicator.removeEventListener('animationend', onEnd);
+                            applyRect(target);
+                        });
+                    } else {
+                        syncIndicator();
+                    }
+                } else {
+                    syncIndicator();
+                }
+
+                sidebar.querySelectorAll('.sidebar-nav-item').forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        var currentActive = sidebar.querySelector('.sidebar-nav-item.is-active-nav');
+                        var rectToSave = currentActive ? getRelativeRect(currentActive) : getRelativeRect(link);
+                        try {
+                            sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+                                top: rectToSave.top,
+                                left: rectToSave.left,
+                                width: rectToSave.width,
+                                height: rectToSave.height,
+                                ts: Date.now()
+                            }));
+                        } catch (e) {}
+                    });
+                });
+
+                var navEl = sidebar.querySelector('nav');
+                if (navEl) {
+                    navEl.addEventListener('scroll', syncIndicator, { passive: true });
+                }
+                window.addEventListener('resize', syncIndicator);
+                sidebar.addEventListener('transitionend', function(e) {
+                    if (e.target === sidebar && (e.propertyName === 'width' || e.propertyName === 'transform')) {
+                        syncIndicator();
+                    }
+                });
+            })();
+        </script>
 
         <!-- Main Content Area -->
         <main id="dashboard-main" class="flex-1 overflow-y-auto min-w-0 user-square-grid-canvas">

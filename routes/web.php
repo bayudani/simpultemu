@@ -73,12 +73,23 @@ Route::get('/refresh-csrf', function () {
 
 // Auth routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:6,1');
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:6,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
 Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback']);
+
+// Email verification routes
+Route::middleware('auth')->group(function () {
+    Route::get('/email/verify', [AuthController::class, 'showVerifyNotice'])->name('verification.notice');
+    Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+    Route::post('/email/verification-notification', [AuthController::class, 'resendVerification'])
+        ->middleware('throttle:6,1')
+        ->name('verification.send');
+});
 
 // Public invitation view
 Route::get('/undangan/{invitation:slug}', [InvitationController::class, 'show'])->name('invitation.show');
@@ -90,7 +101,7 @@ Route::post('/undangan/{invitation}/comment', [CommentController::class, 'store'
 Route::post('/api/duitku/callback', [DuitkuController::class, 'callback'])->name('api.duitku.callback');
 
 // User dashboard routes
-Route::middleware(['auth'])->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/dashboard/pesan', [DashboardController::class, 'messages'])->name('dashboard.messages');
     Route::get('/dashboard/tema', [DashboardController::class, 'themes'])->name('dashboard.themes');

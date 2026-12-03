@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Auth\Events\Registered;
+use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -26,19 +28,28 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
+            $loggedInUser = Auth::user();
+            if ($loggedInUser && $loggedInUser->isAdmin() && ! $loggedInUser->hasVerifiedEmail()) {
+                $loggedInUser->forceFill(['email_verified_at' => now()])->save();
+            }
+
+            $defaultRedirect = ($loggedInUser && ! $loggedInUser->hasVerifiedEmail())
+                ? route('verification.notice')
+                : route('dashboard');
+
             if ($request->wantsJson() || $request->ajax()) {
                 return response()->json([
                     'success' => true,
                     'message' => 'Login berhasil!',
                     'user' => [
-                        'name' => Auth::user()->name,
-                        'email' => Auth::user()->email,
+                        'name' => $loggedInUser->name,
+                        'email' => $loggedInUser->email,
                     ],
-                    'redirect' => session()->pull('url.intended', route('dashboard')),
+                    'redirect' => session()->pull('url.intended', $defaultRedirect),
                 ]);
             }
 
-            return redirect()->intended('/dashboard');
+            return redirect()->intended($defaultRedirect);
         }
 
         if ($request->wantsJson() || $request->ajax()) {
@@ -65,7 +76,7 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|string|email|max:255|unique:users',
+            'email' => 'required|string|email:rfc,dns|max:255|unique:users',
             'password' => 'required|string|min:8|confirmed',
         ]);
 
@@ -76,21 +87,27 @@ class AuthController extends Controller
             'role' => 'user',
         ]);
 
+        try {
+            event(new Registered($user));
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim email verifikasi saat registrasi: '.$e->getMessage());
+        }
+
         Auth::login($user);
 
         if ($request->wantsJson() || $request->ajax()) {
             return response()->json([
                 'success' => true,
-                'message' => 'Registrasi berhasil!',
+                'message' => 'Registrasi berhasil! Silakan cek email Anda untuk verifikasi akun.',
                 'user' => [
                     'name' => $user->name,
                     'email' => $user->email,
                 ],
-                'redirect' => route('dashboard'),
+                'redirect' => route('verification.notice'),
             ]);
         }
 
-        return redirect('/dashboard');
+        return redirect()->route('verification.notice');
     }
 
     public function redirectToGoogle()
@@ -111,6 +128,7 @@ class AuthController extends Controller
                 $user->update([
                     'google_id' => $googleUser->getId(),
                     'avatar' => $googleUser->getAvatar() ?? $user->avatar,
+                    'email_verified_at' => $user->email_verified_at ?? now(),
                 ]);
             } else {
                 $user = User::create([
@@ -131,6 +149,39 @@ class AuthController extends Controller
 
             return redirect('/login')->withErrors(['error' => 'Gagal login dengan Google: '.$e->getMessage()]);
         }
+    }
+
+    public function showVerifyNotice(Request $request)
+    {
+        if ($request->user()->hasVerifiedEmail()) {
+            return redirect()->intended(route('dashboard'));
+        }
+
+        return view('auth.verify-email');
+    }
+
+    public function verifyEmail(EmailVerificationRequest $request)
+    {
+        $request->fulfill();
+
+        return redirect()->route('dashboard')->with('success', 'Email berhasil diverifikasi! Selamat datang di SimpulTemu.');
+    }
+
+    public function resendVerification(Request $request)
+    {
+        if ($request->user()->hasVerifiedEmail()) {
+            return redirect()->intended(route('dashboard'));
+        }
+
+        try {
+            $request->user()->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            Log::warning('Gagal mengirim ulang email verifikasi: '.$e->getMessage());
+
+            return back()->withErrors(['email' => 'Gagal mengirim email verifikasi. Pastikan konfigurasi SMTP server sudah aktif.']);
+        }
+
+        return back()->with('status', 'verification-link-sent');
     }
 
     public function logout(Request $request)

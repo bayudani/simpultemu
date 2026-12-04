@@ -50,6 +50,18 @@ class User extends Authenticatable implements MustVerifyEmail
         ];
     }
 
+    /**
+     * Akun admin selalu dianggap terverifikasi agar tidak terkunci oleh verifikasi email.
+     */
+    public function hasVerifiedEmail(): bool
+    {
+        if ($this->isAdmin()) {
+            return true;
+        }
+
+        return ! is_null($this->email_verified_at);
+    }
+
     public function invitations(): HasMany
     {
         return $this->hasMany(Invitation::class);

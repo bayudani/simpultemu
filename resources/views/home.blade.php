@@ -354,19 +354,19 @@
                 </p>
             </div>
 
-            <!-- Horizontal Scroll Track (5 Kartu Tema - Pin & Geser ke Kanan Saat Scroll) -->
-            <div id="featured-themes-marquee" class="relative overflow-x-auto md:overflow-hidden py-3 -mx-2 sm:mx-0">
+            <!-- Horizontal Scroll Track (Kartu Tema Coverflow - Tengah Lebih Besar & Halus Saat Scroll) -->
+            <div id="featured-themes-marquee" class="relative overflow-x-auto md:overflow-hidden py-6 sm:py-8 -mx-2 sm:mx-0">
                 <!-- Soft Left & Right Fade Edges -->
-                <div class="hidden sm:block absolute inset-y-0 left-0 w-10 sm:w-16 z-20 pointer-events-none" style="background: linear-gradient(to right, #F2FBFF, transparent);"></div>
-                <div class="hidden sm:block absolute inset-y-0 right-0 w-10 sm:w-16 z-20 pointer-events-none" style="background: linear-gradient(to left, #F2FBFF, transparent);"></div>
+                <div class="hidden sm:block absolute inset-y-0 left-0 w-10 sm:w-16 z-30 pointer-events-none" style="background: linear-gradient(to right, #F2FBFF, transparent);"></div>
+                <div class="hidden sm:block absolute inset-y-0 right-0 w-10 sm:w-16 z-30 pointer-events-none" style="background: linear-gradient(to left, #F2FBFF, transparent);"></div>
 
-                <div id="featured-themes-track" class="flex items-stretch will-change-transform px-2 md:px-0" style="gap: 1rem; width: max-content;">
+                <div id="featured-themes-track" class="flex items-center will-change-transform px-2 md:px-0" style="gap: 0.85rem; width: max-content;">
                     @foreach($themes->take(10) as $theme)
                         @php
                             $isPremium = !empty($theme['is_premium']) || ($theme['tier'] ?? '') === 'premium';
                             $priceFormatted = ($theme['price'] ?? 0) > 0 ? 'Rp ' . number_format($theme['price'], 0, ',', '.') : 'Gratis';
                         @endphp
-                        <div class="bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-xl border border-slate-200 transition-all duration-300 hover:-translate-y-1.5 flex flex-col justify-between group shrink-0" style="width: clamp(185px, 17vw, 225px);">
+                        <div class="featured-theme-card relative bg-white rounded-xl sm:rounded-2xl overflow-hidden shadow-xs hover:shadow-xl border border-slate-200 transition-shadow duration-300 flex flex-col justify-between group shrink-0" style="width: clamp(185px, 17vw, 225px); transform-origin: center center; will-change: transform, opacity;">
                             <!-- Top Section with Phone Mockup -->
                             <div class="p-1.5 sm:p-2 bg-gradient-to-b from-[#F7F4EE] to-[#EBE4D8] flex flex-col items-center justify-center relative overflow-hidden">
                                 <!-- Pill badges inside card matching Katalog Tema -->
@@ -506,8 +506,13 @@
                         $colIdx = $fIdx % 4;
                         $rowIdx = floor($fIdx / 4);
                         $featDelay = 'delay-' . (100 + $colIdx * 150 + $rowIdx * 100);
+                        $revealDirections = [
+                            'reveal-left', 'reveal-down', 'reveal-down', 'reveal-right',
+                            'reveal-left', 'reveal-up', 'reveal-up', 'reveal-right',
+                        ];
+                        $revealDir = $revealDirections[$fIdx] ?? 'reveal-up';
                     @endphp
-                    <div class="reveal-init reveal-up {{ $featDelay }} feature-navy-glass-card p-3 sm:p-6 rounded-xl sm:rounded-2xl text-center hover:-translate-y-1 flex flex-col items-center justify-center">
+                    <div class="reveal-init {{ $revealDir }} {{ $featDelay }} feature-navy-glass-card p-3 sm:p-6 rounded-xl sm:rounded-2xl text-center hover:-translate-y-1 flex flex-col items-center justify-center">
                         <div class="feature-navy-glass-icon inline-flex items-center justify-center w-10 h-10 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl mb-2 sm:mb-4 shrink-0 [&>svg]:w-5 [&>svg]:h-5 sm:[&>svg]:w-7 sm:[&>svg]:h-7">
                             {!! $feat['svg'] !!}
                         </div>
@@ -618,12 +623,40 @@ document.addEventListener('DOMContentLoaded', function() {
         return;
     }
 
+    const cards = Array.from(track.querySelectorAll('.featured-theme-card'));
+    const updateCardScales = function() {
+        const mRect = marquee.getBoundingClientRect();
+        if (mRect.width <= 0) return;
+
+        const centerX = mRect.left + mRect.width / 2;
+        const maxDist = Math.max(240, mRect.width * 0.52);
+
+        cards.forEach(function(card) {
+            const cRect = card.getBoundingClientRect();
+            const cardCenter = cRect.left + cRect.width / 2;
+            const norm = Math.min(1, Math.abs(cardCenter - centerX) / maxDist);
+            // Smooth cosine curve: tengah paling besar (1.07), samping mengecil bertahap hingga (0.78)
+            const weight = (Math.cos(norm * Math.PI) + 1) / 2;
+            const scale = 0.78 + (0.29 * weight);
+            const opacity = 0.72 + (0.28 * weight);
+            const zIndex = Math.round(1 + weight * 20);
+
+            card.style.transform = `scale(${scale.toFixed(4)})`;
+            card.style.opacity = opacity.toFixed(3);
+            card.style.zIndex = String(zIndex);
+            card.style.boxShadow = weight > 0.75
+                ? '0 20px 36px -12px rgba(15, 23, 42, 0.16), 0 8px 16px -6px rgba(255, 46, 58, 0.08)'
+                : '';
+        });
+    };
+
     let ticking = false;
     const updateHorizontalSlide = function() {
         const stageRange = stage.offsetHeight - section.offsetHeight;
 
         if (window.innerWidth < 768 || stageRange <= 40) {
             track.style.transform = 'translate3d(0, 0, 0)';
+            updateCardScales();
             ticking = false;
             return;
         }
@@ -641,6 +674,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentX = startX + ((endX - startX) * progress);
 
         track.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
+        updateCardScales();
         ticking = false;
     };
 
@@ -648,6 +682,17 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!ticking) {
             ticking = true;
             requestAnimationFrame(updateHorizontalSlide);
+        }
+    }, { passive: true });
+
+    let mobileTicking = false;
+    marquee.addEventListener('scroll', function() {
+        if (!mobileTicking) {
+            mobileTicking = true;
+            requestAnimationFrame(function() {
+                updateCardScales();
+                mobileTicking = false;
+            });
         }
     }, { passive: true });
 

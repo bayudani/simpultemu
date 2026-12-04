@@ -5,18 +5,21 @@
 @section('keywords', 'cara membuat undangan pernikahan digital, tutorial buat undangan online gratis, langkah membuat undangan nikah digital, sebar undangan whatsapp, simpultemu')
 
 @section('content')
-<div class="relative pt-24 sm:pt-32 pb-16 sm:pb-24 min-h-screen overflow-hidden" style="background-color: #F2FBFF;">
+<div class="relative pt-20 sm:pt-24 pb-12 sm:pb-16 min-h-screen overflow-hidden" style="background-color: #F2FBFF;">
 
-    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <!-- Header -->
-        <div class="text-center mb-14 space-y-4">
-            <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-widest uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
-                Alur Praktis 6 Langkah
-            </span>
-            <h1 class="font-heading text-3xl sm:text-5xl font-bold tracking-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+        <div class="text-center max-w-2xl sm:max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2 sm:space-y-2.5">
+            <div class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-[#DBF6FF] text-[#0284C7] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-2xs">
+                <svg class="w-3 h-3 text-[#0284C7]" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>ALUR PRAKTIS 6 LANGKAH</span>
+            </div>
+            <h1 class="font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Cara Kerja Membuat <span class="text-[#FF2E3A]">Undangan Impian</span>
             </h1>
-            <p class="font-sans text-slate-600 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
+            <p class="font-sans text-slate-600 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
                 Tanpa ribet instal aplikasi, tanpa koding. Wujudkan undangan pernikahan digital praktis yang siap dibagikan dalam 6 langkah terstruktur.
             </p>
         </div>

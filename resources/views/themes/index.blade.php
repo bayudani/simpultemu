@@ -158,16 +158,13 @@
 
 @section('content')
 <div class="relative min-h-screen overflow-hidden" style="background-color: #F2FBFF;">
-    <!-- Latar Jaring Kotak-Kotak Biru Muda -->
-    @include('partials.light-blue-square-grid')
-
     <!-- Top Hero Banner (Straight Bottom Edge with 2-Tier Gradient Bands) -->
     <section class="theme-hero-mobile-pad relative z-10 pt-24 sm:pt-28 md:pt-32 pb-20 sm:pb-24 md:pb-28 min-h-[420px] sm:min-h-[460px] md:min-h-[500px] flex flex-col justify-center text-center overflow-hidden">
         <!-- Dark Navy Background with Couple Photo & Navy Atmosphere -->
         <div class="absolute inset-0 pointer-events-none -z-10" style="background-color: #0F172A;">
-            <div class="absolute inset-0 bg-cover" style="background-image: url('{{ asset('images/themes-banner-mint.jpg') }}?v=20261128_01'); background-position: center 82%; opacity: 0.30;"></div>
-            <!-- Enhanced Dark Navy Atmosphere Overlay (sama seperti banner beranda) -->
-            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.45) 50%, rgba(15, 23, 42, 0.68) 100%);"></div>
+            <div class="absolute inset-0 bg-cover" style="background-image: url('{{ asset('images/themes-banner-v2.jpg') }}?v=20261204_01'); background-position: center 75%; opacity: 0.36;"></div>
+            <!-- Enhanced Dark Navy Atmosphere Overlay (selaras dengan banner beranda) -->
+            <div class="absolute inset-0" style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.44) 50%, rgba(15, 23, 42, 0.68) 100%);"></div>
         </div>
 
         <!-- 2-Tier Straight Gradient Divider -->

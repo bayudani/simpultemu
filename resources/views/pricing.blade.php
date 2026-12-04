@@ -6,7 +6,6 @@
 
 @section('content')
 <div class="relative pt-20 sm:pt-24 pb-10 sm:pb-14 min-h-screen overflow-hidden" style="background-color: #F2FBFF;">
-    @include('partials.light-blue-square-grid')
 
     <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
         

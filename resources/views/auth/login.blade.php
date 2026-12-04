@@ -80,10 +80,10 @@ body {
     
     <!-- Foto Latar Login (Transparansi Navy Sama Seperti Banner Beranda) -->
     <div class="absolute inset-0 z-0 pointer-events-none select-none"
-         style="background-image: url('{{ asset('images/auth-login-bg.jpg') }}?v=20261128_01'); background-size: cover; background-position: center center; opacity: 0.30;"
+         style="background-image: url('{{ asset('images/arch-blue-v2.jpg') }}?v=20261204_01'); background-size: cover; background-position: center center; opacity: 0.36;"
          aria-hidden="true"></div>
     <div class="absolute inset-0 z-0 pointer-events-none"
-         style="background: linear-gradient(90deg, rgba(15, 23, 42, 0.80) 0%, rgba(15, 23, 42, 0.52) 52%, rgba(15, 23, 42, 0.38) 100%);"
+         style="background: linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.44) 52%, rgba(15, 23, 42, 0.30) 100%);"
          aria-hidden="true"></div>
 
     <div class="auth-split-wrapper w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-12 relative z-10">

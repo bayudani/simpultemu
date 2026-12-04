@@ -68,7 +68,6 @@ $faqSchema = [
 
 @section('content')
 <div class="relative pt-24 sm:pt-32 pb-16 sm:pb-24 min-h-screen overflow-hidden" style="background-color: #F2FBFF;">
-    @include('partials.light-blue-square-grid')
 
     <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Header -->

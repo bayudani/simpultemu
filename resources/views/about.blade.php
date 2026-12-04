@@ -6,13 +6,6 @@
 
 @section('content')
 <div class="relative pt-24 sm:pt-32 pb-16 sm:pb-20 overflow-hidden" style="background-color: #F2FBFF;">
-    <!-- Latar Jaring Kotak-Kotak Biru Muda -->
-    <div
-        class="absolute inset-0 z-0 pointer-events-none select-none"
-        style="background-image: linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px); background-size: 40px 40px;"
-        aria-hidden="true"
-    ></div>
-
     <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
         <!-- Hero Header dengan Logo SimpulTemu -->
         <div class="text-center space-y-4">

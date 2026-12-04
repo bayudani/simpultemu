@@ -158,14 +158,14 @@
         <div
             id="hero-parallax-bg"
             class="absolute inset-x-0 z-0 pointer-events-none select-none will-change-transform"
-            style="top: -4%; height: 106%; background-image: url('{{ asset('images/hero-banner-mint.jpg') }}?v=20261128_03'); background-size: cover; background-position: center 90%; opacity: 0.30;"
+            style="top: -4%; height: 106%; background-image: url('{{ asset('images/hero-banner-v2.jpg') }}?v=20261204_02'); background-size: cover; background-position: center 80%; opacity: 0.36;"
             aria-hidden="true"
         ></div>
 
-        <!-- Soft Readability Vignette (nuansa navy ditingkatkan agar teks lebih kontras) -->
+        <!-- Soft Readability Vignette (nuansa navy digelapkan sedikit agar teks putih kontras) -->
         <div
             class="absolute inset-0 z-0 pointer-events-none"
-            style="background: linear-gradient(90deg, rgba(15, 23, 42, 0.80) 0%, rgba(15, 23, 42, 0.52) 52%, rgba(15, 23, 42, 0.38) 100%);"
+            style="background: linear-gradient(90deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.44) 52%, rgba(15, 23, 42, 0.30) 100%);"
             aria-hidden="true"
         ></div>
 
@@ -335,12 +335,6 @@
     <!-- Featured Themes Scroll Stage (Pin di Tengah Layar & Geser Horizontal 5 Kartu ke Kanan Saat Scroll) -->
     <div id="tema-pilihan-stage" class="relative w-full" style="background-color: #F2FBFF;">
     <section id="tema-pilihan" class="relative pt-14 sm:pt-16 pb-10 sm:pb-12 border-b border-slate-200 overflow-hidden w-full" style="background-color: #F2FBFF;">
-        <!-- Latar Jaring Kotak-Kotak Biru Muda -->
-        <div
-            class="absolute inset-0 z-0 pointer-events-none select-none"
-            style="background-image: linear-gradient(to right, rgba(56, 189, 248, 0.16) 1px, transparent 1px), linear-gradient(to bottom, rgba(56, 189, 248, 0.16) 1px, transparent 1px); background-size: 40px 40px;"
-            aria-hidden="true"
-        ></div>
         <div
             class="absolute inset-x-0 top-0 h-14 z-0 pointer-events-none"
             style="background: linear-gradient(to bottom, #F2FBFF 0%, rgba(242, 251, 255, 0) 100%);"
@@ -445,14 +439,14 @@
         <div
             id="fitur-parallax-bg"
             class="absolute inset-x-0 z-0 pointer-events-none select-none will-change-transform"
-            style="top: -35%; height: 170%; background-image: url('{{ asset('images/features-arch-mint.jpg') }}?v=20261128_01'); background-size: cover; background-position: center center; opacity: 0.36;"
+            style="top: -35%; height: 170%; background-image: url('{{ asset('images/arch-blue-v2.jpg') }}?v=20261204_01'); background-size: cover; background-position: center center; opacity: 0.36;"
             aria-hidden="true"
         ></div>
 
         <!-- Navy Transparency Overlay (selaras dengan banner beranda) -->
         <div
             class="absolute inset-0 z-0 pointer-events-none"
-            style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(15, 23, 42, 0.50) 50%, rgba(15, 23, 42, 0.76) 100%);"
+            style="background: linear-gradient(180deg, rgba(15, 23, 42, 0.68) 0%, rgba(15, 23, 42, 0.44) 50%, rgba(15, 23, 42, 0.70) 100%);"
             aria-hidden="true"
         ></div>
 
@@ -528,7 +522,6 @@
 
     <!-- Why Choose Us Section -->
     <section id="tentang" class="relative py-12 sm:py-24 border-b border-slate-200 overflow-hidden" style="background-color: #F2FBFF;">
-        @include('partials.light-blue-square-grid')
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-8 sm:mb-16 space-y-2 sm:space-y-3">

@@ -808,7 +808,7 @@ class InvitationController extends Controller
                 ->route('dashboard.invitations.edit', $invitation)
                 ->with('show_upgrade_modal', true)
                 ->with('upgrade_invitation_id', $invitation->id)
-                ->with('info', 'Undangan bertema Premium berhasil disimpan sebagai draf! Silakan selesaikan pembayaran Duitku (Rp 59.000) untuk mempublikasikannya.');
+                ->with('info', 'Undangan bertema Premium berhasil disimpan sebagai draf! Silakan selesaikan pembayaran Midtrans (Rp 59.000) untuk mempublikasikannya.');
         }
 
         if ($needsSlotPaymentForPublish) {
@@ -1181,7 +1181,7 @@ class InvitationController extends Controller
                 ->route('dashboard.invitations.edit', $invitation)
                 ->with('show_upgrade_modal', true)
                 ->with('upgrade_invitation_id', $invitation->id)
-                ->with('info', 'Undangan bertema Premium berhasil disimpan sebagai draf! Silakan selesaikan pembayaran Duitku (Rp 59.000) untuk mempublikasikannya.');
+                ->with('info', 'Undangan bertema Premium berhasil disimpan sebagai draf! Silakan selesaikan pembayaran Midtrans (Rp 59.000) untuk mempublikasikannya.');
         }
 
         if ($needsSlotPaymentForPublish && $request->input('action') === 'publish') {

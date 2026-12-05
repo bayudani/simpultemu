@@ -143,9 +143,9 @@
                 </div>
             </div>
 
-            @if(config('services.duitku.base_url', '') === 'https://api-sandbox.duitku.com/api/merchant/createInvoice' || env('DUITKU_SANDBOX_MODE', true))
+            @if(! config('services.midtrans.is_production', false))
             <div class="mt-5 p-3.5 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-amber-900">
-                <span class="font-semibold">Mode Sandbox Duitku: uji coba pembelian slot baru secara instan</span>
+                <span class="font-semibold">Mode Sandbox Midtrans: uji coba pembelian slot baru secara instan</span>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="simulateNewSlotPayment('basic_slot')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-amber-100 border border-amber-300 font-bold cursor-pointer">
                         Simulasi Basic Rp10.000

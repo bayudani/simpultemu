@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DuitkuController;
+use App\Http\Controllers\MidtransController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\InvitationController;
@@ -100,6 +101,9 @@ Route::post('/undangan/{invitation}/comment', [CommentController::class, 'store'
 // Duitku payment callback (Webhook)
 Route::post('/api/duitku/callback', [DuitkuController::class, 'callback'])->name('api.duitku.callback');
 
+// Midtrans payment callback (Webhook)
+Route::post('/api/midtrans/callback', [MidtransController::class, 'callback'])->name('api.midtrans.callback');
+
 // User dashboard routes
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -132,13 +136,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Share management
     Route::get('/dashboard/undangan/{invitation}/sebar', [GuestController::class, 'share'])->name('dashboard.guests.share');
 
-    // Duitku upgrade payment
-    Route::post('/dashboard/undangan/{invitation}/upgrade', [DuitkuController::class, 'createInvoice'])->name('dashboard.invitations.upgrade');
-    Route::post('/dashboard/upgrade-package', [DuitkuController::class, 'createInvoice'])->name('dashboard.upgrade.package');
-    Route::get('/dashboard/undangan/{invitation}/upgrade/status', [DuitkuController::class, 'checkStatus'])->name('dashboard.invitations.upgrade.status');
-    Route::post('/dashboard/undangan/{invitation}/upgrade/confirm', [DuitkuController::class, 'confirmPayment'])->name('dashboard.invitations.upgrade.confirm');
-    Route::post('/dashboard/upgrade-package/confirm', [DuitkuController::class, 'confirmPayment'])->name('dashboard.upgrade.confirm');
-    Route::post('/dashboard/upgrade/confirm', [DuitkuController::class, 'confirmPayment'])->name('dashboard.upgrade.confirm.legacy');
+    // Midtrans Snap upgrade payment
+    Route::post('/dashboard/undangan/{invitation}/upgrade', [MidtransController::class, 'createInvoice'])->name('dashboard.invitations.upgrade');
+    Route::post('/dashboard/upgrade-package', [MidtransController::class, 'createInvoice'])->name('dashboard.upgrade.package');
+    Route::get('/dashboard/undangan/{invitation}/upgrade/status', [MidtransController::class, 'checkStatus'])->name('dashboard.invitations.upgrade.status');
+    Route::post('/dashboard/undangan/{invitation}/upgrade/confirm', [MidtransController::class, 'confirmPayment'])->name('dashboard.invitations.upgrade.confirm');
+    Route::post('/dashboard/upgrade-package/confirm', [MidtransController::class, 'confirmPayment'])->name('dashboard.upgrade.confirm');
+    Route::post('/dashboard/upgrade/confirm', [MidtransController::class, 'confirmPayment'])->name('dashboard.upgrade.confirm.legacy');
+    Route::post('/dashboard/midtrans/simulate-settlement', [MidtransController::class, 'simulateSettlement'])->name('dashboard.midtrans.simulate');
 
     // Photo management
     Route::post('/dashboard/undangan/{invitation}/photos', [PhotoController::class, 'store'])->name('dashboard.photos.store');

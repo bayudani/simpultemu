@@ -44,7 +44,7 @@ $faqs = [
     ],
     [
         'q' => 'Bagaimana alur pembayaran untuk paket Add-On atau Premium?',
-        'a' => 'Pembayaran dilakukan sekali bayar per undangan tanpa biaya langganan bulanan. Didukung oleh integrasi gateway pembayaran Duitku Pop-up instan via QRIS, Virtual Account bank, dan e-wallet yang langsung aktif otomatis seketika setelah pembayaran terverifikasi.'
+        'a' => 'Pembayaran dilakukan sekali bayar per undangan tanpa biaya langganan bulanan. Didukung oleh integrasi gateway pembayaran Midtrans Snap instan via QRIS, GoPay, Virtual Account bank, dan e-wallet yang langsung aktif otomatis seketika setelah pembayaran terverifikasi.'
     ],
 ];
 

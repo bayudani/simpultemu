@@ -1,4 +1,4 @@
-<!-- ================= UNIVERSAL UPGRADE & ADD-ON MODAL (DUITKU INTEGRATED) ================= -->
+<!-- ================= UNIVERSAL UPGRADE & ADD-ON MODAL (MIDTRANS INTEGRATED) ================= -->
 <div id="universal-upgrade-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 lg:p-6 hidden" style="z-index: 9999;">
     <div class="relative w-full max-w-4xl lg:max-w-5xl bg-white rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200 flex flex-col max-h-[96vh] sm:max-h-[92vh] lg:max-h-[88vh] overflow-hidden animate-scale-up">
         
@@ -232,10 +232,10 @@
                 <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                 </svg>
-                <span class="text-[10px] sm:text-[11px]">Pembayaran aman instan via <strong>Duitku</strong> (QRIS, Virtual Account, &amp; E-Wallet).</span>
+                <span class="text-[10px] sm:text-[11px]">Pembayaran aman instan via <strong>Midtrans</strong> (QRIS, Virtual Account, &amp; E-Wallet).</span>
             </div>
             <div class="flex items-center gap-2 flex-wrap justify-end">
-                @if(config('services.duitku.base_url', '') === 'https://api-sandbox.duitku.com/api/merchant/createInvoice' || env('DUITKU_SANDBOX_MODE', true))
+                @if(! config('services.midtrans.is_production', false))
                 <div class="flex items-center gap-1 sm:gap-1.5 flex-wrap">
                     <span class="text-[10px] sm:text-[11px] font-semibold text-slate-500 flex items-center gap-1">
                         <svg class="w-3 h-3 text-amber-500 shrink-0" fill="currentColor" viewBox="0 0 24 24">
@@ -266,11 +266,65 @@
     </div>
 </div>
 
-<!-- ================= DUITKU POPUP JS LOADER & CHECKOUT SCRIPT ================= -->
-@if(str_contains(config('services.duitku.base_url', ''), 'sandbox') || env('DUITKU_SANDBOX_MODE', true))
-<script src="https://app-sandbox.duitku.com/lib/js/duitku.js"></script>
+@if(! config('services.midtrans.is_production', false) && auth()->check() && strtolower((string) auth()->user()->email) === 'simpultemu2026@gmail.com')
+<div id="midtrans-sandbox-sim-floating" class="fixed bottom-5 right-5 hidden" style="z-index: 999999;">
+    <button type="button" id="btn-midtrans-simulate-settlement" onclick="simulateActiveMidtransSettlement()"
+        class="flex items-center gap-2 px-4 py-3 rounded-2xl text-white font-bold text-xs sm:text-sm shadow-2xl border-2 border-white transition cursor-pointer"
+        style="background-color: #059669; color: #ffffff;">
+        <span>✓</span>
+        <span>Simulasi Lunas (Sandbox)</span>
+    </button>
+</div>
+@endif
+
+<!-- ================= MIDTRANS-STYLE PAYMENT SUCCESS POPUP ================= -->
+<div id="midtrans-success-popup" class="fixed inset-0 flex items-center justify-center p-4 hidden" style="z-index: 999999; background-color: rgba(15, 23, 42, 0.78); backdrop-filter: blur(6px);">
+    <div class="w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 overflow-hidden">
+        <div class="px-5 py-3.5 flex items-center justify-between" style="background-color: #0F2B5B; color: #ffffff;">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full inline-block" style="background-color: #34D399;"></span>
+                <span class="text-xs font-bold tracking-wide uppercase" style="color: #ffffff;">Midtrans Payment</span>
+            </div>
+            <span class="text-[10px] px-2.5 py-0.5 rounded-full font-semibold" style="background-color: rgba(255,255,255,0.18); color: #ffffff;">Settlement</span>
+        </div>
+        <div class="p-6 text-center space-y-4">
+            <div class="w-16 h-16 mx-auto rounded-full flex items-center justify-center" style="background-color: #ECFDF5; border: 4px solid #D1FAE5; color: #059669;">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+            <div>
+                <h4 class="text-lg font-extrabold text-slate-900">Pembayaran Berhasil!</h4>
+                <p class="text-xs text-slate-500 mt-1">Transaksi Anda telah terverifikasi dan paket langsung aktif.</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-left space-y-2 text-xs">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Paket</span>
+                    <span id="midtrans-success-pkg" class="font-bold text-slate-800 text-right">-</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Total Bayar</span>
+                    <span id="midtrans-success-amount" class="font-extrabold" style="color: #059669;">-</span>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                    <span class="text-slate-500">Order ID</span>
+                    <span id="midtrans-success-order-id" class="font-mono text-[11px] text-slate-700">-</span>
+                </div>
+            </div>
+            <button type="button" id="midtrans-success-continue-btn"
+                class="w-full py-3 px-4 rounded-xl font-bold text-sm shadow-md transition cursor-pointer"
+                style="background-color: #0F2B5B; color: #ffffff;">
+                Lanjutkan &rarr;
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ================= MIDTRANS SNAP JS LOADER & CHECKOUT SCRIPT ================= -->
+@if(config('services.midtrans.is_production', false))
+<script src="https://app.midtrans.com/snap/snap.js" data-client-key="{{ config('services.midtrans.client_key') }}"></script>
 @else
-<script src="https://app.duitku.com/lib/js/duitku.js"></script>
+<script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="{{ config('services.midtrans.client_key') }}"></script>
 @endif
 <script>
 let currentUpgradeInvitationId = null;
@@ -410,8 +464,9 @@ async function handlePaymentSuccess(result, packageTier, buttonEl = null, origin
             body: JSON.stringify({
                 package_tier: packageTier,
                 invitation_id: currentUpgradeInvitationId,
-                merchant_order_id: result?.merchantOrderId || null,
-                reference: result?.reference || null
+                order_id: result?.order_id || result?.merchantOrderId || null,
+                merchant_order_id: result?.order_id || result?.merchantOrderId || null,
+                reference: result?.transaction_id || result?.reference || null
             })
         });
 
@@ -432,7 +487,15 @@ async function handlePaymentSuccess(result, packageTier, buttonEl = null, origin
             if (isPremiumTier && typeof window.onWizardPremiumUnlocked === 'function') {
                 closeUpgradeModal();
                 resetPayButton(buttonEl, originalHtml);
-                window.onWizardPremiumUnlocked(currentUpgradeInvitationId || confirmData.invitation_id);
+                showMidtransSuccessPopup({
+                    packageLabel: 'Paket Premium',
+                    amountText: 'Rp59.000',
+                    orderId: result?.order_id || result?.merchantOrderId || '-',
+                    buttonText: 'Lanjut Pilih Tema Premium →',
+                    onContinue: function() {
+                        window.onWizardPremiumUnlocked(currentUpgradeInvitationId || confirmData.invitation_id);
+                    }
+                });
                 return;
             }
 
@@ -440,12 +503,36 @@ async function handlePaymentSuccess(result, packageTier, buttonEl = null, origin
             if (!isPremiumTier && typeof window.onWizardAddOnPurchased === 'function') {
                 closeUpgradeModal();
                 resetPayButton(buttonEl, originalHtml);
-                window.onWizardAddOnPurchased(packageTier, currentUpgradeInvitationId || confirmData.invitation_id);
+                const addonLabel = packageTier === 'basic_addon_2' ? 'Add-On Basic 2' : 'Add-On Basic 1';
+                const addonAmount = packageTier === 'basic_addon_2' ? 'Rp25.000' : 'Rp17.000';
+                showMidtransSuccessPopup({
+                    packageLabel: addonLabel,
+                    amountText: addonAmount,
+                    orderId: result?.order_id || result?.merchantOrderId || '-',
+                    buttonText: 'Lanjutkan →',
+                    onContinue: function() {
+                        window.onWizardAddOnPurchased(packageTier, currentUpgradeInvitationId || confirmData.invitation_id);
+                    }
+                });
                 return;
             }
 
-            alert('Pembayaran berhasil! Paket Anda telah aktif.');
-            window.location.reload();
+            closeUpgradeModal();
+            const pkgMap = {
+                basic_addon_1: ['Add-On Basic 1', 'Rp17.000'],
+                basic_addon_2: ['Add-On Basic 2', 'Rp25.000'],
+                premium: ['Paket Premium', 'Rp59.000'],
+            };
+            const [lbl, amt] = pkgMap[packageTier] || ['Paket Undangan', 'Rp59.000'];
+            showMidtransSuccessPopup({
+                packageLabel: lbl,
+                amountText: amt,
+                orderId: result?.order_id || result?.merchantOrderId || '-',
+                buttonText: 'Selesai & Muat Ulang →',
+                onContinue: function() {
+                    window.location.reload();
+                }
+            });
         } else {
             alert(confirmData.message || 'Pembayaran berhasil dikonfirmasi. Halaman akan dimuat ulang.');
             window.location.reload();
@@ -472,8 +559,8 @@ async function simulateSandboxPayment(packageTier = 'premium') {
         alert('Paket Add-On hanya untuk tema Basic. Untuk membuka tema Premium dan lanjut ke Langkah 2, silakan pilih Paket Premium (Rp 59.000).');
         return;
     }
-    if (!confirm('Apakah Anda ingin menyimulasikan konfirmasi pembayaran Duitku berhasil untuk paket ' + packageTier.toUpperCase() + '?')) return;
     await handlePaymentSuccess({
+        order_id: 'SIM-' + Date.now(),
         merchantOrderId: 'SIM-' + Date.now(),
         reference: 'SIM-REF-' + Date.now()
     }, packageTier);
@@ -493,7 +580,7 @@ async function checkoutPackage(packageTier, buttonEl = null) {
                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                 <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
             </svg>
-            <span class="ml-1.5">Memproses Duitku...</span>
+            <span class="ml-1.5">Memproses Midtrans...</span>
         `;
     }
 
@@ -519,38 +606,43 @@ async function checkoutPackage(packageTier, buttonEl = null) {
 
         const data = await response.json();
 
-        if (data.success && (data.reference || data.payment_url)) {
-            // Check if Duitku Pop-up script is supported (supports both checkout.process and duitku.checkout)
-            const duitkuPopup = (typeof checkout !== 'undefined' && typeof checkout.process === 'function') 
-                ? checkout.process 
-                : ((typeof duitku !== 'undefined' && typeof duitku.checkout === 'function') ? duitku.checkout : null);
-
-            if (duitkuPopup && data.reference) {
-                duitkuPopup(data.reference, {
-                    defaultLanguage: 'id',
-                    successEvent: async function(result) {
+        if (data.success && (data.snap_token || data.redirect_url)) {
+            if (typeof window.snap !== 'undefined' && typeof window.snap.pay === 'function' && data.snap_token) {
+                if (typeof window.showMidtransSandboxSimulator === 'function') {
+                    window.showMidtransSandboxSimulator({
+                        orderId: data.order_id || data.merchant_order_id,
+                        packageTier: packageTier,
+                        invitationId: currentUpgradeInvitationId
+                    });
+                }
+                window.snap.pay(data.snap_token, {
+                    onSuccess: async function(result) {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
                         await handlePaymentSuccess(result, packageTier, buttonEl, originalHtml);
                     },
-                    pendingEvent: async function(result) {
-                        await handlePaymentSuccess(result, packageTier, buttonEl, originalHtml);
+                    onPending: function(result) {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
+                        alert('Pembayaran menunggu penyelesaian. Silakan selesaikan pembayaran Anda.');
+                        resetPayButton(buttonEl, originalHtml);
                     },
-                    errorEvent: function(result) {
+                    onError: function(result) {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
                         alert('Pembayaran dibatalkan atau terjadi kendala.');
                         resetPayButton(buttonEl, originalHtml);
                     },
-                    closeEvent: function() {
+                    onClose: function() {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
                         resetPayButton(buttonEl, originalHtml);
                     }
                 });
-            } else if (data.payment_url) {
-                // Direct redirect to Duitku payment page fallback
-                window.location.href = data.payment_url;
+            } else if (data.redirect_url) {
+                window.location.href = data.redirect_url;
             } else {
-                alert('Berhasil membuat invoice Duitku (Reference: ' + data.reference + '). Menunggu pembayaran.');
+                alert('Berhasil membuat transaksi Midtrans (Order ID: ' + data.order_id + ').');
                 resetPayButton(buttonEl, originalHtml);
             }
         } else {
-            alert(data.message || 'Gagal memproses pembayaran ke Duitku. Silakan coba kembali.');
+            alert(data.message || 'Gagal memproses pembayaran ke Midtrans. Silakan coba kembali.');
             resetPayButton(buttonEl, originalHtml);
         }
     } catch (err) {
@@ -560,9 +652,112 @@ async function checkoutPackage(packageTier, buttonEl = null) {
     }
 }
 
+window.__activeMidtransOrder = null;
+
+function showMidtransSandboxSimulator(orderMeta) {
+    window.__activeMidtransOrder = orderMeta || null;
+    const box = document.getElementById('midtrans-sandbox-sim-floating');
+    if (box) {
+        box.classList.remove('hidden');
+    }
+}
+
+function hideMidtransSandboxSimulator() {
+    const box = document.getElementById('midtrans-sandbox-sim-floating');
+    const btn = document.getElementById('btn-midtrans-simulate-settlement');
+    if (box) {
+        box.classList.add('hidden');
+    }
+    if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<span>✓</span><span>Simulasi Lunas (Sandbox)</span>';
+    }
+}
+
+async function simulateActiveMidtransSettlement() {
+    const meta = window.__activeMidtransOrder;
+    if (!meta || !meta.orderId) {
+        alert('Tidak ada order Midtrans yang aktif.');
+        return;
+    }
+
+    const btn = document.getElementById('btn-midtrans-simulate-settlement');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span>Memproses Settlement...</span>';
+    }
+
+    try {
+        const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+        const response = await fetch('/dashboard/midtrans/simulate-settlement', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': csrfToken,
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            body: JSON.stringify({
+                order_id: meta.orderId,
+                package_tier: meta.packageTier || 'premium',
+                invitation_id: meta.invitationId || null
+            })
+        });
+
+        const data = await response.json();
+        if (response.ok && data.success) {
+            if (window.snap && typeof window.snap.hide === 'function') {
+                window.snap.hide();
+            }
+            hideMidtransSandboxSimulator();
+            window.location.href = data.redirect_url || '/dashboard/undangan/create';
+        } else {
+            alert(data.message || 'Gagal melakukan simulasi settlement.');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span>✓</span><span>Simulasi Lunas (Sandbox)</span>';
+            }
+        }
+    } catch (err) {
+        alert('Terjadi kesalahan koneksi saat simulasi: ' + err.message);
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span>✓</span><span>Simulasi Lunas (Sandbox)</span>';
+        }
+    }
+}
+
+function showMidtransSuccessPopup({ packageLabel = '-', amountText = '-', orderId = '-', buttonText = 'Lanjutkan →', onContinue = null } = {}) {
+    const popup = document.getElementById('midtrans-success-popup');
+    const pkgEl = document.getElementById('midtrans-success-pkg');
+    const amtEl = document.getElementById('midtrans-success-amount');
+    const ordEl = document.getElementById('midtrans-success-order-id');
+    const btnEl = document.getElementById('midtrans-success-continue-btn');
+
+    if (pkgEl) pkgEl.textContent = packageLabel;
+    if (amtEl) amtEl.textContent = amountText;
+    if (ordEl) ordEl.textContent = orderId;
+    if (btnEl) {
+        btnEl.textContent = buttonText;
+        btnEl.onclick = function() {
+            if (popup) popup.classList.add('hidden');
+            if (typeof onContinue === 'function') {
+                onContinue();
+            }
+        };
+    }
+    if (popup) {
+        popup.classList.remove('hidden');
+    }
+}
+
 // Global expose
 window.openUpgradeModal = openUpgradeModal;
 window.closeUpgradeModal = closeUpgradeModal;
 window.checkoutPackage = checkoutPackage;
 window.simulateSandboxPayment = simulateSandboxPayment;
+window.showMidtransSandboxSimulator = showMidtransSandboxSimulator;
+window.hideMidtransSandboxSimulator = hideMidtransSandboxSimulator;
+window.simulateActiveMidtransSettlement = simulateActiveMidtransSettlement;
+window.showMidtransSuccessPopup = showMidtransSuccessPopup;
 </script>

@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->trustProxies(at: '*');
         $middleware->validateCsrfTokens(except: [
             'api/duitku/callback',
+            'api/midtrans/callback',
         ]);
         $middleware->web(append: [
             HandleInertiaRequests::class,

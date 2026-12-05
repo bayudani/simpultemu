@@ -134,7 +134,7 @@
     <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
         <div class="p-4 sm:p-5 border-b border-slate-200 bg-slate-50/60">
             <h2 class="font-heading text-base sm:text-lg font-bold text-slate-900">Riwayat Transaksi</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Catatan seluruh pembayaran Duitku pada akun Anda.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Catatan seluruh pembayaran Midtrans pada akun Anda.</p>
         </div>
 
         @if($transactions->count() > 0)

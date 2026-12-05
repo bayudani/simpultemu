@@ -572,7 +572,7 @@
                         </div>
                         <button type="button" onclick="triggerEditorPremiumUpgrade()" id="btn-editor-pay-premium" class="px-4 py-2 rounded-xl bg-[#FF2E3A] hover:bg-[#E01E2A] text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg>
-                            <span>Beli &amp; Bayar via Duitku</span>
+                            <span>Beli &amp; Bayar via Midtrans</span>
                         </button>
                     </div>
 
@@ -2901,7 +2901,7 @@ function triggerEditorPremiumUpgrade(themeId = null, themeName = null, isStepGat
     .then(data => {
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> <span>Beli &amp; Bayar via Duitku</span>`;
+            btn.innerHTML = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> <span>Beli &amp; Bayar via Midtrans</span>`;
         }
         if (data.success && data.id) {
             let input = document.getElementById('invitation_id_input');
@@ -2924,7 +2924,7 @@ function triggerEditorPremiumUpgrade(themeId = null, themeName = null, isStepGat
         console.error(err);
         if (btn) {
             btn.disabled = false;
-            btn.innerHTML = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> <span>Beli &amp; Bayar via Duitku</span>`;
+            btn.innerHTML = `<svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/></svg> <span>Beli &amp; Bayar via Midtrans</span>`;
         }
         alert('Terjadi kesalahan saat menyiapkan pembayaran.');
     });

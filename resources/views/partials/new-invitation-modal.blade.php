@@ -146,8 +146,8 @@
 
         <!-- Footer & Sandbox Simulator -->
         <div class="px-5 py-3 border-t border-slate-200 bg-white flex flex-col sm:flex-row items-center justify-between gap-2.5 text-[11px] text-slate-500">
-            <span>Pembayaran otomatis via Duitku (QRIS, Virtual Account, E-Wallet). Berlaku per 1 undangan.</span>
-            @if(config('services.duitku.base_url', '') === 'https://api-sandbox.duitku.com/api/merchant/createInvoice' || env('DUITKU_SANDBOX_MODE', true))
+            <span>Pembayaran otomatis via Midtrans (QRIS, Virtual Account, E-Wallet). Berlaku per 1 undangan.</span>
+            @if(! config('services.midtrans.is_production', false))
             <div class="flex items-center gap-1.5 shrink-0">
                 <span class="font-semibold text-slate-400">Simulasi:</span>
                 <button type="button" onclick="simulateNewSlotPayment('basic_slot')" class="px-2 py-0.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-semibold cursor-pointer">
@@ -201,18 +201,34 @@ async function handleSlotPaymentConfirmed(result, slotTier) {
         body: JSON.stringify({
             package_tier: slotTier,
             invitation_id: targetSlotInvitationId,
-            merchant_order_id: result?.merchantOrderId || null,
-            reference: result?.reference || null
+            order_id: result?.order_id || result?.merchantOrderId || null,
+            merchant_order_id: result?.order_id || result?.merchantOrderId || null,
+            reference: result?.transaction_id || result?.reference || null
         })
     });
 
     const data = await res.json();
     if (data.success) {
         closeNewInvitationModal();
-        if (targetSlotInvitationId) {
-            window.location.href = `/dashboard/undangan/${targetSlotInvitationId}/edit`;
+        const targetUrl = targetSlotInvitationId
+            ? `/dashboard/undangan/${targetSlotInvitationId}/edit`
+            : '{{ route("dashboard.invitations.create") }}';
+        const packageLabel = slotTier === 'premium_slot' ? 'Undangan Premium Baru' : 'Undangan Basic Baru';
+        const amountText = slotTier === 'premium_slot' ? 'Rp59.000' : 'Rp10.000';
+        const orderId = result?.order_id || result?.merchantOrderId || ('SIM-SLOT-' + Date.now());
+
+        if (typeof window.showMidtransSuccessPopup === 'function') {
+            window.showMidtransSuccessPopup({
+                packageLabel: packageLabel,
+                amountText: amountText,
+                orderId: orderId,
+                buttonText: 'Lanjut Buat Undangan →',
+                onContinue: function() {
+                    window.location.href = targetUrl;
+                }
+            });
         } else {
-            window.location.href = '{{ route("dashboard.invitations.create") }}';
+            window.location.href = targetUrl;
         }
     } else {
         alert(data.message || 'Pembayaran berhasil dikonfirmasi, memuat ulang halaman...');
@@ -221,10 +237,10 @@ async function handleSlotPaymentConfirmed(result, slotTier) {
 }
 
 async function simulateNewSlotPayment(slotTier = 'basic_slot') {
-    const label = slotTier === 'premium_slot' ? 'Undangan Premium (Rp59.000)' : 'Undangan Basic (Rp10.000)';
-    if (!confirm('Simulasikan pembayaran Duitku berhasil untuk ' + label + '?')) return;
+    const orderId = 'SIM-SLOT-' + Date.now();
     await handleSlotPaymentConfirmed({
-        merchantOrderId: 'SIM-SLOT-' + Date.now(),
+        order_id: orderId,
+        merchantOrderId: orderId,
         reference: 'SIM-SLOT-REF-' + Date.now()
     }, slotTier);
 }
@@ -258,33 +274,40 @@ async function checkoutNewInvitationSlot(slotTier, buttonEl = null) {
 
         const data = await response.json();
 
-        if (data.success && (data.reference || data.payment_url)) {
-            const duitkuPopup = (typeof checkout !== 'undefined' && typeof checkout.process === 'function')
-                ? checkout.process
-                : ((typeof duitku !== 'undefined' && typeof duitku.checkout === 'function') ? duitku.checkout : null);
-
-            if (duitkuPopup && data.reference) {
-                duitkuPopup(data.reference, {
-                    defaultLanguage: 'id',
-                    successEvent: async function(result) {
+        if (data.success && (data.snap_token || data.redirect_url)) {
+            if (typeof window.snap !== 'undefined' && typeof window.snap.pay === 'function' && data.snap_token) {
+                if (typeof window.showMidtransSandboxSimulator === 'function') {
+                    window.showMidtransSandboxSimulator({
+                        orderId: data.order_id || data.merchant_order_id,
+                        packageTier: slotTier,
+                        invitationId: targetSlotInvitationId
+                    });
+                }
+                window.snap.pay(data.snap_token, {
+                    onSuccess: async function(result) {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
                         await handleSlotPaymentConfirmed(result, slotTier);
                     },
-                    pendingEvent: async function(result) {
-                        await handleSlotPaymentConfirmed(result, slotTier);
+                    onPending: function() {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
+                        alert('Pembayaran menunggu penyelesaian. Silakan selesaikan pembayaran Anda.');
+                        if (buttonEl) { buttonEl.disabled = false; buttonEl.innerHTML = origHtml; }
                     },
-                    errorEvent: function() {
+                    onError: function() {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
                         alert('Pembayaran dibatalkan atau terjadi kendala.');
                         if (buttonEl) { buttonEl.disabled = false; buttonEl.innerHTML = origHtml; }
                     },
-                    closeEvent: function() {
+                    onClose: function() {
+                        if (typeof window.hideMidtransSandboxSimulator === 'function') window.hideMidtransSandboxSimulator();
                         if (buttonEl) { buttonEl.disabled = false; buttonEl.innerHTML = origHtml; }
                     }
                 });
-            } else if (data.payment_url) {
-                window.location.href = data.payment_url;
+            } else if (data.redirect_url) {
+                window.location.href = data.redirect_url;
             }
         } else {
-            alert(data.message || 'Gagal membuat tagihan Duitku.');
+            alert(data.message || 'Gagal membuat tagihan Midtrans.');
             if (buttonEl) { buttonEl.disabled = false; buttonEl.innerHTML = origHtml; }
         }
     } catch (err) {

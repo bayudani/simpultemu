@@ -22675,6 +22675,35 @@
                 </div>
             </div>
         </section>
+        @elseif($currentThemeId == 2)
+        <!-- THEME 2 BESPOKE CLOSING & KELUARGA BESAR (BASIC HARMONY EMERALD) -->
+        <section id="section-penutup" class="py-14 sm:py-20 px-4 sm:px-6 md:px-10 text-center space-y-8 relative overflow-hidden">
+            <div class="theme-arch-frame p-6 sm:p-10 md:p-12 shadow-lg w-full max-w-xl mx-auto relative space-y-6 reveal-item anim-border" style="background-color: #1E6B52; color: #FFFFFF;">
+                <div class="w-40 sm:w-48 h-6 mx-auto pointer-events-none">
+                    <img src="/images/themes/bg/emerald-interlocking-rings.svg" alt="Ornamen Cincin" class="w-full h-full object-contain">
+                </div>
+
+                <h3 class="theme-script text-4xl sm:text-5xl font-bold tracking-wide reveal-item anim-title delay-1" style="color: #FFFFFF;">
+                    Terima Kasih
+                </h3>
+
+                <p class="text-xs sm:text-sm leading-relaxed max-w-md mx-auto reveal-item anim-fade-up delay-2" style="color: rgba(255, 255, 255, 0.92);">
+                    {{ $invitation->closing_message ?? 'Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.' }}
+                </p>
+
+                <div class="pt-2 space-y-2 reveal-item anim-fade-up delay-3">
+                    <p class="text-[11px] sm:text-xs uppercase tracking-widest font-semibold" style="color: #FDE68A;">
+                        KAMI YANG BERBAHAGIA
+                    </p>
+                    <p class="theme-script text-4xl sm:text-5xl font-bold py-1 reveal-item anim-title delay-3" style="color: #F5D77F;">
+                        {{ $groomNickname }} &amp; {{ $brideNickname }}
+                    </p>
+                    <p class="text-[10px] sm:text-xs uppercase tracking-widest font-medium" style="color: #D1FAE5;">
+                        {{ $invitation->closing_signature ?? 'Beserta Seluruh Keluarga Besar' }}
+                    </p>
+                </div>
+            </div>
+        </section>
         @else
         <!-- DEFAULT CLOSING SECTION -->
         <section id="section-penutup" class="py-14 sm:py-20 px-4 sm:px-6 md:px-10 text-center space-y-8 relative overflow-hidden">

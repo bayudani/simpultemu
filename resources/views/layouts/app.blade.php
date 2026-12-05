@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     @php
-        $seoTitle = trim($__env->yieldContent('title', 'SimpulTemu - Buat Undangan Pernikahan Digital Online Gratis & Modern'));
-        $seoDescription = trim($__env->yieldContent('description', 'Wujudkan undangan pernikahan digital impian dalam hitungan menit. Lengkap dengan fitur nama tamu personal, RSVP, musik latar, galeri foto, peta lokasi Google Maps, dan amplop digital. Mulai gratis di SimpulTemu.'));
-        $seoKeywords = trim($__env->yieldContent('keywords', 'undangan pernikahan digital, undangan pernikahan online, buat undangan nikah gratis, undangan digital gratis, website undangan pernikahan modern, template undangan pernikahan, undangan online whatsapp, undangan digital rsvp, amplop digital pernikahan, simpultemu'));
+        $seoTitle = html_entity_decode(trim($__env->yieldContent('title', 'SimpulTemu - Buat Undangan Pernikahan Digital Online Gratis & Modern')), ENT_QUOTES, 'UTF-8');
+        $seoDescription = html_entity_decode(trim($__env->yieldContent('description', 'Wujudkan undangan pernikahan digital impian dalam hitungan menit. Lengkap dengan fitur nama tamu personal, RSVP, musik latar, galeri foto, peta lokasi Google Maps, dan amplop digital. Mulai gratis di SimpulTemu.')), ENT_QUOTES, 'UTF-8');
+        $seoKeywords = html_entity_decode(trim($__env->yieldContent('keywords', 'undangan pernikahan digital, undangan pernikahan online, buat undangan nikah gratis, undangan digital gratis, website undangan pernikahan modern, template undangan pernikahan, undangan online whatsapp, undangan digital rsvp, amplop digital pernikahan, simpultemu')), ENT_QUOTES, 'UTF-8');
         $websiteSchema = [
             '@context' => 'https://schema.org',
             '@type' => 'WebSite',

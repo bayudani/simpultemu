@@ -1117,6 +1117,7 @@
         $t14FloralDivider = asset('images/themes/fairytale-castle/floral-divider.png');
         $t14OrnateFrame = asset('images/themes/fairytale-castle/ornate-pink-frame.png');
         $t14RoseBlossom = asset('images/themes/fairytale-castle/rose-blossom.png');
+        $t14RoseFloating = asset('images/themes/fairytale-castle/rose-floating.png');
         $t14RoseBudLeaf = asset('images/themes/fairytale-castle/rose-bud-leaf.png');
         $t14RoseGreenLeaf = asset('images/themes/fairytale-castle/rose-green-leaf.png');
         $t14RoseVineVertical = asset('images/themes/fairytale-castle/rose-vine-vertical.png');
@@ -3970,118 +3971,118 @@
             z-index: 5;
         }
 
-        /* ================= THEME 14: FAIRYTALE ROSE & LEAF FLYING PARTICLES ================= */
+        /* ================= THEME 14: FAIRYTALE ROSE FLYING PARTICLES (2D FRONT-FACING) ================= */
         @keyframes fairytale-rose-drift-1 {
             0% {
-                transform: translate3d(-10vw, -10vh, 0px) rotate(0deg) rotateX(0deg) rotateY(0deg);
+                transform: translate3d(-10vw, -10vh, 0px) rotate(0deg);
                 opacity: 0;
             }
             8% { opacity: 0.9; }
             35% {
-                transform: translate3d(35vw, 25vh, 50px) rotate(140deg) rotateX(45deg) rotateY(25deg);
+                transform: translate3d(35vw, 25vh, 0px) rotate(140deg);
             }
             70% {
-                transform: translate3d(75vw, 68vh, -30px) rotate(290deg) rotateX(20deg) rotateY(60deg);
+                transform: translate3d(75vw, 68vh, 0px) rotate(290deg);
                 opacity: 0.85;
             }
             92% { opacity: 0.7; }
             100% {
-                transform: translate3d(112vw, 110vh, 30px) rotate(420deg) rotateX(60deg) rotateY(80deg);
+                transform: translate3d(112vw, 110vh, 0px) rotate(420deg);
                 opacity: 0;
             }
         }
 
         @keyframes fairytale-rose-drift-2 {
             0% {
-                transform: translate3d(105vw, -5vh, 0px) rotate(0deg) rotateX(0deg) rotateY(0deg);
+                transform: translate3d(105vw, -5vh, 0px) rotate(0deg);
                 opacity: 0;
             }
             10% { opacity: 0.9; }
             40% {
-                transform: translate3d(60vw, 35vh, -40px) rotate(-160deg) rotateX(35deg) rotateY(-40deg);
+                transform: translate3d(60vw, 35vh, 0px) rotate(-160deg);
             }
             75% {
-                transform: translate3d(20vw, 75vh, 35px) rotate(-310deg) rotateX(50deg) rotateY(30deg);
+                transform: translate3d(20vw, 75vh, 0px) rotate(-310deg);
                 opacity: 0.8;
             }
             90% { opacity: 0.65; }
             100% {
-                transform: translate3d(-15vw, 108vh, -20px) rotate(-460deg) rotateX(20deg) rotateY(-60deg);
+                transform: translate3d(-15vw, 108vh, 0px) rotate(-460deg);
                 opacity: 0;
             }
         }
 
         @keyframes fairytale-rose-drift-3 {
             0% {
-                transform: translate3d(15vw, -8vh, 0px) rotate(0deg) rotateX(0deg) rotateY(0deg);
+                transform: translate3d(15vw, -8vh, 0px) rotate(0deg);
                 opacity: 0;
             }
             10% { opacity: 0.85; }
             30% {
-                transform: translate3d(55vw, 18vh, 60px) rotate(130deg) rotateX(50deg) rotateY(20deg);
+                transform: translate3d(55vw, 18vh, 0px) rotate(130deg);
             }
             55% {
-                transform: translate3d(30vw, 48vh, -25px) rotate(240deg) rotateX(25deg) rotateY(65deg);
+                transform: translate3d(30vw, 48vh, 0px) rotate(240deg);
             }
             80% {
-                transform: translate3d(80vw, 82vh, 40px) rotate(360deg) rotateX(45deg) rotateY(35deg);
+                transform: translate3d(80vw, 82vh, 0px) rotate(360deg);
                 opacity: 0.8;
             }
             95% { opacity: 0.55; }
             100% {
-                transform: translate3d(115vw, 112vh, 0px) rotate(500deg) rotateX(60deg) rotateY(60deg);
+                transform: translate3d(115vw, 112vh, 0px) rotate(500deg);
                 opacity: 0;
             }
         }
 
         @keyframes fairytale-rose-drift-4 {
             0% {
-                transform: translate3d(-15vw, 28vh, 0px) rotate(0deg) rotateX(0deg) rotateY(0deg);
+                transform: translate3d(-15vw, 28vh, 0px) rotate(0deg);
                 opacity: 0;
             }
             10% { opacity: 0.85; }
             50% {
-                transform: translate3d(50vw, 36vh, 40px) rotate(230deg) rotateX(40deg) rotateY(45deg);
+                transform: translate3d(50vw, 36vh, 0px) rotate(230deg);
             }
             85% { opacity: 0.8; }
             100% {
-                transform: translate3d(115vw, 42vh, -20px) rotate(520deg) rotateX(70deg) rotateY(65deg);
+                transform: translate3d(115vw, 42vh, 0px) rotate(520deg);
                 opacity: 0;
             }
         }
 
         @keyframes fairytale-rose-drift-5 {
             0% {
-                transform: translate3d(115vw, 60vh, 0px) rotate(0deg) rotateX(0deg) rotateY(0deg);
+                transform: translate3d(115vw, 60vh, 0px) rotate(0deg);
                 opacity: 0;
             }
             10% { opacity: 0.8; }
             50% {
-                transform: translate3d(45vw, 52vh, -35px) rotate(-210deg) rotateX(45deg) rotateY(-40deg);
+                transform: translate3d(45vw, 52vh, 0px) rotate(-210deg);
             }
             85% { opacity: 0.75; }
             100% {
-                transform: translate3d(-15vw, 65vh, 25px) rotate(-480deg) rotateX(60deg) rotateY(-55deg);
+                transform: translate3d(-15vw, 65vh, 0px) rotate(-480deg);
                 opacity: 0;
             }
         }
 
         @keyframes fairytale-rose-drift-6 {
             0% {
-                transform: translate3d(50vw, 110vh, 0px) rotate(0deg) rotateX(0deg) rotateY(0deg);
+                transform: translate3d(50vw, 110vh, 0px) rotate(0deg);
                 opacity: 0;
             }
             12% { opacity: 0.85; }
             45% {
-                transform: translate3d(75vw, 65vh, 45px) rotate(150deg) rotateX(30deg) rotateY(45deg);
+                transform: translate3d(75vw, 65vh, 0px) rotate(150deg);
             }
             80% {
-                transform: translate3d(25vw, 22vh, -25px) rotate(310deg) rotateX(55deg) rotateY(25deg);
+                transform: translate3d(25vw, 22vh, 0px) rotate(310deg);
                 opacity: 0.75;
             }
             95% { opacity: 0.55; }
             100% {
-                transform: translate3d(10vw, -12vh, 0px) rotate(440deg) rotateX(45deg) rotateY(40deg);
+                transform: translate3d(10vw, -12vh, 0px) rotate(440deg);
                 opacity: 0;
             }
         }
@@ -6484,103 +6485,49 @@
     @endif
 
     @if($currentThemeId == 14 || $isNightSky || $isFairytaleCastle)
-    <!-- ================= THEME 14 CONTINUOUS WIND-BLOWN ROSE & LEAF PARTICLES ================= -->
-    <div id="fairytale-rose-particles" class="fixed inset-0 pointer-events-none z-[70] overflow-hidden select-none" style="perspective: 1200px;" aria-hidden="true">
-        <!-- 1: Rose Blossom - Diagonal Drift 1 -->
-        <div class="absolute w-6 h-6 sm:w-8 sm:h-8 anim-fairytale-fly-1" style="left: 6%; animation-duration: 15s; animation-delay: -2s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-[0_3px_8px_rgba(210,75,112,0.35)]">
+    <!-- ================= THEME 14 CONTINUOUS FLOATING ROSE PARTICLES (FRONT-FACING) ================= -->
+    <div id="fairytale-rose-particles" class="fixed inset-0 pointer-events-none z-[70] overflow-hidden select-none" aria-hidden="true">
+        <div class="absolute w-6 h-6 sm:w-8 sm:h-8 anim-fairytale-fly-1" style="left: 6%; animation-duration: 15s; animation-delay: -2s; opacity: 0.9;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-[0_3px_8px_rgba(210,75,112,0.35)]">
         </div>
-        <!-- 2: Rose Bud & Leaf - Diagonal Drift 2 -->
-        <div class="absolute w-5 h-5 sm:w-6 sm:h-6 anim-fairytale-fly-2" style="left: 88%; animation-duration: 12s; animation-delay: -5s; opacity: 0.8;">
-            <img src="{{ $t14RoseBudLeaf }}" alt="" class="w-full h-full object-contain drop-shadow-xs">
+        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-2" style="left: 88%; animation-duration: 14s; animation-delay: -5s; opacity: 0.85;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-xs">
         </div>
-        <!-- 3: Green Leaf - Swirling Vortex 3 -->
-        <div class="absolute w-5 h-5 sm:w-6 sm:h-6 anim-fairytale-fly-3" style="left: 48%; animation-duration: 18s; animation-delay: -9s; opacity: 0.75;">
-            <img src="{{ $t14RoseGreenLeaf }}" alt="" class="w-full h-full object-contain">
+        <div class="absolute w-7 h-7 sm:w-9 sm:h-9 anim-fairytale-fly-4" style="top: 18%; animation-duration: 15s; animation-delay: -4s; opacity: 0.9;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(210,75,112,0.4)]">
         </div>
-        <!-- 4: Rose Blossom - Horizontal Gust 4 -->
-        <div class="absolute w-7 h-7 sm:w-9 sm:h-9 anim-fairytale-fly-4" style="top: 18%; animation-duration: 14s; animation-delay: -4s; opacity: 0.9;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(210,75,112,0.4)]">
-        </div>
-        <!-- 5: Rose Bud & Leaf - Reverse Horizontal Gust 5 -->
-        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-5" style="top: 58%; animation-duration: 16s; animation-delay: -11s; opacity: 0.85;">
-            <img src="{{ $t14RoseBudLeaf }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 6: Rose Blossom - Updraft Float 6 -->
         <div class="absolute w-6 h-6 sm:w-8 sm:h-8 anim-fairytale-fly-6" style="left: 32%; animation-duration: 20s; animation-delay: -13s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-sm">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-sm">
         </div>
-        <!-- 7: Tiny Green Leaf - Diagonal Drift 1, Distant Blurred -->
-        <div class="absolute w-3.5 h-3.5 sm:w-4 sm:h-4 anim-fairytale-fly-1 blur-[0.5px]" style="left: 22%; animation-duration: 22s; animation-delay: -7s; opacity: 0.6;">
-            <img src="{{ $t14RoseGreenLeaf }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 8: Rose Blossom - Diagonal Drift 2 -->
         <div class="absolute w-8 h-8 sm:w-10 sm:h-10 anim-fairytale-fly-2" style="left: 68%; animation-duration: 17s; animation-delay: -3s; opacity: 0.9;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-md">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-md">
         </div>
-        <!-- 9: Rose Bud & Leaf - Swirling Vortex 3 -->
-        <div class="absolute w-5 h-5 sm:w-6 sm:h-6 anim-fairytale-fly-3" style="left: 78%; animation-duration: 15s; animation-delay: -1s; opacity: 0.8;">
-            <img src="{{ $t14RoseBudLeaf }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 10: Rose Blossom - Horizontal Gust 4 -->
         <div class="absolute w-7 h-7 sm:w-9 sm:h-9 anim-fairytale-fly-4" style="top: 38%; animation-duration: 19s; animation-delay: -12s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(210,75,112,0.35)]">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-[0_4px_12px_rgba(210,75,112,0.35)]">
         </div>
-        <!-- 11: Green Leaf - Reverse Horizontal Gust 5 -->
-        <div class="absolute w-4 h-4 sm:w-5 sm:h-5 anim-fairytale-fly-5" style="top: 72%; animation-duration: 15s; animation-delay: -6s; opacity: 0.75;">
-            <img src="{{ $t14RoseGreenLeaf }}" alt="" class="w-full h-full object-contain">
+        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-1" style="left: 52%; animation-duration: 16s; animation-delay: -14s; opacity: 0.85;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain">
         </div>
-        <!-- 12: Rose Blossom - Diagonal Drift 1 -->
-        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-1" style="left: 52%; animation-duration: 16s; animation-delay: -14s; opacity: 0.8;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain">
+        <div class="absolute w-4 h-4 sm:w-5 sm:h-5 anim-fairytale-fly-3 blur-[0.5px]" style="left: 14%; animation-duration: 23s; animation-delay: -8s; opacity: 0.65;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain">
         </div>
-        <!-- 13: Rose Bud & Leaf - Diagonal Drift 2 -->
-        <div class="absolute w-6 h-6 sm:w-8 sm:h-8 anim-fairytale-fly-2" style="left: 38%; animation-duration: 18s; animation-delay: -16s; opacity: 0.85;">
-            <img src="{{ $t14RoseBudLeaf }}" alt="" class="w-full h-full object-contain drop-shadow-sm">
-        </div>
-        <!-- 14: Tiny Rose Blossom - Swirling Vortex 3, Blurred -->
-        <div class="absolute w-4 h-4 sm:w-5 sm:h-5 anim-fairytale-fly-3 blur-[0.5px]" style="left: 14%; animation-duration: 23s; animation-delay: -8s; opacity: 0.55;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 15: Green Leaf - Updraft Float 6 -->
-        <div class="absolute w-5 h-5 sm:w-6 sm:h-6 anim-fairytale-fly-6" style="left: 72%; animation-duration: 18s; animation-delay: -4s; opacity: 0.8;">
-            <img src="{{ $t14RoseGreenLeaf }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 16: Rose Blossom - Diagonal Drift 1 -->
         <div class="absolute w-6 h-6 sm:w-8 sm:h-8 anim-fairytale-fly-1" style="left: 92%; animation-duration: 16s; animation-delay: -10s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-sm">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-sm">
         </div>
-        <!-- 17: Tiny Rose Bud - Diagonal Drift 2, Blurred -->
-        <div class="absolute w-4 h-4 sm:w-5 sm:h-5 anim-fairytale-fly-2 blur-[0.5px]" style="left: 44%; animation-duration: 21s; animation-delay: -15s; opacity: 0.6;">
-            <img src="{{ $t14RoseBudLeaf }}" alt="" class="w-full h-full object-contain">
+        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-4" style="top: 80%; animation-duration: 14s; animation-delay: -8s; opacity: 0.85;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain">
         </div>
-        <!-- 18: Rose Blossom - Horizontal Gust 4 -->
-        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-4" style="top: 80%; animation-duration: 13s; animation-delay: -8s; opacity: 0.8;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 19: Green Leaf - Diagonal Drift 1 -->
-        <div class="absolute w-5 h-5 sm:w-6 sm:h-6 anim-fairytale-fly-1" style="left: 16%; animation-duration: 17s; animation-delay: -5s; opacity: 0.75;">
-            <img src="{{ $t14RoseGreenLeaf }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 20: Rose Blossom - Swirling Vortex 3 -->
         <div class="absolute w-7 h-7 sm:w-9 sm:h-9 anim-fairytale-fly-3" style="left: 60%; animation-duration: 19s; animation-delay: -17s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-md">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-md">
         </div>
-        <!-- 21: Rose Bud & Leaf - Diagonal Drift 2 -->
-        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-2" style="left: 28%; animation-duration: 14s; animation-delay: -9s; opacity: 0.8;">
-            <img src="{{ $t14RoseBudLeaf }}" alt="" class="w-full h-full object-contain">
+        <div class="absolute w-5 h-5 sm:w-7 sm:h-7 anim-fairytale-fly-5" style="top: 58%; animation-duration: 16s; animation-delay: -11s; opacity: 0.85;">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-xs">
         </div>
-        <!-- 22: Rose Blossom - Updraft Float 6 -->
         <div class="absolute w-6 h-6 sm:w-8 sm:h-8 anim-fairytale-fly-6" style="left: 84%; animation-duration: 17s; animation-delay: -11s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-xs">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-xs">
         </div>
-        <!-- 23: Green Leaf - Reverse Horizontal Gust 5 -->
-        <div class="absolute w-4 h-4 sm:w-5 sm:h-5 anim-fairytale-fly-5" style="top: 25%; animation-duration: 17s; animation-delay: -3s; opacity: 0.7;">
-            <img src="{{ $t14RoseGreenLeaf }}" alt="" class="w-full h-full object-contain">
-        </div>
-        <!-- 24: Rose Blossom - Diagonal Drift 1 -->
         <div class="absolute w-7 h-7 sm:w-9 sm:h-9 anim-fairytale-fly-1" style="left: 76%; animation-duration: 18s; animation-delay: -13s; opacity: 0.85;">
-            <img src="{{ $t14RoseBlossom }}" alt="" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(210,75,112,0.35)]">
+            <img src="{{ $t14RoseFloating }}" alt="" class="w-full h-full object-contain drop-shadow-[0_4px_10px_rgba(210,75,112,0.35)]">
         </div>
     </div>
     @endif
@@ -10003,8 +9950,8 @@
             </div>
             @elseif($currentThemeId == 14 || $isNightSky || $isFairytaleCastle)
             <!-- ================= THEME 14: BESPOKE HERO SECTION (PREMIUM FAIRYTALE CASTLE - MATCHING IMAGE 3) ================= -->
-            <div class="w-full relative overflow-hidden select-none text-[#8A1538] py-8 sm:py-14 px-4 sm:px-6"
-                 style="background-image: radial-gradient(ellipse at 50% 0%, rgba(255,255,255,0.7) 0%, transparent 70%), url('{{ asset('images/themes/fairytale-castle/floral-damask-pattern.svg') }}'), url('{{ $t14BgPinkGradient }}'); background-size: 100% 100%, 160px 160px, cover; background-repeat: no-repeat, repeat, no-repeat; background-position: top center;">
+            <div class="w-full min-h-[85vh] sm:min-h-[90vh] flex flex-col justify-center relative overflow-hidden select-none text-[#8A1538] py-8 sm:py-14 px-4 sm:px-6"
+                 style="background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.32) 0%, rgba(253, 242, 248, 0.22) 55%, rgba(252, 231, 243, 0.55) 100%), url('{{ asset('images/themes/fairytale-castle/castle-hero-bg.jpg') }}'); background-size: 100% 100%, cover; background-repeat: no-repeat, no-repeat; background-position: center, center top;">
                 
                 <!-- 4 Corner Floral Bouquets (Top & Bottom Corners with Organic Fairy Bloom) -->
                 <img src="{{ $t14FloralCornerTL }}" alt="" class="absolute top-0 left-0 w-24 sm:w-32 pointer-events-none z-10 reveal-item anim-fairytale-corner">
@@ -13506,6 +13453,8 @@
         <section id="section-acara" class="{{ ($currentThemeId == 19 || $isLavenderMist) ? 'py-0 px-0' : 'py-10 sm:py-16 px-4 sm:px-6 md:px-10' }} text-center relative overflow-hidden"
                  @if($currentThemeId == 11 || $isMistyRomance)
                  style="background-color: #FAF7F2;"
+                 @elseif($currentThemeId == 14 || $isNightSky || $isFairytaleCastle)
+                 style="background: linear-gradient(180deg, #FFA7C4 0%, #FFB5CE 100%);"
                  @endif
         >
             @if($currentThemeId == 2)
@@ -14819,33 +14768,25 @@
                 </div>
             </div>
             @elseif($currentThemeId == 14 || $isNightSky || $isFairytaleCastle)
-            <!-- ================= THEME 14 BESPOKE RANGKAIAN ACARA (PREMIUM FAIRYTALE CASTLE - MATCHING SCREENSHOT) ================= -->
-            <div class="w-full max-w-sm sm:max-w-md md:max-w-3xl mx-auto space-y-6 sm:space-y-8 select-none text-[#8A1538] relative">
-                <!-- Flanking Cascading Rose Vines with Botanical Sway (Foto 3) -->
-                <img src="{{ $t14RoseVineVertical }}" alt="" class="hidden sm:block absolute top-8 -left-3 sm:left-1 w-14 sm:w-18 pointer-events-none z-10 opacity-75 drop-shadow-sm reveal-item anim-fairytale-vine-l">
-                <img src="{{ $t14RoseVineVertical }}" alt="" class="hidden sm:block absolute top-8 -right-3 sm:right-1 w-14 sm:w-18 pointer-events-none z-10 opacity-75 drop-shadow-sm -scale-x-100 reveal-item anim-fairytale-vine-r">
-
-                <div class="text-center space-y-1">
-                    <h3 class="text-4xl sm:text-5xl text-[#8A1538] leading-tight font-normal reveal-item anim-fairytale-script" style="font-family: 'Alex Brush', 'Great Vibes', cursive;">
+            <!-- ================= THEME 14 BESPOKE RANGKAIAN ACARA (PREMIUM FAIRYTALE CASTLE - STACKED TOP-BOTTOM) ================= -->
+            <div class="w-full max-w-xl md:max-w-2xl mx-auto space-y-6 sm:space-y-8 select-none text-[#8A1538] relative">
+                <div class="text-center space-y-1.5">
+                    <h3 class="text-4xl sm:text-5xl text-white leading-tight font-normal drop-shadow-xs reveal-item anim-fairytale-script" style="font-family: 'Alex Brush', 'Great Vibes', cursive;">
                         Acara
                     </h3>
-                    <!-- Floral Garland Ribbon (Foto 3) -->
-                    <div class="w-36 sm:w-48 mx-auto py-1 pointer-events-none reveal-item anim-fairytale-garland delay-1">
-                        <img src="{{ $t14RoseVineHorizontal }}" alt="" class="w-full h-auto object-contain drop-shadow-xs">
-                    </div>
-                    <p class="text-xs sm:text-sm text-[#8A1538]/85 max-w-md mx-auto reveal-item anim-fairytale-text delay-2">
+                    <p class="text-xs sm:text-sm text-white/95 max-w-md mx-auto font-medium reveal-item anim-fairytale-text delay-1">
                         Kami bermaksud untuk mengundang saudara/(i) dalam acara pernikahan kami pada:
                     </p>
                 </div>
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 text-center">
-                    <!-- Akad Nikah Card with 3D Perspective Fold-in -->
-                    <div class="rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-tl-2xl rounded-br-2xl bg-white/95 backdrop-blur-md border border-pink-200/80 p-6 sm:p-8 shadow-xl relative space-y-3.5 reveal-item anim-fairytale-card-l delay-1">
+                <div class="flex flex-col space-y-6 text-center">
+                    <!-- Akad Nikah Card (Full-Width Stacked) -->
+                    <div class="rounded-tr-[2.5rem] rounded-bl-[2.5rem] rounded-tl-xl rounded-br-xl bg-[#FFF0F5]/85 backdrop-blur-sm border border-white/70 p-6 sm:p-8 shadow-md relative space-y-3.5 reveal-item anim-fairytale-card-l delay-1">
                         <!-- Heart Divider -->
-                        <div class="flex items-center justify-center gap-3 text-[#F47294] py-1">
-                            <span class="w-12 h-px bg-[#F47294]/40"></span>
-                            <span class="text-xs tracking-widest">♡ ♡ ♡</span>
-                            <span class="w-12 h-px bg-[#F47294]/40"></span>
+                        <div class="flex items-center justify-center gap-3 text-[#8A1538]/60 py-1">
+                            <span class="flex-1 max-w-[140px] h-px bg-[#8A1538]/20"></span>
+                            <span class="text-xs tracking-widest shrink-0">♡ ♡ ♡</span>
+                            <span class="flex-1 max-w-[140px] h-px bg-[#8A1538]/20"></span>
                         </div>
 
                         <h4 class="text-2xl sm:text-3xl font-serif font-bold text-[#8A1538]">Akad Nikah</h4>
@@ -14859,30 +14800,30 @@
                             </p>
                             <div class="pt-1 space-y-0.5">
                                 <p class="font-bold text-[#8A1538] text-sm">{{ $akadVenue }}</p>
-                                <p class="text-xs text-[#8A1538]/75 leading-relaxed">{{ $akadAddress }}</p>
+                                <p class="text-xs text-[#8A1538]/80 leading-relaxed">{{ $akadAddress }}</p>
                             </div>
                         </div>
 
-                        <!-- Buttons: Navigasi Map & Simpan Tanggal with Shimmer & Spring Pop -->
-                        <div class="flex items-center justify-center gap-2 pt-2 reveal-item anim-fairytale-btn delay-2">
-                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-[#F47294] hover:bg-[#E55B82] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition active:scale-95 btn-fairytale-shimmer">
+                        <!-- Buttons: Navigasi Map & Simpan Tanggal -->
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 reveal-item anim-fairytale-btn delay-2">
+                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener" class="px-5 py-2 rounded-full bg-[#FCA5C0] hover:bg-[#F47294] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95 btn-fairytale-shimmer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 <span>Navigasi Map</span>
                             </a>
-                            <button type="button" onclick="saveTheDateCalendar()" class="px-4 py-2 rounded-full bg-[#F47294] hover:bg-[#E55B82] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition active:scale-95 cursor-pointer btn-fairytale-shimmer">
+                            <button type="button" onclick="saveTheDateCalendar()" class="px-5 py-2 rounded-full bg-[#FCA5C0] hover:bg-[#F47294] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer btn-fairytale-shimmer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Simpan Tanggal</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Resepsi Card with 3D Perspective Fold-in -->
-                    <div class="rounded-tr-[3.5rem] rounded-bl-[3.5rem] rounded-tl-2xl rounded-br-2xl bg-white/95 backdrop-blur-md border border-pink-200/80 p-6 sm:p-8 shadow-xl relative space-y-3.5 reveal-item anim-fairytale-card-r delay-2">
+                    <!-- Resepsi Card (Full-Width Stacked) -->
+                    <div class="rounded-tr-[2.5rem] rounded-bl-[2.5rem] rounded-tl-xl rounded-br-xl bg-[#FFF0F5]/85 backdrop-blur-sm border border-white/70 p-6 sm:p-8 shadow-md relative space-y-3.5 reveal-item anim-fairytale-card-r delay-2">
                         <!-- Heart Divider -->
-                        <div class="flex items-center justify-center gap-3 text-[#F47294] py-1">
-                            <span class="w-12 h-px bg-[#F47294]/40"></span>
-                            <span class="text-xs tracking-widest">♡ ♡ ♡</span>
-                            <span class="w-12 h-px bg-[#F47294]/40"></span>
+                        <div class="flex items-center justify-center gap-3 text-[#8A1538]/60 py-1">
+                            <span class="flex-1 max-w-[140px] h-px bg-[#8A1538]/20"></span>
+                            <span class="text-xs tracking-widest shrink-0">♡ ♡ ♡</span>
+                            <span class="flex-1 max-w-[140px] h-px bg-[#8A1538]/20"></span>
                         </div>
 
                         <h4 class="text-2xl sm:text-3xl font-serif font-bold text-[#8A1538]">Resepsi</h4>
@@ -14896,17 +14837,17 @@
                             </p>
                             <div class="pt-1 space-y-0.5">
                                 <p class="font-bold text-[#8A1538] text-sm">{{ $venueName }}</p>
-                                <p class="text-xs text-[#8A1538]/75 leading-relaxed">{{ $venueAddress }}</p>
+                                <p class="text-xs text-[#8A1538]/80 leading-relaxed">{{ $venueAddress }}</p>
                             </div>
                         </div>
 
-                        <!-- Buttons: Navigasi Map & Simpan Tanggal with Shimmer & Spring Pop -->
-                        <div class="flex items-center justify-center gap-2 pt-2 reveal-item anim-fairytale-btn delay-3">
-                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener" class="px-4 py-2 rounded-full bg-[#F47294] hover:bg-[#E55B82] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition active:scale-95 btn-fairytale-shimmer">
+                        <!-- Buttons: Navigasi Map & Simpan Tanggal -->
+                        <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2 reveal-item anim-fairytale-btn delay-3">
+                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener" class="px-5 py-2 rounded-full bg-[#FCA5C0] hover:bg-[#F47294] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95 btn-fairytale-shimmer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 <span>Navigasi Map</span>
                             </a>
-                            <button type="button" onclick="saveTheDateCalendar()" class="px-4 py-2 rounded-full bg-[#F47294] hover:bg-[#E55B82] text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition active:scale-95 cursor-pointer btn-fairytale-shimmer">
+                            <button type="button" onclick="saveTheDateCalendar()" class="px-5 py-2 rounded-full bg-[#FCA5C0] hover:bg-[#F47294] text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer btn-fairytale-shimmer">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
                                 <span>Simpan Tanggal</span>
                             </button>

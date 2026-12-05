@@ -144,6 +144,12 @@
                 padding-right: 2.25rem;
             }
         }
+        @media (max-width: 767px) {
+            #hero-parallax-bg {
+                background-size: cover !important;
+                background-position: 56% center !important;
+            }
+        }
     </style>
 
     <!-- Hero Scroll Stage (Banner Sticky Sementara Teks & HP Naik Memudar Sebelum Masuk Section Tema) -->

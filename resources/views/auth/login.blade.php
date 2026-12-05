@@ -89,46 +89,47 @@ body {
     <div class="auth-split-wrapper w-full max-w-6xl mx-auto flex flex-col lg:flex-row items-center justify-center lg:justify-between gap-8 lg:gap-12 relative z-10">
         
         <!-- Kolom Kiri: Headline & Gambar 3D Mockup Banner Beranda (Desktop) -->
-        <div class="auth-left-col hidden lg:flex flex-col justify-center items-start animate-slide-up">
+        <div class="auth-left-col hidden lg:flex flex-col justify-center items-start animate-slide-up max-w-xl">
             <!-- Badge Platform (Desain Persegi Tumpul & Border Putih Lembut seperti Banner Beranda) -->
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm backdrop-blur-md mb-3.5" style="background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.24);">
-                <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#FF2E3A] shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-[11px] sm:text-xs backdrop-blur-md mb-2.5" style="background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.24);">
+                <svg class="w-3 h-3 text-[#FF2E3A] shrink-0" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z" />
                 </svg>
                 <span class="italic font-medium text-slate-100 tracking-wide">Platform Undangan Digital Modern</span>
             </div>
 
             <!-- Headline Utama (Gaya Banner Beranda / Satu Platform) -->
-            <h1 class="font-heading text-3xl sm:text-4xl xl:text-5xl font-bold text-white leading-[1.18] mb-3" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="font-heading font-bold text-white mb-2.5" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em; font-size: clamp(2.15rem, 3.1vw, 2.85rem); line-height: 1.12;">
                 Mulai Undangan Digital Anda dalam <span class="text-[#FF2E3A] inline-block">Satu Platform</span>
             </h1>
 
-            <p class="font-sans text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-5">
+            <p class="font-sans text-sm sm:text-base text-slate-300 leading-relaxed max-w-lg mb-4">
                 Nikmati kemudahan mendesain undangan pernikahan eksklusif dengan 20 pilihan tema berkelas, musik latar, galeri foto, dan RSVP otomatis.
             </p>
 
             <!-- Gambar Banner 3D Phones dari Beranda (Proporsional & Pas dengan Form) -->
-            <div class="relative w-full max-w-[340px] xl:max-w-[390px] 2xl:max-w-[430px] group mb-5">
+            <div class="relative w-full group mb-4" style="max-width: 300px;">
                 <div class="absolute inset-0 bg-gradient-to-tr from-[#FF2E3A]/25 via-[#0284C7]/30 to-amber-500/15 rounded-full blur-2xl transform scale-95 pointer-events-none"></div>
                 <img
                     src="{{ asset('images/hero-3d-phones.png') }}"
                     alt="Model 3D Undangan Digital SimpulTemu"
-                    class="relative z-10 w-full h-auto max-h-[250px] xl:max-h-[290px] 2xl:max-h-[320px] object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-[1.02]"
+                    class="relative z-10 w-full h-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.45)] transition-transform duration-500 group-hover:scale-[1.02]"
+                    style="max-height: 245px;"
                 >
             </div>
 
             <!-- Fitur Unggulan (Pill Badges) -->
-            <div class="flex flex-wrap items-center gap-2.5 pt-1 text-xs sm:text-sm text-slate-200">
-                <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full shadow-2xs font-medium">
-                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+            <div class="flex flex-wrap items-center gap-2 pt-0.5 text-[11px] sm:text-xs text-slate-200">
+                <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full shadow-2xs font-medium">
+                    <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
                     20 Pilihan Tema
                 </span>
-                <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full shadow-2xs font-medium">
-                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full shadow-2xs font-medium">
+                    <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
                     RSVP &amp; Amplop Digital
                 </span>
-                <span class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full shadow-2xs font-medium">
-                    <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
+                <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/15 px-3 py-1 rounded-full shadow-2xs font-medium">
+                    <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="m4.5 12.75 6 6 9-13.5"/></svg>
                     Kirim Sekali Klik
                 </span>
             </div>

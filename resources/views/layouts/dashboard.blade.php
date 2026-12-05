@@ -261,22 +261,22 @@
                         </svg>
                     </button>
 
-                    <!-- 3. Mini Brand Logo Icon & Tombol Buka Sidebar (Desktop, Saat Collapsed) -->
-                    <div class="sidebar-logo-mini hidden flex-col items-center justify-center gap-1.5 mx-auto py-0.5 w-full">
-                        <a href="{{ route('home') }}" data-sidebar-tooltip="SimpulTemu Beranda" class="flex items-center justify-center p-1 rounded-xl hover:bg-slate-100 transition-colors cursor-pointer focus:outline-none" aria-label="SimpulTemu Beranda">
-                            <img src="{{ asset('images/logo/logo-icon.png') }}" alt="SimpulTemu" class="h-8 w-auto object-contain">
-                        </a>
+                    <!-- 3. Mini Brand Logo Icon yang berubah jadi Tombol Buka Sidebar saat di-hover (Desktop, Saat Collapsed) -->
+                    <div class="sidebar-logo-mini hidden items-center justify-center mx-auto py-0.5 w-full">
                         <button type="button" 
                                 onclick="toggleDesktopSidebar()" 
                                 data-sidebar-tooltip="Buka sidebar"
-                                class="sidebar-btn-expand flex items-center justify-center p-1.5 rounded-xl text-slate-500 hover:text-[#FF2E3A] hover:bg-[#DBF6FF]/40 border border-slate-100 hover:border-[#FF2E3A]/20 transition-all cursor-pointer group" 
+                                class="sidebar-btn-expand relative flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 cursor-pointer group focus:outline-none" 
                                 title="Buka sidebar" 
                                 aria-label="Buka sidebar">
-                            <svg class="w-4.5 h-4.5 text-slate-600 group-hover:text-[#FF2E3A] transition-colors" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                <rect x="3" y="3" width="18" height="18" rx="5"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v18"/>
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 9l3 3-3 3"/>
-                            </svg>
+                            <img src="{{ asset('images/logo/logo-icon.png') }}" alt="SimpulTemu" class="h-8 w-8 object-contain transition-all duration-200 group-hover:opacity-0 group-hover:scale-90">
+                            <span class="absolute inset-0 flex items-center justify-center rounded-xl bg-slate-100 border border-slate-200/80 text-slate-700 opacity-0 scale-90 group-hover:opacity-100 group-hover:scale-100 transition-all duration-200">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <rect x="3" y="3" width="18" height="18" rx="5"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v18"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 9l3 3-3 3"/>
+                                </svg>
+                            </span>
                         </button>
                     </div>
 

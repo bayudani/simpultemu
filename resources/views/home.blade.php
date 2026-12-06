@@ -149,6 +149,24 @@
                 background-size: cover !important;
                 background-position: 56% center !important;
             }
+            #featured-themes-marquee {
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-x: contain;
+                scroll-snap-type: x proximity;
+                touch-action: pan-x pan-y;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            #featured-themes-marquee::-webkit-scrollbar {
+                display: none;
+            }
+            #featured-themes-track {
+                padding-left: calc(50% - 92px) !important;
+                padding-right: calc(50% - 92px) !important;
+            }
+            .featured-theme-card {
+                scroll-snap-align: center;
+            }
         }
     </style>
 
@@ -586,7 +604,7 @@
     </section>
 
     <!-- CTA Section -->
-    <section class="py-14 sm:py-24 overflow-hidden" style="background: linear-gradient(180deg, #EAF7FF 0%, #DCF2FF 100%);">
+    <section class="py-14 sm:py-24 overflow-hidden" style="background-color: #F2FBFF;">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 sm:space-y-7">
             <span class="reveal-init reveal-down delay-100 inline-block px-3 py-1 sm:px-4 sm:py-1.5 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                 Wujudkan Hari Istimewa
@@ -630,61 +648,70 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     const cards = Array.from(track.querySelectorAll('.featured-theme-card'));
-    const updateCardScales = function() {
-        const mRect = marquee.getBoundingClientRect();
-        if (mRect.width <= 0) return;
+    let cachedCardCenters = [];
+    let cachedMarqueeWidth = 0;
+    let cachedTrackWidth = 0;
+    let cachedStageRange = 0;
 
-        const centerX = mRect.left + mRect.width / 2;
-        const maxDist = Math.max(240, mRect.width * 0.52);
+    const measureLayout = function() {
+        cachedMarqueeWidth = marquee.clientWidth;
+        cachedTrackWidth = track.scrollWidth;
+        cachedStageRange = stage.offsetHeight - section.offsetHeight;
+        cachedCardCenters = cards.map(function(card) {
+            return card.offsetLeft + (card.offsetWidth / 2);
+        });
+    };
 
-        cards.forEach(function(card) {
-            const cRect = card.getBoundingClientRect();
-            const cardCenter = cRect.left + cRect.width / 2;
-            const norm = Math.min(1, Math.abs(cardCenter - centerX) / maxDist);
+    const updateCardScales = function(currentTrackX) {
+        if (cachedMarqueeWidth <= 0) return;
+
+        const isMobile = window.innerWidth < 768;
+        const viewportCenter = isMobile
+            ? (marquee.scrollLeft + (cachedMarqueeWidth / 2))
+            : ((cachedMarqueeWidth / 2) - currentTrackX);
+        const maxDist = Math.max(220, cachedMarqueeWidth * 0.52);
+
+        for (let i = 0; i < cards.length; i++) {
+            const cardCenter = cachedCardCenters[i] || 0;
+            const norm = Math.min(1, Math.abs(cardCenter - viewportCenter) / maxDist);
             // Smooth cosine curve: tengah paling besar (1.07), samping mengecil bertahap hingga (0.78)
             const weight = (Math.cos(norm * Math.PI) + 1) / 2;
             const scale = 0.78 + (0.29 * weight);
             const opacity = 0.72 + (0.28 * weight);
             const zIndex = Math.round(1 + weight * 20);
 
-            card.style.transform = `scale(${scale.toFixed(4)})`;
+            const card = cards[i];
+            card.style.transform = `translate3d(0, 0, 0) scale(${scale.toFixed(4)})`;
             card.style.opacity = opacity.toFixed(3);
             card.style.zIndex = String(zIndex);
-            card.style.boxShadow = weight > 0.75
-                ? '0 20px 36px -12px rgba(15, 23, 42, 0.16), 0 8px 16px -6px rgba(255, 46, 58, 0.08)'
-                : '';
-        });
+        }
     };
 
     let ticking = false;
     const updateHorizontalSlide = function() {
-        const stageRange = stage.offsetHeight - section.offsetHeight;
-
-        if (window.innerWidth < 768 || stageRange <= 40) {
+        if (window.innerWidth < 768 || cachedStageRange <= 40) {
             track.style.transform = 'translate3d(0, 0, 0)';
-            updateCardScales();
             ticking = false;
             return;
         }
 
         const stageRect = stage.getBoundingClientRect();
         const scrolledInside = -stageRect.top;
-        const progress = Math.min(1, Math.max(0, scrolledInside / stageRange));
+        const progress = Math.min(1, Math.max(0, scrolledInside / cachedStageRange));
 
-        const containerWidth = marquee.clientWidth;
-        const trackWidth = track.scrollWidth;
         // Mulai dari posisi kartu ke-8 di kanan (deretan tergeser ke kiri), lalu saat scroll turun bergeser ke kanan hingga kartu ke-1 tampil penuh di kiri
-        const maxShift = Math.max(260, trackWidth - containerWidth);
+        const maxShift = Math.max(260, cachedTrackWidth - cachedMarqueeWidth);
         const startX = -maxShift;
-        const endX = Math.max(0, (containerWidth - trackWidth) / 2);
+        const endX = Math.max(0, (cachedMarqueeWidth - cachedTrackWidth) / 2);
         const currentX = startX + ((endX - startX) * progress);
 
         track.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
-        updateCardScales();
+        updateCardScales(currentX);
         ticking = false;
     };
 
     window.addEventListener('scroll', function() {
+        if (window.innerWidth < 768) return;
         if (!ticking) {
             ticking = true;
             requestAnimationFrame(updateHorizontalSlide);
@@ -696,14 +723,25 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!mobileTicking) {
             mobileTicking = true;
             requestAnimationFrame(function() {
-                updateCardScales();
+                updateCardScales(0);
                 mobileTicking = false;
             });
         }
     }, { passive: true });
 
-    window.addEventListener('resize', updateHorizontalSlide, { passive: true });
+    window.addEventListener('resize', function() {
+        measureLayout();
+        updateHorizontalSlide();
+        if (window.innerWidth < 768) {
+            updateCardScales(0);
+        }
+    }, { passive: true });
+
+    measureLayout();
     updateHorizontalSlide();
+    if (window.innerWidth < 768) {
+        updateCardScales(0);
+    }
 });
 
 // Efek Parallax halus pada latar belakang section Fitur

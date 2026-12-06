@@ -820,10 +820,12 @@
 <script>
 let globalAudio = null;
 let currentPlayingId = null;
+let activePlayRequestId = 0;
 
 function togglePlayAudio(id, url, title) {
     if (!globalAudio) {
         globalAudio = new Audio();
+        globalAudio.preload = 'auto';
         globalAudio.addEventListener('ended', () => {
             resetAudioUi();
         });
@@ -833,22 +835,47 @@ function togglePlayAudio(id, url, title) {
         // Pause
         globalAudio.pause();
         resetAudioUi();
-    } else {
-        // Reset previous buttons
-        resetAudioUi();
+        return;
+    }
 
-        // Play new track
-        globalAudio.src = url;
+    // Reset previous buttons
+    resetAudioUi();
+    const requestId = ++activePlayRequestId;
+    currentPlayingId = id;
+    updateTrackUi(id, true);
+    showStatusBar('Memuat: ' + title + '...');
+
+    globalAudio.pause();
+    globalAudio.src = url;
+    globalAudio.load();
+
+    const tryPlay = (allowRetry = true) => {
+        if (requestId !== activePlayRequestId) return;
+
         globalAudio.play().then(() => {
-            currentPlayingId = id;
-            updateTrackUi(id, true);
+            if (requestId !== activePlayRequestId) return;
             showStatusBar(title);
         }).catch(err => {
+            if (requestId !== activePlayRequestId) return;
+            // Abaikan AbortError saat user berpindah lagu dengan cepat
+            if (err && err.name === 'AbortError') return;
+
+            if (allowRetry) {
+                const onCanPlay = () => {
+                    globalAudio.removeEventListener('canplay', onCanPlay);
+                    tryPlay(false);
+                };
+                globalAudio.addEventListener('canplay', onCanPlay, { once: true });
+                return;
+            }
+
             console.error('Audio play error:', err);
             alert('Tidak dapat memutar audio: format atau URL tidak dapat diakses.');
             resetAudioUi();
         });
-    }
+    };
+
+    tryPlay(true);
 }
 
 function stopGlobalAudio() {

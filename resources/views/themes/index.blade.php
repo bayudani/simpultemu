@@ -174,9 +174,33 @@
         </div>
 
         <!-- Banner Content -->
+        <style>
+            @keyframes catalogBadgeDrop {
+                0% { opacity: 0; transform: translateY(-16px) scale(0.9); }
+                100% { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            @keyframes catalogTitleRise {
+                0% { opacity: 0; transform: translateY(22px) scale(0.96); filter: blur(4px); }
+                100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+            }
+            @keyframes catalogFadeUp {
+                0% { opacity: 0; transform: translateY(16px); }
+                100% { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes catalogBtnPop {
+                0% { opacity: 0; transform: translateY(14px) scale(0.86); }
+                100% { opacity: 1; transform: translateY(0) scale(1); }
+            }
+            .catalog-anim-badge { opacity: 0; animation: catalogBadgeDrop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s forwards; }
+            .catalog-anim-title { opacity: 0; animation: catalogTitleRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s forwards; }
+            .catalog-anim-desc  { opacity: 0; animation: catalogFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards; }
+            .catalog-anim-btn-1 { opacity: 0; animation: catalogBtnPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.38s forwards; }
+            .catalog-anim-btn-2 { opacity: 0; animation: catalogBtnPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.46s forwards; }
+            .catalog-anim-btn-3 { opacity: 0; animation: catalogBtnPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) 0.54s forwards; }
+        </style>
         <div class="relative z-20 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4 sm:space-y-5">
             <!-- Badge Pill -->
-            <div>
+            <div class="catalog-anim-badge">
                 <span class="inline-flex items-center gap-2 px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-xl text-xs font-semibold tracking-widest uppercase text-slate-100 backdrop-blur-md" style="background-color: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.24);">
                     <svg class="w-3.5 h-3.5 text-[#FF2E3A] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/>
@@ -186,24 +210,24 @@
             </div>
 
             <!-- Title -->
-            <h1 class="font-heading text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-md" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="catalog-anim-title font-heading text-3xl sm:text-5xl lg:text-6xl font-bold text-white tracking-tight drop-shadow-md" style="font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Katalog Tema <span class="text-[#FF2E3A]">Pernikahan</span>
             </h1>
 
             <!-- Subtitle Description -->
-            <p class="font-sans text-slate-300 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl mx-auto">
+            <p class="catalog-anim-desc font-sans text-slate-300 text-sm sm:text-base lg:text-lg font-normal leading-relaxed max-w-2xl mx-auto">
                 Tersedia 20 desain undangan eksklusif: 10 tema Basic gratis dan 10 tema Premium bernuansa mewah dengan audio real-time, sampul pembuka interaktif, dan tata letak elegan.
             </p>
 
             <!-- Filter Tabs -->
             <div class="flex flex-wrap justify-center items-center gap-2.5 sm:gap-3.5 pt-2 sm:pt-3">
-                <button type="button" onclick="filterCategory('all')" id="btn-all" class="theme-filter-btn px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 bg-[#FF2E3A] text-white shadow-lg shadow-[#FF2E3A]/25 cursor-pointer">
+                <button type="button" onclick="filterCategory('all')" id="btn-all" class="catalog-anim-btn-1 theme-filter-btn px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-semibold text-xs sm:text-sm transition-all duration-300 bg-[#FF2E3A] text-white shadow-lg shadow-[#FF2E3A]/25 cursor-pointer">
                     Semua Tema ({{ $themes->count() }})
                 </button>
-                <button type="button" onclick="filterCategory('basic')" id="btn-basic" class="theme-filter-btn px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md shadow-xs cursor-pointer">
+                <button type="button" onclick="filterCategory('basic')" id="btn-basic" class="catalog-anim-btn-2 theme-filter-btn px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md shadow-xs cursor-pointer">
                     Basic Gratis ({{ $themes->where('tier', 'basic')->count() }})
                 </button>
-                <button type="button" onclick="filterCategory('premium')" id="btn-premium" class="theme-filter-btn px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md shadow-xs cursor-pointer">
+                <button type="button" onclick="filterCategory('premium')" id="btn-premium" class="catalog-anim-btn-3 theme-filter-btn px-5 sm:px-6 py-2 sm:py-2.5 rounded-full font-medium text-xs sm:text-sm transition-all duration-300 bg-white/10 hover:bg-white/20 text-white border border-white/20 backdrop-blur-md shadow-xs cursor-pointer">
                     Premium Rp59.000 ({{ $themes->where('tier', 'premium')->count() }})
                 </button>
             </div>

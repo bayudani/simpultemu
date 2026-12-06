@@ -72,25 +72,37 @@ $faqSchema = [
     <div class="relative z-10 max-w-6xl mx-auto px-3.5 sm:px-6 lg:px-8">
         <!-- Header -->
         <div class="text-center max-w-2xl sm:max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2 sm:space-y-2.5">
-            <div class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-[#DBF6FF] text-[#0284C7] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-2xs">
+            <div class="reveal-init reveal-down delay-100 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-[#DBF6FF] text-[#0284C7] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-2xs">
                 <svg class="w-3 h-3 text-[#0284C7]" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
                 <span>PUSAT BANTUAN &amp; EDUKASI</span>
             </div>
-            <h1 class="font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="reveal-init reveal-up delay-200 font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Pertanyaan yang <span class="text-[#FF2E3A]">Sering Diajukan</span>
             </h1>
-            <p class="font-sans text-slate-600 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
+            <p class="reveal-init reveal-up delay-300 font-sans text-slate-600 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
                 Temukan jawaban lengkap seputar cara pembuatan, fitur undangan, pengelolaan tamu, dan paket SimpulTemu.
             </p>
         </div>
 
         <!-- Interactive Accordion List -->
+        <style>
+            .faq-reveal-item {
+                opacity: 0;
+                transform: translateX(-36px);
+                transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+                will-change: opacity, transform;
+            }
+            .faq-reveal-item.is-visible {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        </style>
         <div class="space-y-4" id="faq-accordion">
 
             @foreach($faqs as $index => $faq)
-            <div class="faq-item bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-[#FF2E3A]/40 transition-all duration-300 overflow-hidden">
+            <div class="faq-item faq-reveal-item bg-white rounded-2xl border border-slate-200 shadow-sm hover:border-[#FF2E3A]/40 overflow-hidden" data-faq-index="{{ $index }}">
                 <button
                     type="button"
                     class="faq-toggle w-full flex items-center justify-between p-5 sm:p-6 text-left focus:outline-none transition-colors duration-200"
@@ -195,5 +207,36 @@ function toggleFaq(index) {
         targetButton.setAttribute('aria-expanded', 'true');
     }
 }
+
+document.addEventListener('DOMContentLoaded', function() {
+    const faqItems = Array.from(document.querySelectorAll('.faq-reveal-item'));
+    if (!faqItems.length) return;
+
+    if (!('IntersectionObserver' in window)) {
+        faqItems.forEach(item => item.classList.add('is-visible'));
+        return;
+    }
+
+    let staggerStep = 0;
+    let resetTimer = null;
+
+    const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.style.transitionDelay = (staggerStep * 95) + 'ms';
+            staggerStep++;
+            clearTimeout(resetTimer);
+            resetTimer = setTimeout(() => { staggerStep = 0; }, 160);
+
+            requestAnimationFrame(() => {
+                el.classList.add('is-visible');
+            });
+            obs.unobserve(el);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -30px 0px' });
+
+    faqItems.forEach(item => observer.observe(item));
+});
 </script>
 @endsection

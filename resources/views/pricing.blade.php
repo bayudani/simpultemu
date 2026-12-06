@@ -12,7 +12,7 @@
         <!-- Brand Header Section -->
         <div class="text-center max-w-2xl sm:max-w-3xl mx-auto space-y-2 sm:space-y-2.5">
             <!-- Modern Pill Badge -->
-            <div class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-[#DBF6FF] text-[#0284C7] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-2xs">
+            <div class="reveal-init reveal-down delay-100 inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1 rounded-full bg-[#DBF6FF] text-[#0284C7] text-[10px] sm:text-[11px] font-bold tracking-wider uppercase shadow-2xs">
                 <svg class="w-3 h-3 text-[#0284C7]" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
                 </svg>
@@ -20,12 +20,12 @@
             </div>
             
             <!-- Headline Title -->
-            <h1 class="font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+            <h1 class="reveal-init reveal-up delay-200 font-heading text-2xl sm:text-4xl lg:text-4xl font-bold tracking-tight leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                 Pilih Paket Yang Sesuai Dengan <span class="text-[#FF2E3A]">Kebutuhanmu</span>
             </h1>
             
             <!-- Subtitle -->
-            <p class="font-sans text-slate-600 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
+            <p class="reveal-init reveal-up delay-300 font-sans text-slate-600 text-xs sm:text-sm md:text-base font-normal max-w-xl mx-auto leading-relaxed">
                 Buat undangan lebih lengkap, semakin berkesan. Akses selamanya tanpa biaya langganan bulanan.
             </p>
         </div>
@@ -34,7 +34,7 @@
         <div class="mt-6 sm:mt-8 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-5 items-stretch">
             
             <!-- CARD 1: Basic (Gratis) -->
-            <div class="relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300">
+            <div class="reveal-init reveal-up delay-100 relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
                 <div class="space-y-3">
                     <!-- Icon: Undangan Pernikahan / Surat Cinta -->
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[#FF2E3A] shadow-xs">
@@ -98,7 +98,7 @@
             </div>
 
             <!-- CARD 2: Add-On Paket Basic 1 (Rp17.000) -->
-            <div class="relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300">
+            <div class="reveal-init reveal-up delay-200 relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
                 <div class="space-y-3">
                     <!-- Icon: Tambah Tamu (User Group Plus) -->
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[#FF2E3A] shadow-xs">
@@ -153,7 +153,7 @@
             </div>
 
             <!-- CARD 3: Add-On Paket Basic 2 (Rp25.000) -->
-            <div class="relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-md transition-all duration-300">
+            <div class="reveal-init reveal-up delay-300 relative bg-white border border-slate-200/90 hover:border-slate-300 rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_4px_20px_rgba(0,0,0,0.03)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300">
                 <div class="space-y-3">
                     <!-- Icon: Playlist Lagu & Audio Harmoni -->
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center text-[#FF2E3A] shadow-xs">
@@ -208,7 +208,7 @@
             </div>
 
             <!-- CARD 4: Premium (Rp59.000) - RED CARD -->
-            <div class="relative bg-[#FF2E3A] text-white rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_10px_30px_rgba(255,46,58,0.35)] hover:shadow-[0_15px_35px_rgba(255,46,58,0.45)] transition-all duration-300 ring-2 ring-[#FF2E3A]">
+            <div class="reveal-init reveal-up delay-400 relative bg-[#FF2E3A] text-white rounded-2xl p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between shadow-[0_10px_30px_rgba(255,46,58,0.35)] hover:shadow-[0_18px_40px_rgba(255,46,58,0.5)] hover:-translate-y-1.5 transition-all duration-300 ring-2 ring-[#FF2E3A]">
                 <div class="space-y-3">
                     <!-- Icon: Mahkota Royal VIP (Crown) -->
                     <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white/20 border border-white/30 backdrop-blur-xs flex items-center justify-center text-white shadow-xs">

@@ -33,9 +33,58 @@
             background: linear-gradient(90deg, #F5F9FD 0%, rgba(245, 249, 253, 0.96) 28%, rgba(245, 249, 253, 0.72) 48%, rgba(245, 249, 253, 0.16) 66%, rgba(245, 249, 253, 0) 78%);
         }
     }
+    @keyframes dashHeroIn {
+        0% { opacity: 0; transform: translateY(14px) scale(0.985); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes dashStatPop {
+        0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes dashRowSlide {
+        0% { opacity: 0; transform: translateX(-18px); }
+        100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes dashCursorBlink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+    }
+    @keyframes dashLetterWave {
+        0% { opacity: 0; transform: translateY(10px) scale(0.82); }
+        55% { opacity: 1; transform: translateY(-6px) scale(1.08); }
+        100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dash-wave-char {
+        display: inline-block;
+        animation: dashLetterWave 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .dash-anim-hero {
+        opacity: 0;
+        animation: dashHeroIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.02s forwards;
+    }
+    .dash-anim-stat-1 { opacity: 0; animation: dashStatPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.14s forwards; }
+    .dash-anim-stat-2 { opacity: 0; animation: dashStatPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.24s forwards; }
+    .dash-anim-stat-3 { opacity: 0; animation: dashStatPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.34s forwards; }
+    .dash-anim-recent {
+        opacity: 0;
+        animation: dashHeroIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.38s forwards;
+    }
+    .dash-anim-row {
+        opacity: 0;
+        animation: dashRowSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .dash-typing-cursor {
+        display: inline-block;
+        width: 2.5px;
+        height: 0.92em;
+        background-color: #FF3349;
+        margin-left: 3px;
+        vertical-align: -0.08em;
+        animation: dashCursorBlink 0.75s infinite;
+    }
 </style>
 <div
-    class="relative overflow-hidden rounded-2xl sm:rounded-3xl mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-center"
+    class="dash-anim-hero relative overflow-hidden rounded-2xl sm:rounded-3xl mb-5 sm:mb-8 sm:min-h-[245px] lg:min-h-[275px] flex flex-col justify-center"
     style="background-color: #F5F9FD; border: 1px solid #D4E7F5; box-shadow: 0 8px 28px rgba(23, 43, 69, 0.06);"
 >
     <!-- Panoramic Background Image (Merged Behind Text on Both Mobile & Desktop) -->
@@ -52,8 +101,8 @@
         <span class="inline-block px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold tracking-wider uppercase text-[#0284C7] bg-[#DBF6FF]/95 border border-[#D4E7F5] mb-2 sm:mb-2.5 shadow-2xs">
             Ringkasan Akun
         </span>
-        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold leading-tight" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
-            Selamat Datang, <span style="color: #FF3349;">{{ auth()->user()->name }}</span>
+        <h1 class="font-heading text-xl sm:text-2xl lg:text-3xl font-bold leading-tight min-h-[1.3em]" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;" data-welcome-name="{{ auth()->user()->name }}" id="dash-welcome-heading">
+            <span id="dash-typing-prefix"></span><span id="dash-typing-name" style="color: #FF3349;"></span><span id="dash-typing-cursor" class="dash-typing-cursor"></span>
         </h1>
         <p class="text-xs sm:text-sm mt-1 sm:mt-1.5 leading-relaxed max-w-md" style="color: #475569;">
             Kelola dan pantau seluruh undangan pernikahan digital Anda di satu tempat.
@@ -103,11 +152,11 @@
 <!-- 3 Kartu Ringkasan Stat (Compact 2-Cols on Mobile, 3-Cols on Desktop) -->
 <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-6 mb-6 sm:mb-10">
     <!-- Stat 1: Total Undangan -->
-    <div class="bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#FF2E3A]/40 hover:shadow-md transition-all duration-300">
+    <div class="dash-anim-stat-1 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#FF2E3A]/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
         <div class="flex items-center justify-between gap-2">
             <div>
                 <p class="text-slate-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Total Undangan</p>
-                <p class="font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1 sm:mt-2">{{ $stats['total_invitations'] }}</p>
+                <p class="dash-stat-number font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1 sm:mt-2" data-target="{{ (int) $stats['total_invitations'] }}">{{ $stats['total_invitations'] }}</p>
                 <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">Dibuat di SimpulTemu</p>
             </div>
             <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#FF2E3A] flex items-center justify-center border border-[#BAEAF8] shadow-xs shrink-0">
@@ -119,11 +168,11 @@
     </div>
 
     <!-- Stat 2: Undangan Published -->
-    <div class="bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-400/50 hover:shadow-md transition-all duration-300">
+    <div class="dash-anim-stat-2 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-emerald-400/50 hover:shadow-md hover:-translate-y-1 transition-all duration-300">
         <div class="flex items-center justify-between gap-2">
             <div>
                 <p class="text-slate-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider">Published</p>
-                <p class="font-heading text-2xl sm:text-4xl font-bold text-emerald-800 mt-1 sm:mt-2">{{ $stats['published'] }}</p>
+                <p class="dash-stat-number font-heading text-2xl sm:text-4xl font-bold text-emerald-800 mt-1 sm:mt-2" data-target="{{ (int) $stats['published'] }}">{{ $stats['published'] }}</p>
                 <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">Aktif & dapat diakses</p>
             </div>
             <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/60 shadow-xs shrink-0">
@@ -135,11 +184,11 @@
     </div>
 
     <!-- Stat 3: Pesan & RSVP Masuk (Full-width on mobile row 2) -->
-    <a href="{{ route('dashboard.messages') }}" class="col-span-2 sm:col-span-1 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#0284C7]/40 hover:shadow-md transition-all duration-300 block group">
+    <a href="{{ route('dashboard.messages') }}" class="dash-anim-stat-3 col-span-2 sm:col-span-1 bg-white p-3.5 sm:p-6 rounded-xl sm:rounded-2xl border border-slate-200 shadow-xs hover:border-[#0284C7]/40 hover:shadow-md hover:-translate-y-1 transition-all duration-300 block group">
         <div class="flex items-center justify-between gap-2">
             <div>
                 <p class="text-slate-500 text-[10px] sm:text-xs font-semibold uppercase tracking-wider group-hover:text-[#0284C7] transition-colors">Pesan &amp; RSVP Masuk</p>
-                <p class="font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1 sm:mt-2">{{ ($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0) }}</p>
+                <p class="dash-stat-number font-heading text-2xl sm:text-4xl font-bold text-slate-900 mt-1 sm:mt-2" data-target="{{ (int) (($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0)) }}">{{ ($stats['total_rsvps'] ?? 0) + ($stats['total_comments'] ?? 0) }}</p>
                 <p class="text-[10px] sm:text-xs text-slate-400 mt-0.5 sm:mt-1 truncate">Konfirmasi kehadiran &amp; ucapan doa</p>
             </div>
             <div class="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#DBF6FF] text-[#0284C7] flex items-center justify-center border border-[#BAEAF8] shadow-xs group-hover:scale-105 transition-transform shrink-0">
@@ -152,7 +201,7 @@
 </div>
 
 <!-- Kartu Daftar Undangan Terbaru -->
-<div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+<div class="dash-anim-recent bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
     <div class="p-3.5 sm:p-6 border-b border-slate-200 flex items-center justify-between bg-slate-50/60">
         <div>
             <h2 class="font-heading text-sm sm:text-xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">Undangan Terbaru</h2>
@@ -167,8 +216,8 @@
     </div>
 
     <div class="divide-y divide-slate-100">
-        @forelse($recentInvitations as $invitation)
-        <div id="invitation-row-{{ $invitation->id }}" class="p-3 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#DBF6FF]/15 transition-colors">
+        @forelse($recentInvitations as $loopIdx => $invitation)
+        <div id="invitation-row-{{ $invitation->id }}" class="dash-anim-row p-3 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 hover:bg-[#DBF6FF]/15 transition-colors" style="animation-delay: {{ number_format(0.45 + ($loopIdx * 0.06), 2, '.', '') }}s;">
             <div class="flex items-center gap-2.5 sm:gap-4">
                 <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#DBF6FF] text-[#FF2E3A] flex items-center justify-center font-heading font-bold text-sm sm:text-lg border border-[#BAEAF8] shrink-0">
                     {{ substr($invitation->groom_nickname ?? 'W', 0, 1) }}&{{ substr($invitation->bride_nickname ?? 'W', 0, 1) }}
@@ -269,4 +318,70 @@
 
 @include('dashboard.components.delete-modal')
 @include('dashboard.components.share-modal')
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // 1. Efek mengetik "Selamat Datang, (Nama Akun)"
+    const heading = document.getElementById('dash-welcome-heading');
+    const prefixEl = document.getElementById('dash-typing-prefix');
+    const nameEl = document.getElementById('dash-typing-name');
+    const cursorEl = document.getElementById('dash-typing-cursor');
+
+    if (heading && prefixEl && nameEl) {
+        const prefixText = 'Selamat Datang, ';
+        const userName = heading.getAttribute('data-welcome-name') || '';
+        let idx = 0;
+        const totalLen = prefixText.length + userName.length;
+
+        const appendWaveChar = function(container, ch) {
+            if (ch === ' ') {
+                container.appendChild(document.createTextNode(' '));
+                return;
+            }
+            const span = document.createElement('span');
+            span.className = 'dash-wave-char';
+            span.textContent = ch;
+            container.appendChild(span);
+        };
+
+        const typeNext = function() {
+            if (idx < prefixText.length) {
+                appendWaveChar(prefixEl, prefixText.charAt(idx));
+            } else if (idx < totalLen) {
+                appendWaveChar(nameEl, userName.charAt(idx - prefixText.length));
+            } else {
+                if (cursorEl) {
+                    setTimeout(() => { cursorEl.style.display = 'none'; }, 900);
+                }
+                return;
+            }
+            idx++;
+            setTimeout(typeNext, 22);
+        };
+        setTimeout(typeNext, 60);
+    }
+
+    // 2. Animasi hitung angka statistik (0 -> target)
+    document.querySelectorAll('.dash-stat-number').forEach(function(el) {
+        const target = parseInt(el.getAttribute('data-target') || '0', 10);
+        if (isNaN(target) || target <= 0) return;
+
+        const duration = 620;
+        const startTime = performance.now();
+        el.textContent = '0';
+
+        const step = function(now) {
+            const progress = Math.min(1, (now - startTime) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(target * eased));
+            if (progress < 1) {
+                requestAnimationFrame(step);
+            } else {
+                el.textContent = String(target);
+            }
+        };
+        setTimeout(() => requestAnimationFrame(step), 180);
+    });
+});
+</script>
 @endsection

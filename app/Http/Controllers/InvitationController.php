@@ -298,6 +298,18 @@ class InvitationController extends Controller
                 ]
             );
         }
+        $bank2Name = $request->input('gift_bank_name_2');
+        $bank2Num = $request->input('gift_account_number_2');
+        $bank2Holder = $request->input('gift_account_holder_2');
+        if (! empty($bank2Name) && ! empty($bank2Num)) {
+            $invitation->giftAccounts()->updateOrCreate(
+                ['account_number' => $bank2Num],
+                [
+                    'bank_name' => $bank2Name,
+                    'account_holder' => $bank2Holder ?: ($invitation->bride_nickname.' & '.$invitation->groom_nickname),
+                ]
+            );
+        }
 
         return response()->json([
             'success' => true,
@@ -377,6 +389,9 @@ class InvitationController extends Controller
             'gift_bank_name' => 'nullable|string|max:255',
             'gift_account_number' => 'nullable|string|max:255',
             'gift_account_holder' => 'nullable|string|max:255',
+            'gift_bank_name_2' => 'nullable|string|max:255',
+            'gift_account_number_2' => 'nullable|string|max:255',
+            'gift_account_holder_2' => 'nullable|string|max:255',
             'gift_address' => 'nullable|string',
             'gift_recipient_name' => 'nullable|string|max:255',
             'gift_phone' => 'nullable|string|max:50',
@@ -747,6 +762,13 @@ class InvitationController extends Controller
                 'account_holder' => $validated['gift_account_holder'] ?? ($invitation->groom_nickname.' & '.$invitation->bride_nickname),
             ]);
         }
+        if (! empty($validated['gift_bank_name_2']) && ! empty($validated['gift_account_number_2'])) {
+            $invitation->giftAccounts()->create([
+                'bank_name' => $validated['gift_bank_name_2'],
+                'account_number' => $validated['gift_account_number_2'],
+                'account_holder' => $validated['gift_account_holder_2'] ?? ($invitation->bride_nickname.' & '.$invitation->groom_nickname),
+            ]);
+        }
 
         $this->handleGalleryPhotosUpload($request, $invitation);
 
@@ -906,6 +928,9 @@ class InvitationController extends Controller
             'gift_bank_name' => 'nullable|string|max:255',
             'gift_account_number' => 'nullable|string|max:255',
             'gift_account_holder' => 'nullable|string|max:255',
+            'gift_bank_name_2' => 'nullable|string|max:255',
+            'gift_account_number_2' => 'nullable|string|max:255',
+            'gift_account_holder_2' => 'nullable|string|max:255',
             'gift_address' => 'nullable|string',
             'gift_recipient_name' => 'nullable|string|max:255',
             'gift_phone' => 'nullable|string|max:50',

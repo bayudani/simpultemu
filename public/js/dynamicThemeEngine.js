@@ -2041,7 +2041,9 @@ function filterMusicCategory(cat) {
 
 function isTrackAccessible(track) {
     const userTier = window.CURRENT_USER_PACKAGE_TIER || 'basic';
-    if (userTier === 'premium') return true;
+    const hasPremiumFlag = (typeof isUserPremium !== 'undefined' && isUserPremium) ||
+        (typeof isInvitationPremium !== 'undefined' && isInvitationPremium);
+    if (userTier === 'premium' || hasPremiumFlag) return true;
     const trackTier = track.tier || (track.id <= 5 ? 'basic' : (track.id <= 10 ? 'basic_addon_1' : 'basic_addon_2'));
     if (trackTier === 'basic') return true;
     if (userTier === 'basic_addon_2') {
@@ -2192,7 +2194,9 @@ function selectTrackFromLibrary(trackId) {
  * Direct file upload handler from inside Music Library Modal
  */
 function handleModalCustomAudioUpload(fileInput) {
-    if ((window.CURRENT_USER_PACKAGE_TIER || 'basic') !== 'premium') {
+    const hasPremiumFlag = (typeof isUserPremium !== 'undefined' && isUserPremium) ||
+        (typeof isInvitationPremium !== 'undefined' && isInvitationPremium);
+    if ((window.CURRENT_USER_PACKAGE_TIER || 'basic') !== 'premium' && !hasPremiumFlag) {
         if (fileInput) fileInput.value = '';
         if (typeof openUpgradeModal === 'function') {
             openUpgradeModal(window.CURRENT_INVITATION_ID, 'Upload lagu MP3 sendiri hanya tersedia pada Paket Premium (Rp59.000).', 'premium');

@@ -979,6 +979,7 @@
             $t18GalleryPhotos[] = $t18DefaultGallery[$t18GalIdx % count($t18DefaultGallery)];
             $t18GalIdx++;
         }
+        $t18GalleryPhotos = array_slice($t18GalleryPhotos, 0, 8);
 
         // Theme 6 (Basic Soft Blue Botanical) Bespoke Variables & Photo Assets
         $isSoftBlueBotanical = ($currentThemeId == 6) || ($currentThemeSlug === 'basic-soft-blue-botanical') || ($currentThemeSlug === 'basic-blue-blossom') || ($currentThemeSlug === 'basic-harmony-terracotta') || (request()->route('theme') == 6);
@@ -14117,13 +14118,13 @@
                         <div class="w-6 h-6 mx-auto text-[#DDA74F]">
                             <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </div>
-                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $venueName }}</h5>
-                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $venueAddress }}</p>
+                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $akadVenue }}</h5>
+                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $akadAddress }}</p>
                     </div>
 
                     <!-- Action Buttons: Google Maps & Simpan Kalender -->
                     <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-                        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
+                        <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                             <span>Petunjuk Arah</span>
                         </a>
@@ -14160,13 +14161,13 @@
                         <div class="w-6 h-6 mx-auto text-[#DDA74F]">
                             <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </div>
-                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $venueName }}</h5>
-                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $venueAddress }}</p>
+                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $akadVenue }}</h5>
+                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $akadAddress }}</p>
                     </div>
 
                     <!-- Action Buttons: Google Maps & Simpan Kalender -->
                     <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-                        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
+                        <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                             <span>Petunjuk Arah</span>
                         </a>
@@ -14524,18 +14525,18 @@
 
                         <div class="space-y-1 text-xs sm:text-sm text-[#5C4A42]"
                              style="font-family: 'Comic Neue', cursive, sans-serif;">
-                            <p class="font-bold text-[#8B2635]">{{ $eventDateFormatted }}</p>
-                            <p>Pukul 08.00 - 10.00 WIB</p>
+                            <p class="font-bold text-[#8B2635]">{{ $akadDate->translatedFormat('l, d F Y') }}</p>
+                            <p>Pukul {{ $akadTimeFormatted }}</p>
                         </div>
 
                         <div class="pt-1 space-y-0.5 text-xs text-[#5C4A42]"
                              style="font-family: 'Comic Neue', cursive, sans-serif;">
-                            <p class="font-bold text-sm text-[#4A3E3D]">{{ $venueName }}</p>
-                            <p class="text-slate-500 max-w-xs mx-auto leading-relaxed">{{ $venueAddress }}</p>
+                            <p class="font-bold text-sm text-[#4A3E3D]">{{ $akadVenue }}</p>
+                            <p class="text-slate-500 max-w-xs mx-auto leading-relaxed">{{ $akadAddress }}</p>
                         </div>
 
                         <div class="pt-2">
-                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer"
+                            <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center justify-center gap-2 px-6 py-2 rounded-full bg-[#E85A4F] hover:bg-[#D44A3F] text-white text-xs font-bold tracking-wider shadow-sm transform hover:scale-105 active:scale-95 transition-all"
                                style="font-family: 'Patrick Hand', 'Comic Neue', cursive;">
                                 <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
@@ -14559,7 +14560,7 @@
                         <div class="space-y-1 text-xs sm:text-sm text-[#5C4A42]"
                              style="font-family: 'Comic Neue', cursive, sans-serif;">
                             <p class="font-bold text-[#8B2635]">{{ $eventDateFormatted }}</p>
-                            <p>Pukul 11.00 - 13.00 WIB</p>
+                            <p>Pukul {{ $resepsiTimeFormatted }}</p>
                         </div>
 
                         <div class="pt-1 space-y-0.5 text-xs text-[#5C4A42]"
@@ -19441,28 +19442,42 @@
                 </div>
 
                 <!-- Digital Gift Cards -->
+                @php
+                    $t18GiftList = ($invitation->giftAccounts ?? collect())->values();
+                    $t18Bank1Name = $invitation->gift_bank_name ?: ($t18GiftList->get(0)?->bank_name ?? 'BCA');
+                    $t18Bank1Num = $invitation->gift_account_number ?: ($t18GiftList->get(0)?->account_number ?? '8830192831');
+                    $t18Bank1Holder = $invitation->gift_account_holder ?: ($t18GiftList->get(0)?->account_holder ?? ($brideNickname . ' Fasya'));
+
+                    $t18Bank2Item = $t18GiftList->first(function ($acc) use ($t18Bank1Name, $t18Bank1Num) {
+                        return $acc->account_number !== $t18Bank1Num || $acc->bank_name !== $t18Bank1Name;
+                    });
+                    $t18ShowBank2 = !empty($t18Bank2Item) || !empty($isDemo);
+                    $t18Bank2Name = $t18Bank2Item?->bank_name ?? 'MANDIRI';
+                    $t18Bank2Num = $t18Bank2Item?->account_number ?? '1370019283741';
+                    $t18Bank2Holder = $t18Bank2Item?->account_holder ?? ($groomNickname . ' Taufik');
+                @endphp
                 <div class="space-y-4 pt-1 max-w-md mx-auto">
-                    <!-- Bank BCA -->
+                    <!-- Bank #1 -->
                     <div class="rounded-3xl bg-[#FFFDF7] border-2 border-dashed border-[#E85A4F] p-5 sm:p-6 shadow-[0_8px_24px_rgba(232,90,79,0.12)] space-y-3 text-center reveal-item anim-fade-up">
                         <div class="flex items-center justify-between">
                             <span class="inline-block px-3 py-1 rounded-full bg-[#E85A4F]/10 text-[#8B2635] font-bold text-xs tracking-wider"
                                   style="font-family: 'Patrick Hand', 'Comic Neue', cursive;">
                                 TRANSFER BANK
                             </span>
-                            <span class="font-bold text-sm sm:text-base text-[#0060AF]">BCA</span>
+                            <span class="font-bold text-sm sm:text-base text-[#0060AF]">{{ $t18Bank1Name }}</span>
                         </div>
 
                         <div class="py-1">
                             <p class="text-xs text-[#8C7E7A] font-bold uppercase tracking-wider">Nomor Rekening</p>
                             <p class="text-xl sm:text-2xl font-mono font-bold text-[#8B2635] tracking-wider my-1">
-                                {{ $invitation->gift_bank_account_1 ?? '8830192831' }}
+                                {{ $t18Bank1Num }}
                             </p>
                             <p class="text-xs text-[#5C4A42] font-semibold">
-                                a.n {{ $invitation->gift_bank_name_1 ?? ($brideNickname . ' Fasya') }}
+                                a.n {{ $t18Bank1Holder }}
                             </p>
                         </div>
 
-                        <button type="button" onclick="copyToClipboard('{{ $invitation->gift_bank_account_1 ?? '8830192831' }}', 'Nomor rekening BCA', this)"
+                        <button type="button" onclick="copyToClipboard('{{ $t18Bank1Num }}', 'Nomor rekening {{ $t18Bank1Name }}', this)"
                                 class="w-full py-2.5 px-4 rounded-full bg-[#E85A4F] hover:bg-[#D44A3F] text-white text-xs font-bold tracking-wider shadow-sm inline-flex items-center justify-center gap-2 transform active:scale-95 transition-all cursor-pointer"
                                 style="font-family: 'Patrick Hand', 'Comic Neue', cursive;">
                             <svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
@@ -19470,33 +19485,35 @@
                         </button>
                     </div>
 
-                    <!-- Bank Mandiri -->
+                    @if($t18ShowBank2)
+                    <!-- Bank #2 -->
                     <div class="rounded-3xl bg-[#FFFDF7] border-2 border-dashed border-[#E85A4F] p-5 sm:p-6 shadow-[0_8px_24px_rgba(232,90,79,0.12)] space-y-3 text-center reveal-item anim-fade-up delay-1">
                         <div class="flex items-center justify-between">
                             <span class="inline-block px-3 py-1 rounded-full bg-[#E85A4F]/10 text-[#8B2635] font-bold text-xs tracking-wider"
                                   style="font-family: 'Patrick Hand', 'Comic Neue', cursive;">
                                 TRANSFER BANK
                             </span>
-                            <span class="font-bold text-sm sm:text-base text-[#003876]">MANDIRI</span>
+                            <span class="font-bold text-sm sm:text-base text-[#003876]">{{ $t18Bank2Name }}</span>
                         </div>
 
                         <div class="py-1">
                             <p class="text-xs text-[#8C7E7A] font-bold uppercase tracking-wider">Nomor Rekening</p>
                             <p class="text-xl sm:text-2xl font-mono font-bold text-[#8B2635] tracking-wider my-1">
-                                {{ $invitation->gift_bank_account_2 ?? '1370019283741' }}
+                                {{ $t18Bank2Num }}
                             </p>
                             <p class="text-xs text-[#5C4A42] font-semibold">
-                                a.n {{ $invitation->gift_bank_name_2 ?? ($groomNickname . ' Taufik') }}
+                                a.n {{ $t18Bank2Holder }}
                             </p>
                         </div>
 
-                        <button type="button" onclick="copyToClipboard('{{ $invitation->gift_bank_account_2 ?? '1370019283741' }}', 'Nomor rekening Mandiri', this)"
+                        <button type="button" onclick="copyToClipboard('{{ $t18Bank2Num }}', 'Nomor rekening {{ $t18Bank2Name }}', this)"
                                 class="w-full py-2.5 px-4 rounded-full bg-[#E85A4F] hover:bg-[#D44A3F] text-white text-xs font-bold tracking-wider shadow-sm inline-flex items-center justify-center gap-2 transform active:scale-95 transition-all cursor-pointer"
                                 style="font-family: 'Patrick Hand', 'Comic Neue', cursive;">
                             <svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                             <span>SALIN NOMOR REKENING</span>
                         </button>
                     </div>
+                    @endif
 
                     <!-- Kirim Kado Fisik -->
                     <div class="rounded-3xl bg-[#FFFDF7] border-2 border-dashed border-[#E85A4F] p-5 sm:p-6 shadow-[0_8px_24px_rgba(232,90,79,0.12)] space-y-3 text-center reveal-item anim-fade-up delay-2">
@@ -19546,58 +19563,74 @@
                 </div>
 
                 <!-- Digital Gift Cards -->
+                @php
+                    $t6GiftList = ($invitation->giftAccounts ?? collect())->values();
+                    $t6Bank1Name = $invitation->gift_bank_name ?: ($t6GiftList->get(0)?->bank_name ?? 'BCA');
+                    $t6Bank1Num = $invitation->gift_account_number ?: ($t6GiftList->get(0)?->account_number ?? '8801234567');
+                    $t6Bank1Holder = $invitation->gift_account_holder ?: ($t6GiftList->get(0)?->account_holder ?? ($groomNickname . ' Pratama'));
+
+                    $t6Bank2Item = $t6GiftList->first(function ($acc) use ($t6Bank1Name, $t6Bank1Num) {
+                        return $acc->account_number !== $t6Bank1Num || $acc->bank_name !== $t6Bank1Name;
+                    });
+                    $t6ShowBank2 = !empty($t6Bank2Item) || !empty($isDemo);
+                    $t6Bank2Name = $t6Bank2Item?->bank_name ?? 'MANDIRI';
+                    $t6Bank2Num = $t6Bank2Item?->account_number ?? '137001928374';
+                    $t6Bank2Holder = $t6Bank2Item?->account_holder ?? ($brideNickname . ' Pratiwi');
+                @endphp
                 <div class="space-y-4 pt-1 max-w-md mx-auto">
-                    <!-- Bank BCA -->
+                    <!-- Bank #1 -->
                     <div class="rounded-3xl bg-[#E6EFF5] border border-[#1B365D]/20 p-5 sm:p-6 shadow-[0_10px_30px_rgba(27,54,93,0.1)] space-y-3 text-center relative overflow-hidden reveal-item anim-fade-up">
                         <div class="flex items-center justify-between">
                             <span class="inline-block px-3 py-1 rounded-full bg-[#1B365D]/10 text-[#1B365D] font-bold text-xs tracking-wider">
                                 TRANSFER BANK
                             </span>
-                            <span class="font-bold text-base sm:text-lg text-[#0060AF]">BCA</span>
+                            <span class="font-bold text-base sm:text-lg text-[#0060AF]">{{ $t6Bank1Name }}</span>
                         </div>
 
                         <div class="py-1">
                             <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Nomor Rekening</p>
                             <p class="text-xl sm:text-2xl font-mono font-bold text-[#1B365D] tracking-wider my-1">
-                                {{ $invitation->gift_bank_account_1 ?? '8801234567' }}
+                                {{ $t6Bank1Num }}
                             </p>
                             <p class="text-xs text-slate-600 font-medium">
-                                a.n {{ $invitation->gift_bank_name_1 ?? ($groomNickname . ' Pratama') }}
+                                a.n {{ $t6Bank1Holder }}
                             </p>
                         </div>
 
-                        <button type="button" onclick="copyToClipboard('{{ $invitation->gift_bank_account_1 ?? '8801234567' }}', 'Nomor rekening BCA', this)"
+                        <button type="button" onclick="copyToClipboard('{{ $t6Bank1Num }}', 'Nomor rekening {{ $t6Bank1Name }}', this)"
                                 class="w-full py-2.5 px-4 rounded-full bg-[#1B365D] hover:bg-[#142947] text-white text-xs font-bold tracking-wider shadow-sm inline-flex items-center justify-center gap-2 transform active:scale-95 transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                             <span>SALIN NOMOR REKENING</span>
                         </button>
                     </div>
 
-                    <!-- Bank Mandiri -->
+                    @if($t6ShowBank2)
+                    <!-- Bank #2 -->
                     <div class="rounded-3xl bg-[#E6EFF5] border border-[#1B365D]/20 p-5 sm:p-6 shadow-[0_10px_30px_rgba(27,54,93,0.1)] space-y-3 text-center relative overflow-hidden reveal-item anim-fade-up delay-1">
                         <div class="flex items-center justify-between">
                             <span class="inline-block px-3 py-1 rounded-full bg-[#1B365D]/10 text-[#1B365D] font-bold text-xs tracking-wider">
                                 TRANSFER BANK
                             </span>
-                            <span class="font-bold text-base sm:text-lg text-[#003876]">MANDIRI</span>
+                            <span class="font-bold text-base sm:text-lg text-[#003876]">{{ $t6Bank2Name }}</span>
                         </div>
 
                         <div class="py-1">
                             <p class="text-[11px] text-slate-500 font-semibold uppercase tracking-wider">Nomor Rekening</p>
                             <p class="text-xl sm:text-2xl font-mono font-bold text-[#1B365D] tracking-wider my-1">
-                                {{ $invitation->gift_bank_account_2 ?? '137001928374' }}
+                                {{ $t6Bank2Num }}
                             </p>
                             <p class="text-xs text-slate-600 font-medium">
-                                a.n {{ $invitation->gift_bank_name_2 ?? ($brideNickname . ' Pratiwi') }}
+                                a.n {{ $t6Bank2Holder }}
                             </p>
                         </div>
 
-                        <button type="button" onclick="copyToClipboard('{{ $invitation->gift_bank_account_2 ?? '137001928374' }}', 'Nomor rekening Mandiri', this)"
+                        <button type="button" onclick="copyToClipboard('{{ $t6Bank2Num }}', 'Nomor rekening {{ $t6Bank2Name }}', this)"
                                 class="w-full py-2.5 px-4 rounded-full bg-[#1B365D] hover:bg-[#142947] text-white text-xs font-bold tracking-wider shadow-sm inline-flex items-center justify-center gap-2 transform active:scale-95 transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 fill-none stroke-current" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
                             <span>SALIN NOMOR REKENING</span>
                         </button>
                     </div>
+                    @endif
 
                     <!-- Kirim Kado Fisik -->
                     <div class="rounded-3xl bg-[#E6EFF5] border border-[#1B365D]/20 p-5 sm:p-6 shadow-[0_10px_30px_rgba(27,54,93,0.1)] space-y-3 text-center relative overflow-hidden reveal-item anim-fade-up delay-2">

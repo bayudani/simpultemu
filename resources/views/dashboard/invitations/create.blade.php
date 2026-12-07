@@ -1456,7 +1456,7 @@
                         </h3>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div>
-                                <label for="gift_bank_name" class="block text-xs font-semibold text-stone-700 mb-1">Bank / E-Wallet</label>
+                                <label for="gift_bank_name" class="block text-xs font-semibold text-stone-700 mb-1">Bank / E-Wallet #1</label>
                                 <select name="gift_bank_name" id="gift_bank_name" class="w-full px-3.5 py-2.5 bg-white border border-[#E7E0D6] rounded-xl text-stone-800 text-sm focus:outline-none focus:border-[#C2410C]">
                                     <option value="Bank BCA" {{ old('gift_bank_name', $invitation->gift_bank_name ?? '') == 'Bank BCA' ? 'selected' : '' }}>Bank BCA</option>
                                     <option value="Bank Mandiri" {{ old('gift_bank_name', $invitation->gift_bank_name ?? '') == 'Bank Mandiri' ? 'selected' : '' }}>Bank Mandiri</option>
@@ -1467,12 +1467,43 @@
                                 </select>
                             </div>
                             <div>
-                                <label for="gift_account_number" class="block text-xs font-semibold text-stone-700 mb-1">Nomor Rekening / No. HP</label>
+                                <label for="gift_account_number" class="block text-xs font-semibold text-stone-700 mb-1">Nomor Rekening / No. HP #1</label>
                                 <input type="text" name="gift_account_number" id="gift_account_number" value="{{ old('gift_account_number', $invitation->gift_account_number ?? '1234567890') }}" class="w-full px-3.5 py-2.5 bg-white border border-[#E7E0D6] rounded-xl text-stone-800 text-sm font-mono focus:outline-none focus:border-[#C2410C]" placeholder="Contoh: 1234567890">
                             </div>
                             <div>
-                                <label for="gift_account_holder" class="block text-xs font-semibold text-stone-700 mb-1">Nama Pemilik Rekening</label>
+                                <label for="gift_account_holder" class="block text-xs font-semibold text-stone-700 mb-1">Nama Pemilik Rekening #1</label>
                                 <input type="text" name="gift_account_holder" id="gift_account_holder" value="{{ old('gift_account_holder', $invitation->gift_account_holder ?? 'Rian Pratama') }}" class="w-full px-3.5 py-2.5 bg-white border border-[#E7E0D6] rounded-xl text-stone-800 text-sm focus:outline-none focus:border-[#C2410C]" placeholder="Contoh: Rian Pratama">
+                            </div>
+                        </div>
+
+                        @php
+                            $secondGiftAccount = isset($invitation) && $invitation->giftAccounts
+                                ? $invitation->giftAccounts->first(fn($acc) => $acc->account_number !== ($invitation->gift_account_number ?? '') || $acc->bank_name !== ($invitation->gift_bank_name ?? ''))
+                                : null;
+                        @endphp
+                        <div class="pt-3 border-t border-[#E7E0D6]">
+                            <p class="text-[11px] font-semibold text-stone-500 mb-2">Rekening Bank / E-Wallet #2 (Opsional — untuk tema dengan 2 kartu rekening)</p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <div>
+                                    <label for="gift_bank_name_2" class="block text-xs font-semibold text-stone-700 mb-1">Bank / E-Wallet #2</label>
+                                    <select name="gift_bank_name_2" id="gift_bank_name_2" class="w-full px-3.5 py-2.5 bg-white border border-[#E7E0D6] rounded-xl text-stone-800 text-sm focus:outline-none focus:border-[#C2410C]">
+                                        <option value="">-- Tidak dipakai --</option>
+                                        <option value="Bank Mandiri" {{ old('gift_bank_name_2', $secondGiftAccount->bank_name ?? '') == 'Bank Mandiri' ? 'selected' : '' }}>Bank Mandiri</option>
+                                        <option value="Bank BCA" {{ old('gift_bank_name_2', $secondGiftAccount->bank_name ?? '') == 'Bank BCA' ? 'selected' : '' }}>Bank BCA</option>
+                                        <option value="Bank BRI" {{ old('gift_bank_name_2', $secondGiftAccount->bank_name ?? '') == 'Bank BRI' ? 'selected' : '' }}>Bank BRI</option>
+                                        <option value="Bank BNI" {{ old('gift_bank_name_2', $secondGiftAccount->bank_name ?? '') == 'Bank BNI' ? 'selected' : '' }}>Bank BNI</option>
+                                        <option value="Bank Syariah Indonesia" {{ old('gift_bank_name_2', $secondGiftAccount->bank_name ?? '') == 'Bank Syariah Indonesia' ? 'selected' : '' }}>BSI</option>
+                                        <option value="GoPay / OVO / Dana" {{ old('gift_bank_name_2', $secondGiftAccount->bank_name ?? '') == 'GoPay / OVO / Dana' ? 'selected' : '' }}>E-Wallet (GoPay/OVO/Dana)</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="gift_account_number_2" class="block text-xs font-semibold text-stone-700 mb-1">Nomor Rekening / No. HP #2</label>
+                                    <input type="text" name="gift_account_number_2" id="gift_account_number_2" value="{{ old('gift_account_number_2', $secondGiftAccount->account_number ?? '') }}" class="w-full px-3.5 py-2.5 bg-white border border-[#E7E0D6] rounded-xl text-stone-800 text-sm font-mono focus:outline-none focus:border-[#C2410C]" placeholder="Contoh: 1370019283741">
+                                </div>
+                                <div>
+                                    <label for="gift_account_holder_2" class="block text-xs font-semibold text-stone-700 mb-1">Nama Pemilik Rekening #2</label>
+                                    <input type="text" name="gift_account_holder_2" id="gift_account_holder_2" value="{{ old('gift_account_holder_2', $secondGiftAccount->account_holder ?? '') }}" class="w-full px-3.5 py-2.5 bg-white border border-[#E7E0D6] rounded-xl text-stone-800 text-sm focus:outline-none focus:border-[#C2410C]" placeholder="Contoh: Maya Anggraini">
+                                </div>
                             </div>
                         </div>
 
@@ -4949,14 +4980,20 @@ if (galleryPhotoInput) {
         const cfg = (typeof THEME_PHOTO_CONFIG !== 'undefined' && typeof activeThemeId !== 'undefined' && THEME_PHOTO_CONFIG[activeThemeId]) 
             ? THEME_PHOTO_CONFIG[activeThemeId] 
             : { galleryLimit: 8 };
+        const maxRemaining = Math.max(0, (cfg.galleryLimit || 8) - existingCount);
+        const limitedFiles = rawFiles.slice(0, maxRemaining);
 
-        if (rawFiles.length === 0) {
+        if (rawFiles.length > maxRemaining) {
+            alert(`Tema ini hanya mendukung maksimal ${cfg.galleryLimit || 8} foto galeri. Hanya ${maxRemaining} foto pertama yang dipilih.`);
+        }
+
+        if (limitedFiles.length === 0) {
             renderGallerySlotPlaceholders(cfg.galleryLimit || 8);
             return;
         }
 
         const compressedFiles = await Promise.all(
-            rawFiles.map(file => compressImageForUpload(file, { maxDimension: 1600, quality: 0.82, preserveAlpha: false }))
+            limitedFiles.map(file => compressImageForUpload(file, { maxDimension: 1600, quality: 0.82, preserveAlpha: false }))
         );
 
         try {

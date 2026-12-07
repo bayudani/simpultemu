@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Schema;
 use Laravel\Socialite\Facades\Socialite;
 
 class AuthController extends Controller
@@ -124,10 +125,15 @@ class AuthController extends Controller
                 ->orWhere('email', $googleUser->getEmail())
                 ->first();
 
+            $avatarUrl = $googleUser->getAvatar();
+            if ($avatarUrl && strlen($avatarUrl) > 255 && Schema::getColumnType('users', 'avatar') === 'varchar') {
+                $avatarUrl = null;
+            }
+
             if ($user) {
                 $user->update([
                     'google_id' => $googleUser->getId(),
-                    'avatar' => $googleUser->getAvatar() ?? $user->avatar,
+                    'avatar' => $avatarUrl ?? $user->avatar,
                     'email_verified_at' => $user->email_verified_at ?? now(),
                 ]);
             } else {
@@ -135,7 +141,7 @@ class AuthController extends Controller
                     'name' => $googleUser->getName() ?? 'Pengguna Google',
                     'email' => $googleUser->getEmail(),
                     'google_id' => $googleUser->getId(),
-                    'avatar' => $googleUser->getAvatar(),
+                    'avatar' => $avatarUrl,
                     'role' => 'user',
                     'email_verified_at' => now(),
                 ]);

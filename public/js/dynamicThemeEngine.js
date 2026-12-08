@@ -1258,8 +1258,8 @@ function applyThemeEngine(themeId, data = {}) {
 
     // 10. Default Music Auto-Selection
     const musicInput = document.getElementById('music_id');
-    if (musicInput && !musicInput.dataset.userModified) {
-        if (theme.defaultMusicId) {
+    if (musicInput && musicInput.dataset.userModified !== 'true') {
+        if (theme.defaultMusicId && MUSIC_TRACKS.some(t => Number(t.id) === Number(theme.defaultMusicId))) {
             musicInput.value = theme.defaultMusicId;
             const ind = document.getElementById('mockup-music-indicator');
             if (ind) ind.innerText = theme.defaultMusic.split('–')[0].trim();

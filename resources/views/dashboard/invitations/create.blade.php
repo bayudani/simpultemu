@@ -1553,10 +1553,13 @@
                                         $selectedThemeIdForMusic = (int) (old('theme_id', request('theme_id', $selectedThemeId ?? ($invitation->theme_id ?? 1))));
                                         $currentThemeForMusic = $themes->firstWhere('id', $selectedThemeIdForMusic) ?? $themes->first();
                                         $presetMusic = $currentThemeForMusic?->default_music;
-                                        $initialMusicId = old('music_id', $invitation->music_id ?? ($presetMusic?->id ?? 1));
+                                        $firstAvailableMusic = isset($music) ? $music->first() : null;
+                                        $candidateMusicId = old('music_id', $invitation->music_id ?? ($presetMusic?->id ?? $firstAvailableMusic?->id));
+                                        $musicExistsInList = isset($music) && $candidateMusicId ? $music->contains('id', (int) $candidateMusicId) : false;
+                                        $initialMusicId = $musicExistsInList ? $candidateMusicId : ($firstAvailableMusic?->id ?? '');
                                         $initialMusicLabel = isset($invitation->music)
                                             ? ($invitation->music->title . ' – ' . $invitation->music->artist)
-                                            : ($presetMusic ? ($presetMusic->title . ' – ' . $presetMusic->artist) : 'Solo Acoustic Serenade – Jason Shaw (Default Tema)');
+                                            : ($presetMusic ? ($presetMusic->title . ' – ' . $presetMusic->artist) : ($firstAvailableMusic ? ($firstAvailableMusic->title . ' – ' . $firstAvailableMusic->artist) : 'Solo Acoustic Serenade – Jason Shaw (Default Tema)'));
                                     @endphp
                                     <h4 id="active-music-title-display" class="font-serif font-bold text-sm text-stone-900 mt-1 truncate">
                                         {{ $initialMusicLabel }}
@@ -2852,9 +2855,15 @@ function handleThemeChange(radio) {
     // Auto-sync preset music jika pengguna belum memilih lagu khusus secara manual
     const musicInput = document.getElementById('music_id');
     if (musicInput && musicInput.getAttribute('data-user-modified') !== 'true') {
-        const presetMusicId = (window.THEME_PRESET_MUSIC && window.THEME_PRESET_MUSIC[activeThemeId]) 
+        let presetMusicId = (window.THEME_PRESET_MUSIC && window.THEME_PRESET_MUSIC[activeThemeId]) 
             ? window.THEME_PRESET_MUSIC[activeThemeId].id 
-            : (THEMES_CONFIG[activeThemeId]?.defaultMusicId || 1);
+            : (THEMES_CONFIG[activeThemeId]?.defaultMusicId || '');
+        if (Array.isArray(window.DYNAMIC_MUSIC_TRACKS) && window.DYNAMIC_MUSIC_TRACKS.length > 0) {
+            const exists = window.DYNAMIC_MUSIC_TRACKS.some(t => Number(t.id) === Number(presetMusicId));
+            if (!exists) {
+                presetMusicId = window.DYNAMIC_MUSIC_TRACKS[0].id;
+            }
+        }
         if (presetMusicId) {
             musicInput.value = presetMusicId;
         }

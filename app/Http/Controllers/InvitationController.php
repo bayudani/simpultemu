@@ -355,6 +355,10 @@ class InvitationController extends Controller
             }
         }
 
+        if ($request->filled('music_id') && ! Music::where('id', $request->input('music_id'))->exists()) {
+            $request->merge(['music_id' => Music::where('is_active', true)->orderBy('order')->value('id')]);
+        }
+
         $rules = [
             'theme_id' => 'required|exists:themes,id',
             'title' => 'nullable|string|max:255',
@@ -892,6 +896,10 @@ class InvitationController extends Controller
                 $request->files->remove($fileKey);
                 $request->request->remove($fileKey);
             }
+        }
+
+        if ($request->filled('music_id') && ! Music::where('id', $request->input('music_id'))->exists()) {
+            $request->merge(['music_id' => Music::where('is_active', true)->orderBy('order')->value('id')]);
         }
 
         $rules = [

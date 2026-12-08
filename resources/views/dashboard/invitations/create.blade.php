@@ -1365,7 +1365,7 @@
                                         'story' => ''
                                     ];
                                 @endphp
-                                <div class="p-3.5 bg-white border border-[#E7E0D6] rounded-xl space-y-2.5">
+                                <div class="p-3.5 bg-white border border-[#E7E0D6] rounded-xl space-y-2.5" data-story-moment-index="{{ $i }}">
                                     <div class="flex items-center justify-between pb-1.5 border-b border-[#E7E0D6]">
                                         <span class="text-[10px] font-bold uppercase tracking-wider text-[#FF2E3A] bg-amber-100/70 px-2 py-0.5 rounded-full">
                                             Momen #{{ $i + 1 }}
@@ -3645,6 +3645,33 @@ function updateThemePhotoGuide(themeId) {
             if (slot4) slot4.classList.toggle('hidden', storyCount < 4);
         } else {
             storySection.classList.add('hidden');
+        }
+    }
+
+    // Sync Step 3 Love Story moment cards count with the selected theme
+    const storyMomentLimits = {
+        1: 3,
+        3: 3,
+        4: 2,
+        14: 2,
+        16: 2,
+        17: 2,
+        19: 2
+    };
+    const momentLimit = storyMomentLimits[Number(themeId)] || 4;
+    document.querySelectorAll('[data-story-moment-index]').forEach(card => {
+        const idx = parseInt(card.getAttribute('data-story-moment-index'), 10);
+        const isOver = idx >= momentLimit;
+        card.classList.toggle('hidden', isOver);
+        card.querySelectorAll('input, textarea').forEach(el => {
+            el.disabled = isOver;
+        });
+    });
+    const loveStoryLabel = document.getElementById('love-story-toggle-label');
+    if (loveStoryLabel) {
+        const toggleInput = document.getElementById('show_love_story');
+        if (toggleInput && toggleInput.checked) {
+            loveStoryLabel.innerText = `Aktif (${momentLimit} Momen)`;
         }
     }
 

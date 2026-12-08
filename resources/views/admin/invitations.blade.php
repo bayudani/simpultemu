@@ -16,8 +16,6 @@
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    @include('partials.admin-nav')
 
     <!-- Search & Filter Card -->
     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-4 sm:p-5">

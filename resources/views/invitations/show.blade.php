@@ -4320,8 +4320,28 @@
         [data-theme-id="11"] #section-acara .theme-arch-frame::after,
         [data-theme-id="11"] #section-rsvp .theme-arch-frame::after,
         [data-theme-slug="premium-nostalgic-village"] #section-acara .theme-arch-frame::after,
-        [data-theme-slug="premium-nostalgic-village"] #section-rsvp .theme-arch-frame::after {
+        [data-theme-slug="premium-nostalgic-village"] #section-rsvp .theme-arch-frame::after,
+        [data-theme-id="12"] #section-acara .theme-arch-frame::after,
+        [data-theme-id="12"] #section-rsvp .theme-arch-frame::after,
+        [data-theme-slug="premium-champagne-bloom"] #section-acara .theme-arch-frame::after,
+        [data-theme-slug="premium-champagne-bloom"] #section-rsvp .theme-arch-frame::after,
+        [data-theme-slug="premium-serenade-emerald"] #section-acara .theme-arch-frame::after,
+        [data-theme-slug="premium-serenade-emerald"] #section-rsvp .theme-arch-frame::after {
             display: none !important;
+        }
+
+        /* Remove white oval/arch frame & border on Theme 12 (Champagne Bloom) for Acara and RSVP */
+        [data-theme-id="12"] #section-acara .theme-arch-frame,
+        [data-theme-id="12"] #section-rsvp .theme-arch-frame,
+        [data-theme-slug="premium-champagne-bloom"] #section-acara .theme-arch-frame,
+        [data-theme-slug="premium-champagne-bloom"] #section-rsvp .theme-arch-frame,
+        [data-theme-slug="premium-serenade-emerald"] #section-acara .theme-arch-frame,
+        [data-theme-slug="premium-serenade-emerald"] #section-rsvp .theme-arch-frame {
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            padding: 0 !important;
         }
 
         @keyframes mistyScrollDot {
@@ -9619,8 +9639,8 @@
                  style="background-color: #42070D; background-image: url('/images/themes/sahala-pattern/cover-bg.jpg'); background-size: cover; background-position: center; background-repeat: no-repeat;">
                 
                 <!-- Full-Width Top Horizontal Ethnic Ribbon (Left to Right) -->
-                <div class="w-full pointer-events-none -mx-4 sm:-mx-6 mb-3">
-                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto object-cover">
+                <div class="w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] pointer-events-none -mx-4 sm:-mx-6 mb-3">
+                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto block object-cover">
                 </div>
 
                 <div class="relative z-10 w-full max-w-md mx-auto pt-1 pb-4">
@@ -9692,8 +9712,8 @@
                 </div>
 
                 <!-- Full-Width Bottom Horizontal Ethnic Ribbon (Left to Right) -->
-                <div class="w-full pointer-events-none -mx-4 sm:-mx-6 mt-4">
-                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto object-cover">
+                <div class="w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] pointer-events-none -mx-4 sm:-mx-6 mt-4">
+                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto block object-cover">
                 </div>
             </div>
             @elseif($currentThemeId == 2)
@@ -10268,6 +10288,22 @@
                     <span class="text-[#8C6239] text-xs">☆☆☆</span>
                     <div class="h-[1.5px] w-20 bg-[#2A1B0E]/40"></div>
                 </div>
+
+                @if($invitation->show_quote ?? true)
+                <div class="max-w-md mx-auto bg-[#FAF6F0] border-2 border-[#2A1B0E] rounded-xs p-5 sm:p-6 shadow-md text-center space-y-3 reveal-item anim-wanted-zoom">
+                    @if(!empty($invitation->quran_text))
+                    <p class="text-lg sm:text-xl leading-loose font-serif text-[#2A1B0E]" dir="rtl">
+                        {{ $invitation->quran_text }}
+                    </p>
+                    @endif
+                    <p class="text-xs sm:text-sm text-[#5C4033] leading-relaxed italic font-wanted-body">
+                        "{{ $invitation->quran_translation ?? ($invitation->quote_text ?? 'Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.') }}"
+                    </p>
+                    <p class="text-[11px] font-bold text-[#8C6239] uppercase tracking-widest font-wanted-serif">
+                        ( {{ $invitation->quote_source ?? 'QS. Ar-Rum: 21' }} )
+                    </p>
+                </div>
+                @endif
             </div>
 
             @elseif($currentThemeId == 9 || $isWhisperingGarden)
@@ -10332,6 +10368,7 @@
                     </div>
                 </div>
 
+                @if($invitation->show_quote ?? true)
                 <!-- Sepenggal Doa Card -->
                 <div id="section-kutipan" class="mt-12 max-w-md mx-auto rounded-3xl bg-white/80 border border-[#5C3D28]/20 p-6 sm:p-8 shadow-xs relative space-y-4 text-center reveal-item anim-garden-zoom">
                     <!-- Garland Top Accent -->
@@ -10366,6 +10403,7 @@
                         <span class="w-12 h-px bg-[#5C3D28]/30"></span>
                     </div>
                 </div>
+                @endif
 
                 <!-- Botanical Divider -->
                 <div class="w-32 mx-auto pt-8 opacity-60">
@@ -10431,6 +10469,7 @@
                     </div>
                 </div>
 
+                @if($invitation->show_quote ?? true)
                 <!-- Sepenggal Ayat / Kutipan Suci (Matching Reference Orange Quote Card) -->
                 <div id="section-kutipan" class="mt-10 max-w-md mx-auto rounded-3xl bg-gradient-to-br from-[#E67E22] via-[#F39C12] to-[#E67E22] text-white p-6 sm:p-8 shadow-lg relative space-y-3.5 text-center reveal-item anim-sunny-up">
                     <div class="space-y-1">
@@ -10456,6 +10495,7 @@
                         <span class="w-10 h-px bg-white/40"></span>
                     </div>
                 </div>
+                @endif
 
                 <!-- Bottom Foliage Accent (Full width object-contain, never clipped) -->
                 <div class="w-full max-w-sm mx-auto pt-8 opacity-95 pointer-events-none">
@@ -10525,6 +10565,7 @@
                     </div>
                 </div>
 
+                @if($invitation->show_quote ?? true)
                 <!-- Sepenggal Ayat / Kutipan Suci (Matching Reference Dark Charcoal Box) -->
                 <div id="section-kutipan" class="mt-10 max-w-md mx-auto bg-[#1a1a1a] text-white p-6 sm:p-8 shadow-xl border border-black relative space-y-3.5 text-center reveal-item anim-newspaper-zoom">
                     <!-- Top Quote Symbol -->
@@ -10549,6 +10590,7 @@
                     <!-- Divider -->
                     <div class="w-16 h-px bg-white/30 mx-auto pt-1"></div>
                 </div>
+                @endif
 
                 <!-- Running Newspaper Footer -->
                 <div class="relative z-10 w-full max-w-md mx-auto flex items-center justify-between pt-2 mt-10 border-t-2 border-b border-black text-xs font-mono tracking-widest uppercase font-semibold text-black reveal-item anim-newspaper-slide-l">
@@ -10752,7 +10794,7 @@
 
 
         <!-- ================= 3. SECTION KUTIPAN AYAT (FULL-WIDTH SOLID BLOCK) ================= -->
-        @if($currentThemeId != 5 && $currentThemeId != 4 && !$isWantedPoster && $currentThemeId != 8 && !$isSunnyBotanical && $currentThemeId != 9 && !$isWhisperingGarden && $currentThemeId != 10 && !$isNewspaper && ($invitation->show_quote ?? true) && (!empty($invitation->quran_text) || $currentThemeId == 2 || $currentThemeId == 3 || $currentThemeId == 1))
+        @if($currentThemeId != 5 && $currentThemeId != 4 && !$isWantedPoster && $currentThemeId != 8 && !$isSunnyBotanical && $currentThemeId != 9 && !$isWhisperingGarden && $currentThemeId != 10 && !$isNewspaper && ($invitation->show_quote ?? true) && (!empty($invitation->quran_text) || !empty($invitation->quran_translation) || !empty($invitation->quote_text) || $currentThemeId == 2 || $currentThemeId == 3 || $currentThemeId == 1))
         @if($currentThemeId == 2)
         <!-- THEME 2 BESPOKE QURAN VERSE CARD (BASIC HARMONY EMERALD) -->
         <section id="section-kutipan" class="py-6 sm:py-10 px-4 sm:px-6 md:px-10 text-center">
@@ -11680,8 +11722,8 @@
             <!-- ================= THEME 19 BESPOKE PASANGAN MEMPELAI (PREMIUM SAHALA PATTERN) ================= -->
             <div class="w-full relative overflow-hidden select-none theme-sahala-pattern text-[#FFFDF0] pt-0 pb-6 px-4 sm:px-6">
                 <!-- Full-Width Top Horizontal Ethnic Ribbon (Left to Right) -->
-                <div class="w-full pointer-events-none -mx-4 sm:-mx-6 mb-4">
-                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto object-cover">
+                <div class="w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] pointer-events-none -mx-4 sm:-mx-6 mb-4">
+                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto block object-cover">
                 </div>
 
                 <div class="w-full max-w-sm sm:max-w-md mx-auto space-y-5 text-center text-[#FFFDF0] relative">
@@ -11783,8 +11825,8 @@
                 </div>
 
                 <!-- Full-Width Bottom Horizontal Ethnic Ribbon (Left to Right) -->
-                <div class="w-full pointer-events-none -mx-4 sm:-mx-6 mt-4">
-                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto object-cover">
+                <div class="w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] pointer-events-none -mx-4 sm:-mx-6 mt-4">
+                    <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto block object-cover">
                 </div>
             </div>
             @elseif($currentThemeId == 15 || $isMidnightAmber)
@@ -13390,6 +13432,7 @@
                         </button>
                     </div>
 
+                    @if($invitation->show_quote ?? true)
                     <!-- Hairline Divider -->
                     <div class="w-20 h-px bg-white/30 mx-auto my-4 reveal-item anim-bar-grow delay-4"></div>
 
@@ -13409,6 +13452,7 @@
                             ( {{ $invitation->quote_source ?? 'QS. Ar-Rum: 21' }} )
                         </p>
                     </div>
+                    @endif
                 </div>
             </div>
             @else
@@ -14118,13 +14162,13 @@
                         <div class="w-6 h-6 mx-auto text-[#DDA74F]">
                             <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </div>
-                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $akadVenue }}</h5>
-                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $akadAddress }}</p>
+                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $venueName }}</h5>
+                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $venueAddress }}</p>
                     </div>
 
                     <!-- Action Buttons: Google Maps & Simpan Kalender -->
                     <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-                        <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
+                        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                             <span>Petunjuk Arah</span>
                         </a>
@@ -14161,13 +14205,13 @@
                         <div class="w-6 h-6 mx-auto text-[#DDA74F]">
                             <svg class="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                         </div>
-                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $akadVenue }}</h5>
-                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $akadAddress }}</p>
+                        <h5 class="font-amber-headline font-bold text-sm sm:text-base text-[#FAF5EC]">{{ $venueName }}</h5>
+                        <p class="font-amber-body text-xs text-[#C4B5A5] leading-relaxed max-w-xs mx-auto">{{ $venueAddress }}</p>
                     </div>
 
                     <!-- Action Buttons: Google Maps & Simpan Kalender -->
                     <div class="pt-2 flex flex-wrap items-center justify-center gap-2.5">
-                        <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
+                        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-md bg-gradient-to-r from-[#DDA74F] via-[#F2D59B] to-[#C59132] hover:brightness-110 text-[#161514] font-amber-title font-bold text-xs tracking-wider uppercase inline-flex items-center gap-1.5 shadow-md transition transform active:scale-95 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
                             <span>Petunjuk Arah</span>
                         </a>
@@ -14268,8 +14312,38 @@
                     </h4>
 
                     <p class="font-serif text-xs sm:text-sm font-semibold text-[#D94B26] tracking-wider">
-                        {{ $invitation->akad_date ? $invitation->akad_date->translatedFormat('l, d F Y') : 'Thursday, 31 December 2026' }} | {{ $invitation->akad_time ? $invitation->akad_time->format('H:i') : '08:00' }} - {{ $invitation->akad_end_time ?? '09:00' }} WIB
+                        {{ $akadDate->translatedFormat('l, d F Y') }} | {{ $akadTimeFormatted }}
                     </p>
+
+                    <!-- Venue & Address (Editable from Step 4) -->
+                    <div class="space-y-0.5 pt-0.5">
+                        <p class="font-bold text-sm text-[#1E293B]">
+                            {{ $akadVenue }}
+                        </p>
+                        <p class="text-xs text-slate-500 leading-relaxed max-w-xs mx-auto">
+                            {{ $akadAddress }}
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons for Akad Nikah -->
+                    <div class="grid grid-cols-2 gap-3 pt-1">
+                        <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#D94B26] hover:bg-[#c23d1b] text-white text-[11px] sm:text-xs font-bold tracking-wider shadow-sm transition-all hover:scale-[1.02] active:scale-95">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            <span>Map Navigation</span>
+                        </a>
+
+                        <button type="button" onclick="saveCalendarEvent('akad')"
+                                class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-[#D94B26] hover:bg-[#c23d1b] text-white text-[11px] sm:text-xs font-bold tracking-wider shadow-sm transition-all hover:scale-[1.02] active:scale-95 cursor-pointer">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <span>Save The Date</span>
+                        </button>
+                    </div>
 
                     <!-- Inner Dashed Box: Limited/Exclusive Notice with Shield Lock Icon -->
                     <div class="rounded-xl border border-dashed border-[#D94B26]/60 bg-[#FAF5EE] p-3 sm:p-3.5 flex items-center gap-3 text-left max-w-md mx-auto shadow-2xs">
@@ -14978,45 +15052,6 @@
                             </div>
                         </div>
                     </div>
-
-                    <!-- 3. NGUNDUH MANTU -->
-                    <div class="space-y-3 pt-3 text-left reveal-item anim-nostalgic-scale-up delay-2">
-                        <div class="flex flex-col sm:flex-row gap-3 sm:gap-6 items-start">
-                            <div class="sm:w-5/12 space-y-1 shrink-0">
-                                <h4 class="text-xl sm:text-2xl font-serif text-[#2C404E] font-medium leading-tight">Ngunduh<br class="hidden sm:inline"> Mantu</h4>
-                                <p class="text-xs sm:text-sm font-serif font-bold text-[#2C404E]">
-                                    Minggu, 30 Agustus 2026
-                                </p>
-                                <p class="text-xs text-[#64748B] font-serif">
-                                    08:00 - 20:00
-                                </p>
-                            </div>
-                            <div class="sm:w-7/12 space-y-3 grow">
-                                <div class="space-y-1">
-                                    <h5 class="text-xs sm:text-sm font-serif font-bold text-[#2C404E]">Rumah Mempelai Pria</h5>
-                                    <p class="text-[11px] sm:text-xs text-[#64748B] font-serif leading-relaxed">Unduh Mantu</p>
-                                </div>
-                                <div class="space-y-2 pt-1">
-                                    <div>
-                                        <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer" class="px-4 py-1.5 rounded-full border border-[#2C404E]/50 hover:bg-[#2C404E] hover:text-white text-[#2C404E] text-[11px] sm:text-xs font-serif inline-flex items-center gap-1.5 transition active:scale-95 shadow-xs">
-                                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                                            <span>Lihat Lokasi</span>
-                                        </a>
-                                    </div>
-                                    <div class="flex items-center gap-2">
-                                        <button type="button" onclick="saveCalendarEvent('akad')" class="px-3.5 py-1.5 rounded-full border border-[#2C404E]/50 hover:bg-[#2C404E] hover:text-white text-[#2C404E] text-[10.5px] sm:text-xs font-serif inline-flex items-center gap-1.5 transition active:scale-95 shadow-xs cursor-pointer">
-                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                            <span>Google Calendar</span>
-                                        </button>
-                                        <button type="button" onclick="downloadIcsEvent('ngunduh')" class="px-3.5 py-1.5 rounded-full border border-[#2C404E]/50 hover:bg-[#2C404E] hover:text-white text-[#2C404E] text-[10.5px] sm:text-xs font-serif inline-flex items-center gap-1.5 transition active:scale-95 shadow-xs cursor-pointer">
-                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                                            <span>Apple Calendar</span>
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
                         @elseif($currentThemeId == 12 || $isChampagneBloom)
@@ -15048,7 +15083,7 @@
                                 {{ $eventDate->translatedFormat('l, d F Y') }}
                             </p>
                             <p class="text-xs sm:text-sm text-[#7A5C43]">
-                                Pukul {{ $invitation->event_time ? (is_string($invitation->event_time) ? $invitation->event_time : $invitation->event_time->format('H:i')) : '11:00' }} WIB - Selesai
+                                Pukul {{ $invitation->event_time ? (is_string($invitation->event_time) ? $invitation->event_time : $invitation->event_time->format('H:i')) : '11:00' }} - {{ !empty($invitation->event_end_time) ? $invitation->event_end_time . ' WIB' : 'Selesai' }}
                             </p>
                             <div class="pt-2 space-y-1">
                                 <p class="font-bold text-[#3D2B1F] text-sm sm:text-base">{{ $venueName }}</p>
@@ -15074,10 +15109,10 @@
 
                         <div class="space-y-2 text-xs sm:text-sm text-[#5C4535] font-champagne-body">
                             <p class="font-semibold text-sm sm:text-base text-[#3D2B1F]">
-                                {{ $invitation->akad_date ? $invitation->akad_date->translatedFormat('l, d F Y') : $eventDate->translatedFormat('l, d F Y') }}
+                                {{ $akadDate->translatedFormat('l, d F Y') }}
                             </p>
                             <p class="text-xs sm:text-sm text-[#7A5C43]">
-                                Pukul {{ $invitation->akad_time ? (is_string($invitation->akad_time) ? $invitation->akad_time : $invitation->akad_time->format('H:i')) : '08:00' }} WIB - Selesai
+                                Pukul {{ $invitation->akad_time ? (is_string($invitation->akad_time) ? $invitation->akad_time : $invitation->akad_time->format('H:i')) : '08:00' }} - {{ !empty($invitation->akad_end_time) ? $invitation->akad_end_time . ' WIB' : 'Selesai' }}
                             </p>
                             <div class="pt-2 space-y-1">
                                 <p class="font-bold text-[#3D2B1F] text-sm sm:text-base">{{ $akadVenue }}</p>
@@ -15087,35 +15122,6 @@
 
                         <div class="pt-2">
                             <a href="{{ $akadMapsUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-2.5 rounded-full bg-[#A3704C] hover:bg-[#8B5E3C] text-white font-medium text-xs tracking-wider uppercase shadow-md transition active:scale-95 cursor-pointer font-champagne-body">
-                                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                                <span>Maps Lokasi Acara</span>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Card 3: Makan Malam / Ramah Tamah (Matching Reference Image 9 Third Card) -->
-                    <div class="rounded-3xl bg-white/95 backdrop-blur-md border border-[#E8DCCF] p-6 sm:p-8 shadow-xl relative text-center space-y-4 reveal-item anim-fade-up delay-2">
-                        <div class="space-y-1">
-                            <span class="text-[10px] uppercase tracking-widest text-[#A3704C] font-champagne-title font-semibold">Dinner &amp; Gathering</span>
-                            <h4 class="text-2xl sm:text-3xl font-champagne-heading font-normal text-[#3D2B1F]">Ramah Tamah &amp; Makan Malam</h4>
-                            <div class="w-16 h-[1px] bg-[#A3704C]/40 mx-auto mt-2"></div>
-                        </div>
-
-                        <div class="space-y-2 text-xs sm:text-sm text-[#5C4535] font-champagne-body">
-                            <p class="font-semibold text-sm sm:text-base text-[#3D2B1F]">
-                                {{ $eventDate->translatedFormat('l, d F Y') }}
-                            </p>
-                            <p class="text-xs sm:text-sm text-[#7A5C43]">
-                                Pukul 18:30 WIB - 21:00 WIB
-                            </p>
-                            <div class="pt-2 space-y-1">
-                                <p class="font-bold text-[#3D2B1F] text-sm sm:text-base">{{ $venueName }}</p>
-                                <p class="text-xs text-[#7A5C43] max-w-xs mx-auto leading-relaxed">Dining Hall &amp; Garden Terrace, {{ $venueAddress }}</p>
-                            </div>
-                        </div>
-
-                        <div class="pt-2">
-                            <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-8 py-2.5 rounded-full bg-[#A3704C] hover:bg-[#8B5E3C] text-white font-medium text-xs tracking-wider uppercase shadow-md transition active:scale-95 cursor-pointer font-champagne-body">
                                 <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 <span>Maps Lokasi Acara</span>
                             </a>
@@ -15391,40 +15397,6 @@
                         <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text={{ urlencode('Akad Nikah - ' . $groomNickname . ' & ' . $brideNickname) }}&dates={{ $eventDate->format('Ymd') }}T052500Z/{{ $eventDate->format('Ymd') }}T080000Z&details={{ urlencode('Akad Nikah ' . $groomName . ' & ' . $brideName) }}&location={{ urlencode($invitation->akad_venue ?? 'Hotel Transit FM3') }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white/90 hover:bg-white text-[#5C3D28] border border-[#5C3D28]/30 text-xs font-garden-serif font-bold uppercase tracking-wider rounded-full shadow-xs transition active:scale-95 cursor-pointer">
                             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11zM7 11h5v5H7z"/></svg>
                             <span>Google Calendar</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Divider Line -->
-                <div class="w-48 h-[1px] bg-[#5C3D28]/15 mx-auto"></div>
-
-                <!-- EVENT 3: NGUNDUH MANTU / LIVE STREAMING IF AVAILABLE -->
-                <div class="space-y-3.5 text-center reveal-item anim-garden-slide">
-                    <h3 class="font-garden-serif text-2xl sm:text-3xl text-[#3D2B1F] font-semibold">
-                        Ngunduh Mantu
-                    </h3>
-
-                    <p class="font-garden-serif text-xs sm:text-sm text-[#3D2B1F] font-medium">
-                        Minggu, 30 Agustus 2026
-                    </p>
-                    <p class="font-garden-body text-xs text-[#785D48]">
-                        08:00 – 20:00 WIB
-                    </p>
-
-                    <div class="space-y-1 text-xs sm:text-sm text-[#785D48] font-garden-body max-w-md mx-auto pt-1">
-                        <p class="font-bold text-[#3D2B1F] font-garden-serif">
-                            Rumah Mempelai Pria
-                        </p>
-                        <p class="leading-relaxed px-4 text-xs text-[#785D48]">
-                            Kediaman Mempelai Pria, Tangerang
-                        </p>
-                    </div>
-
-                    <!-- Button: LIHAT LOKASI -->
-                    <div class="pt-3">
-                        <a href="{{ $invitation->maps_url ?? 'https://maps.google.com' }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-2.5 bg-[#6B442A] hover:bg-[#523725] text-white text-xs font-garden-serif font-bold uppercase tracking-widest rounded-full shadow-md transition active:scale-95 cursor-pointer">
-                            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-                            <span>Lihat Lokasi</span>
                         </a>
                     </div>
                 </div>
@@ -17418,21 +17390,20 @@
                     *Klik foto thumbnail untuk mengganti foto utama atau klik foto utama untuk memperbesar tampilan
                 </p>
 
-                <!-- Dedicated Bottom Decorative Area (Houses Standing on Top, 2 Horizontal Ribbons Glued Together Below, Mepet 2-2nya) -->
-                <div class="relative w-full -mx-6 sm:-mx-10 pt-28 sm:pt-36 pointer-events-none">
-                    <!-- Left Traditional Batak House (Resting on Top of Ribbons) -->
-                    <div class="absolute -left-4 sm:-left-6 bottom-[28px] sm:bottom-[34px] w-28 sm:w-36 pointer-events-none z-0 opacity-90 drop-shadow-lg">
-                        <img src="/images/themes/sahala-pattern/rumah-adat-gold.png" alt="" class="w-full h-auto object-contain">
+                <!-- Dedicated Bottom Decorative Area (Houses Standing Cleanly Left & Right Above Full-Width Ribbon) -->
+                <div class="relative w-[calc(100%+3rem)] sm:w-[calc(100%+5rem)] -mx-6 sm:-mx-10 pt-4 pointer-events-none">
+                    <!-- Left & Right Traditional Batak Houses -->
+                    <div class="w-full flex items-end justify-between px-3 sm:px-5 -mb-1 relative z-0">
+                        <div class="w-24 sm:w-32 opacity-90 drop-shadow-lg">
+                            <img src="/images/themes/sahala-pattern/rumah-adat-gold.png" alt="" class="w-full h-auto object-contain">
+                        </div>
+                        <div class="w-24 sm:w-32 opacity-90 scale-x-[-1] drop-shadow-lg">
+                            <img src="/images/themes/sahala-pattern/rumah-adat-gold.png" alt="" class="w-full h-auto object-contain">
+                        </div>
                     </div>
 
-                    <!-- Right Traditional Batak House (Flipped, Resting on Top of Ribbons) -->
-                    <div class="absolute -right-4 sm:-right-6 bottom-[28px] sm:bottom-[34px] w-28 sm:w-36 pointer-events-none z-0 opacity-90 scale-x-[-1] drop-shadow-lg">
-                        <img src="/images/themes/sahala-pattern/rumah-adat-gold.png" alt="" class="w-full h-auto object-contain">
-                    </div>
-
-                    <!-- 2 Horizontal Batik Ribbons Mepet 2-2nya di Bawah (Zero Gap) -->
-                    <div class="w-full relative z-10 flex flex-col leading-none">
-                        <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto block object-cover">
+                    <!-- Full-Width Bottom Ethnic Ribbon -->
+                    <div class="w-full relative z-10 leading-none">
                         <img src="/images/themes/sahala-pattern/border-horizontal.png" alt="" class="w-full h-auto block object-cover">
                     </div>
                 </div>
@@ -19146,9 +19117,21 @@
                         </p>
                     </div>
 
-                    <!-- Sleek Realistic ATM Debit Cards matching Reference -->
+                    @php
+                        $t13Bank1Name = !empty($invitation->gift_bank_name) ? strtoupper($invitation->gift_bank_name) : 'BCA';
+                        $t13Bank1Num = !empty($invitation->gift_account_number) ? $invitation->gift_account_number : '8420194821';
+                        $t13Bank1Holder = !empty($invitation->gift_account_holder) ? $invitation->gift_account_holder : 'DION YUNUS';
+
+                        $t13AllAccounts = $giftAccounts ?? ($invitation->giftAccounts ?? collect());
+                        $t13SecondAccount = $t13AllAccounts->first(function ($acc) use ($t13Bank1Num) {
+                            return !empty($acc->account_number) && $acc->account_number !== $t13Bank1Num;
+                        });
+                        $t13ShowDemoSecond = !isset($invitation->id) && !$t13SecondAccount;
+                    @endphp
+
+                    <!-- Sleek Realistic ATM Debit Cards (Editable from Step 5) -->
                     <div class="space-y-4 max-w-md mx-auto pt-1">
-                        <!-- Card 1: BCA (Dion Yunus) -->
+                        <!-- Card 1: Rekening #1 -->
                         <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#23272F] via-[#1A1D24] to-[#111317] text-white border border-slate-700/60 shadow-[0_12px_28px_rgba(0,0,0,0.35)] relative overflow-hidden space-y-4 text-left reveal-item anim-fade-up">
                             <div class="absolute top-0 right-0 -mr-12 -mt-12 w-44 h-44 rounded-full bg-white/5 pointer-events-none"></div>
 
@@ -19162,13 +19145,13 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
                                     </svg>
                                 </div>
-                                <span class="font-bold text-sm tracking-widest text-white/90">BCA</span>
+                                <span class="font-bold text-sm tracking-widest text-white/90">{{ $t13Bank1Name }}</span>
                             </div>
 
                             <div class="space-y-0.5 pt-1">
                                 <p class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Card Number</p>
                                 <p class="font-mono text-base sm:text-lg font-bold tracking-[0.18em] text-white">
-                                    {{ $invitation->gift_account_number ?? '8801 2345 6789' }}
+                                    {{ $t13Bank1Num }}
                                 </p>
                             </div>
 
@@ -19176,11 +19159,11 @@
                                 <div>
                                     <p class="text-[8px] uppercase tracking-widest text-slate-400">Cardholder Name</p>
                                     <p class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-slate-200 uppercase">
-                                        {{ $invitation->gift_account_holder ?? 'DION YUNUS' }}
+                                        {{ $t13Bank1Holder }}
                                     </p>
                                 </div>
                                 <button type="button"
-                                        onclick="copyToClipboard('{{ $invitation->gift_account_number ?? '880123456789' }}', 'Nomor rekening BCA berhasil disalin!')"
+                                        onclick="copyToClipboard('{{ $t13Bank1Num }}', 'Nomor rekening {{ $t13Bank1Name }} berhasil disalin!')"
                                         class="px-3.5 py-1.5 rounded-lg bg-[#D94B26] hover:bg-[#b83b1a] text-white text-[10px] font-bold tracking-wider uppercase shadow-md transition-all active:scale-95 flex items-center gap-1 cursor-pointer">
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                     <span>SALIN</span>
@@ -19188,7 +19171,13 @@
                             </div>
                         </div>
 
-                        <!-- Card 2: Mandiri (Dea Febriana) -->
+                        <!-- Card 2: Rekening #2 (from giftAccounts or demo fallback) -->
+                        @if($t13SecondAccount || $t13ShowDemoSecond)
+                        @php
+                            $t13Bank2Name = $t13SecondAccount ? strtoupper($t13SecondAccount->bank_name) : 'MANDIRI';
+                            $t13Bank2Num = $t13SecondAccount ? $t13SecondAccount->account_number : '1370 0192 8374';
+                            $t13Bank2Holder = $t13SecondAccount ? $t13SecondAccount->account_holder : 'DEA FEBRIANA';
+                        @endphp
                         <div class="rounded-2xl p-5 sm:p-6 bg-gradient-to-br from-[#23272F] via-[#1A1D24] to-[#111317] text-white border border-slate-700/60 shadow-[0_12px_28px_rgba(0,0,0,0.35)] relative overflow-hidden space-y-4 text-left reveal-item anim-fade-up delay-1">
                             <div class="absolute top-0 right-0 -mr-12 -mt-12 w-44 h-44 rounded-full bg-white/5 pointer-events-none"></div>
 
@@ -19202,13 +19191,13 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
                                     </svg>
                                 </div>
-                                <span class="font-bold text-sm tracking-widest text-white/90">MANDIRI</span>
+                                <span class="font-bold text-sm tracking-widest text-white/90">{{ $t13Bank2Name }}</span>
                             </div>
 
                             <div class="space-y-0.5 pt-1">
                                 <p class="text-[9px] uppercase tracking-wider text-slate-400 font-medium">Card Number</p>
                                 <p class="font-mono text-base sm:text-lg font-bold tracking-[0.18em] text-white">
-                                    1370 0192 8374
+                                    {{ $t13Bank2Num }}
                                 </p>
                             </div>
 
@@ -19216,17 +19205,18 @@
                                 <div>
                                     <p class="text-[8px] uppercase tracking-widest text-slate-400">Cardholder Name</p>
                                     <p class="font-mono text-xs sm:text-sm font-semibold tracking-wider text-slate-200 uppercase">
-                                        DEA FEBRIANA
+                                        {{ $t13Bank2Holder }}
                                     </p>
                                 </div>
                                 <button type="button"
-                                        onclick="copyToClipboard('137001928374', 'Nomor rekening Mandiri berhasil disalin!')"
+                                        onclick="copyToClipboard('{{ preg_replace('/\s+/', '', $t13Bank2Num) }}', 'Nomor rekening {{ $t13Bank2Name }} berhasil disalin!')"
                                         class="px-3.5 py-1.5 rounded-lg bg-[#D94B26] hover:bg-[#b83b1a] text-white text-[10px] font-bold tracking-wider uppercase shadow-md transition-all active:scale-95 flex items-center gap-1 cursor-pointer">
                                     <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
                                     <span>SALIN</span>
                                 </button>
                             </div>
                         </div>
+                        @endif
                     </div>
 
                     <!-- Physical Gift Address Card if available -->
@@ -19242,12 +19232,21 @@
                         <p class="text-xs font-semibold text-slate-700">
                             Penerima: {{ $invitation->gift_recipient_name ?? ($groomNickname . ' & ' . $brideNickname) }} ({{ $invitation->gift_phone ?? '081234567890' }})
                         </p>
-                        <button type="button"
-                                onclick="copyToClipboard('{{ addslashes($invitation->gift_address) }}', 'Alamat pengiriman berhasil disalin!')"
-                                class="inline-flex items-center justify-center gap-1.5 w-full py-2 px-4 rounded-full bg-[#D94B26] hover:bg-[#b83b1a] text-white text-xs font-bold tracking-wider uppercase shadow-xs transition-all hover:scale-[1.01] active:scale-95 cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-                            <span>Salin Alamat</span>
-                        </button>
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <button type="button"
+                                    onclick="copyToClipboard('{{ addslashes($invitation->gift_address) }}', 'Alamat pengiriman berhasil disalin!')"
+                                    class="inline-flex items-center justify-center gap-1.5 flex-1 py-2 px-4 rounded-full bg-[#D94B26] hover:bg-[#b83b1a] text-white text-xs font-bold tracking-wider uppercase shadow-xs transition-all hover:scale-[1.01] active:scale-95 cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>Salin Alamat</span>
+                            </button>
+                            @if(!empty($invitation->gift_maps_url))
+                            <a href="{{ $invitation->gift_maps_url }}" target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full border border-[#D94B26] text-[#D94B26] hover:bg-[#D94B26] hover:text-white text-xs font-bold tracking-wider uppercase shadow-xs transition-all">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                                <span>Maps</span>
+                            </a>
+                            @endif
+                        </div>
                     </div>
                     @endif
 
@@ -19924,6 +19923,32 @@
                         </button>
                     </div>
                     @endforelse
+
+                    @if(!empty($invitation->gift_address))
+                    <div class="rounded-2xl bg-white/95 backdrop-blur-md border border-[#E8DCCF] p-5 shadow-lg text-left space-y-2.5 reveal-item anim-fade-up font-champagne-body">
+                        <div class="flex items-center gap-2 text-[#A3704C]">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                            <span class="font-bold text-xs sm:text-sm uppercase tracking-wider">Kirim Hadiah Fisik</span>
+                        </div>
+                        <p class="text-xs text-[#5C4535] leading-relaxed">
+                            {{ $invitation->gift_address }}
+                        </p>
+                        <p class="text-xs font-semibold text-[#3D2B1F]">
+                            Penerima: {{ $invitation->gift_recipient_name ?? ($groomNickname . ' & ' . $brideNickname) }}{{ !empty($invitation->gift_phone) ? ' (' . $invitation->gift_phone . ')' : '' }}
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-2 pt-1">
+                            <button type="button" onclick="copyToClipboard('{{ addslashes($invitation->gift_address) }}', 'Alamat pengiriman berhasil disalin!')" class="flex-1 px-4 py-2 rounded-xl bg-[#A3704C] text-white hover:bg-[#8B5E3C] text-xs font-semibold flex items-center justify-center gap-1.5 transition active:scale-95 shadow-md cursor-pointer">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                                <span>Salin Alamat</span>
+                            </button>
+                            @if(!empty($invitation->gift_maps_url))
+                            <a href="{{ $invitation->gift_maps_url }}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl border border-[#A3704C] text-[#A3704C] hover:bg-[#A3704C] hover:text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+                                <span>Maps</span>
+                            </a>
+                            @endif
+                        </div>
+                    </div>
+                    @endif
                 </div>
             </div>
             @elseif($currentThemeId == 7 || $isLilacBlooms)
@@ -23093,11 +23118,10 @@
 
                 if (difference <= 0) {
                     const zeros = "00";
-                    ['countdown-days', 'countdown-hours', 'countdown-minutes', 'countdown-seconds', 'hero-cd-days', 'hero-cd-hours', 'hero-cd-mins', 'hero-cd-secs', 'hero-cd-days-t20', 'hero-cd-hours-t20', 'hero-cd-mins-t20', 'hero-cd-secs-t20'].forEach(id => {
-                        const el = document.getElementById(id);
-                        if (el) el.innerText = zeros;
+                    ['countdown-days', 'countdown-hours', 'countdown-minutes', 'countdown-seconds', 'hero-cd-days', 'hero-cd-hours', 'hero-cd-mins', 'hero-cd-secs', 'hero-cd-days-t20', 'hero-cd-hours-t20', 'hero-cd-mins-t20', 'hero-cd-secs-t20', 'days-3', 'hours-3', 'minutes-3', 'seconds-3'].forEach(id => {
+                        document.querySelectorAll(`[id="${id}"]`).forEach(el => el.innerText = zeros);
                     });
-                    document.querySelectorAll('.cd-val-days, .cd-val-hours, .cd-val-mins, .cd-val-secs, .countdown-days, .countdown-hours, .countdown-minutes, .countdown-seconds, [data-cd-days], [data-cd-hours], [data-cd-minutes], [data-cd-seconds]').forEach(el => el.innerText = zeros);
+                    document.querySelectorAll('.cd-val-days, .cd-val-hours, .cd-val-mins, .cd-val-secs, .countdown-days, .countdown-hours, .countdown-minutes, .countdown-seconds, [data-cd-days], [data-cd-hours], [data-cd-minutes], [data-cd-seconds], [data-countdown="days"], [data-countdown="hours"], [data-countdown="minutes"], [data-countdown="seconds"]').forEach(el => el.innerText = zeros);
                     return;
                 }
 
@@ -23106,44 +23130,15 @@
                 const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
                 const seconds = Math.floor((difference % (1000 * 60)) / 1000);
 
-                const elDays = document.getElementById('countdown-days');
-                const elHours = document.getElementById('countdown-hours');
-                const elMinutes = document.getElementById('countdown-minutes');
-                const elSeconds = document.getElementById('countdown-seconds');
-
                 const valDays = days < 10 ? '0' + days : days;
                 const valHours = hours < 10 ? '0' + hours : hours;
                 const valMins = minutes < 10 ? '0' + minutes : minutes;
                 const valSecs = seconds < 10 ? '0' + seconds : seconds;
 
-                if (elDays) elDays.innerText = valDays;
-                if (elHours) elHours.innerText = valHours;
-                if (elMinutes) elMinutes.innerText = valMins;
-                if (elSeconds) elSeconds.innerText = valSecs;
-
-                const hDays = document.getElementById('hero-cd-days');
-                const hHours = document.getElementById('hero-cd-hours');
-                const hMins = document.getElementById('hero-cd-mins');
-                const hSecs = document.getElementById('hero-cd-secs');
-
-                if (hDays) hDays.innerText = valDays;
-                if (hHours) hHours.innerText = valHours;
-                if (hMins) hMins.innerText = valMins;
-                if (hSecs) hSecs.innerText = valSecs;
-
-                const t20Days = document.getElementById('hero-cd-days-t20');
-                const t20Hours = document.getElementById('hero-cd-hours-t20');
-                const t20Mins = document.getElementById('hero-cd-mins-t20');
-                const t20Secs = document.getElementById('hero-cd-secs-t20');
-                if (t20Days) t20Days.innerText = valDays;
-                if (t20Hours) t20Hours.innerText = valHours;
-                if (t20Mins) t20Mins.innerText = valMins;
-                if (t20Secs) t20Secs.innerText = valSecs;
-
-                document.querySelectorAll('.cd-val-days, .countdown-days, [data-cd-days]').forEach(el => el.innerText = valDays);
-                document.querySelectorAll('.cd-val-hours, .countdown-hours, [data-cd-hours]').forEach(el => el.innerText = valHours);
-                document.querySelectorAll('.cd-val-mins, .countdown-minutes, [data-cd-minutes]').forEach(el => el.innerText = valMins);
-                document.querySelectorAll('.cd-val-secs, .countdown-seconds, [data-cd-seconds]').forEach(el => el.innerText = valSecs);
+                document.querySelectorAll('[id="countdown-days"], [id="hero-cd-days"], [id="hero-cd-days-t20"], [id="days-3"], .cd-val-days, .countdown-days, [data-cd-days], [data-countdown="days"]').forEach(el => el.innerText = valDays);
+                document.querySelectorAll('[id="countdown-hours"], [id="hero-cd-hours"], [id="hero-cd-hours-t20"], [id="hours-3"], .cd-val-hours, .countdown-hours, [data-cd-hours], [data-countdown="hours"]').forEach(el => el.innerText = valHours);
+                document.querySelectorAll('[id="countdown-minutes"], [id="hero-cd-mins"], [id="hero-cd-mins-t20"], [id="minutes-3"], .cd-val-mins, .countdown-minutes, [data-cd-minutes], [data-countdown="minutes"]').forEach(el => el.innerText = valMins);
+                document.querySelectorAll('[id="countdown-seconds"], [id="hero-cd-secs"], [id="hero-cd-secs-t20"], [id="seconds-3"], .cd-val-secs, .countdown-seconds, [data-cd-seconds], [data-countdown="seconds"]').forEach(el => el.innerText = valSecs);
             }
 
             update();
@@ -23154,6 +23149,33 @@
         function initRevealAnimations() {
             if (revealObserver) return;
 
+            // Auto-attach scroll-reveal to content elements across sections that don't already have reveal-item
+            const mainContent = document.getElementById('invitation-main-content');
+            if (mainContent) {
+                mainContent.querySelectorAll('section:not(#section-hero)').forEach(section => {
+                    const candidates = section.querySelectorAll(
+                        'h1, h2, h3, h4, h5, p, form, a.inline-flex, button[type="submit"], button[onclick], .grid > div, .space-y-4 > div, .space-y-6 > div, img'
+                    );
+                    let staggerIdx = 0;
+                    candidates.forEach(el => {
+                        if (
+                            el.classList.contains('reveal-item') ||
+                            el.classList.contains('hidden') ||
+                            el.closest('template, nav, #lightbox-modal, .hidden, .pointer-events-none') ||
+                            el.classList.contains('pointer-events-none') ||
+                            el.offsetParent === null
+                        ) {
+                            return;
+                        }
+                        el.classList.add('reveal-item', 'anim-fade-up');
+                        if (!el.style.animationDelay) {
+                            el.style.animationDelay = Math.min(staggerIdx * 45, 240) + 'ms';
+                        }
+                        staggerIdx++;
+                    });
+                });
+            }
+
             if (!('IntersectionObserver' in window)) {
                 document.querySelectorAll('.reveal-item').forEach(el => el.classList.add('revealed'));
                 return;
@@ -23161,8 +23183,8 @@
 
             const observerOptions = {
                 root: null,
-                rootMargin: '0px 0px -40px 0px',
-                threshold: 0.04
+                rootMargin: '0px 0px -30px 0px',
+                threshold: 0.02
             };
 
             revealObserver = new IntersectionObserver((entries, observer) => {

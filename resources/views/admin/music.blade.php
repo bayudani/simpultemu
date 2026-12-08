@@ -24,8 +24,6 @@
         </div>
     </div>
 
-    <!-- Navigation Bar -->
-    @include('partials.admin-nav')
 
     <!-- Flash Notification Messages -->
     @if(session('success'))

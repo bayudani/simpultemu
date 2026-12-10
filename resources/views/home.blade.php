@@ -6,14 +6,17 @@
 
 @section('content')
     <style>
-        @media (min-width: 768px) {
+        @media (min-width: 1024px) {
             #beranda-stage {
                 height: calc(100vh + 320px);
             }
             #beranda {
                 position: sticky;
                 top: 0;
-                height: 100vh;
+                min-height: 100vh;
+                height: auto;
+                padding-top: 5rem;
+                padding-bottom: 8.5rem;
             }
             #tema-pilihan-stage {
                 height: calc(100vh + 900px);
@@ -61,17 +64,17 @@
         }
         @media (min-width: 768px) {
             .hero-main-heading {
-                font-size: 48px !important;
+                font-size: 42px !important;
             }
         }
         @media (min-width: 1024px) {
             .hero-main-heading {
-                font-size: 52px !important;
+                font-size: 46px !important;
             }
         }
         @media (min-width: 1280px) {
             .hero-main-heading {
-                font-size: 58px !important;
+                font-size: 56px !important;
             }
         }
         @media (min-width: 1536px) {
@@ -147,8 +150,10 @@
         @media (max-width: 767px) {
             #hero-parallax-bg {
                 background-size: cover !important;
-                background-position: 56% center !important;
+                background-position: 38% center !important;
             }
+        }
+        @media (max-width: 1023px) {
             #featured-themes-marquee {
                 -webkit-overflow-scrolling: touch;
                 overscroll-behavior-x: contain;
@@ -161,8 +166,8 @@
                 display: none;
             }
             #featured-themes-track {
-                padding-left: calc(50% - 92px) !important;
-                padding-right: calc(50% - 92px) !important;
+                padding-left: calc(50% - 98px) !important;
+                padding-right: calc(50% - 98px) !important;
             }
             .featured-theme-card {
                 scroll-snap-align: center;
@@ -175,7 +180,7 @@
         <!-- Hero Section - Landscape Couple & Smartphone Mockup -->
         <section
             id="beranda"
-            class="relative overflow-hidden pt-16 pb-14 sm:pt-20 sm:pb-20 md:pt-20 md:pb-24 lg:pt-20 lg:pb-28 xl:pt-24 xl:pb-32 min-h-[480px] sm:min-h-[540px] lg:min-h-[600px] xl:min-h-[640px] flex items-center w-full"
+            class="relative overflow-hidden pt-24 pb-14 sm:pt-28 sm:pb-20 md:pt-28 md:pb-24 lg:pt-20 lg:pb-28 xl:pt-20 xl:pb-32 min-h-[480px] sm:min-h-[540px] lg:min-h-screen flex items-center w-full"
             style="background-color: #0F172A;"
         >
         <!-- Foto Latar Banner (Full Pengantin Terlihat Jelas di Atas Navy + Parallax Scroll) -->
@@ -193,10 +198,11 @@
             aria-hidden="true"
         ></div>
 
-        <div class="relative z-20 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative z-20 w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="px-3.5 sm:px-5">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 xl:gap-8 items-center">
                 <!-- Left Column: Slogan, Typewriter, Description, CTAs (Naik & Memudar Saat Scroll) -->
-                <div id="hero-parallax-text" class="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-3.5 z-10 lg:pr-2 xl:pr-4 lg:-mt-4" style="will-change: transform, opacity;">
+                <div id="hero-parallax-text" class="lg:col-span-7 text-center lg:text-left space-y-3 sm:space-y-3.5 z-10 lg:pr-2 xl:pr-4" style="will-change: transform, opacity;">
                     <!-- Main Heading: Solusi Undangan Digital Modern & Praktis Untuk Hari Pernikahanmu (3 Baris) -->
                     <h1 class="hero-main-heading reveal-init reveal-up delay-250 text-white font-heading font-bold text-[32px] sm:text-[40px] md:text-[50px] lg:text-[52px] xl:text-[58px] 2xl:text-[64px]" style="font-family: 'Outfit', var(--font-heading); line-height: 1.06; letter-spacing: -0.025em;">
                         <span class="block">Undangan Digital</span>
@@ -320,7 +326,7 @@
                                 src="{{ asset('images/hero-3d-phones.png') }}?v=20261128_01"
                                 alt="Model 3D Undangan Digital SimpulTemu"
                                 class="hero-phone-img w-full h-auto mx-auto object-contain drop-shadow-[0_20px_35px_rgba(0,0,0,0.6)] select-none"
-                                style="max-height: clamp(300px, 48vh, 430px);"
+                                style="max-height: clamp(260px, 44vh, 420px);"
                                 loading="eager"
                             />
 
@@ -340,6 +346,7 @@
                     </div>
                 </div>
             </div>
+            </div>
         </div>
 
         <!-- Multi-Layer Sweeping Wave Divider (Persis Referensi: Melengkung Naik ke Kanan Membingkai HP) -->
@@ -358,7 +365,7 @@
 
     <!-- Featured Themes Scroll Stage (Pin di Tengah Layar & Geser Horizontal 5 Kartu ke Kanan Saat Scroll) -->
     <div id="tema-pilihan-stage" class="relative w-full" style="background-color: #F2FBFF;">
-    <section id="tema-pilihan" class="relative pt-14 sm:pt-16 pb-10 sm:pb-12 border-b border-slate-200 overflow-hidden w-full" style="background-color: #F2FBFF;">
+    <section id="tema-pilihan" class="relative pt-14 sm:pt-16 lg:pt-16 pb-8 sm:pb-10 lg:pb-8 border-b border-slate-200 overflow-hidden w-full" style="background-color: #F2FBFF;">
         <div
             class="absolute inset-x-0 top-0 h-14 z-0 pointer-events-none"
             style="background: linear-gradient(to bottom, #F2FBFF 0%, rgba(242, 251, 255, 0) 100%);"
@@ -366,25 +373,26 @@
         ></div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center mb-5 sm:mb-7 space-y-2">
+            <div class="text-center mb-3 sm:mb-4 space-y-1.5 sm:space-y-2">
                 <span class="reveal-init reveal-down delay-100 inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[#DBF6FF] text-[#0284C7] border border-[#BAEAF8]">
                     Koleksi Desain Pernikahan
                 </span>
-                <h2 class="reveal-init reveal-up delay-250 font-heading text-3xl sm:text-4xl md:text-5xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
+                <h2 class="reveal-init reveal-up delay-250 font-heading text-3xl sm:text-4xl xl:text-5xl font-bold" style="color: #162E54; font-family: 'Outfit', var(--font-heading); letter-spacing: -0.025em;">
                     Koleksi Tema <span class="text-[#FF2E3A]">Pilihan</span>
                 </h2>
-                <p class="reveal-init reveal-up delay-400 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto font-normal">
+                <p class="reveal-init reveal-up delay-400 text-sm sm:text-base lg:text-lg text-slate-600 max-w-2xl mx-auto font-normal">
                     Dibuat dengan desain menarik, pilihan warna yang serasi, dan tampilan yang nyaman dilihat untuk momen spesial Anda.
                 </p>
             </div>
 
             <!-- Horizontal Scroll Track (Kartu Tema Coverflow - Tengah Lebih Besar & Halus Saat Scroll) -->
-            <div id="featured-themes-marquee" class="relative overflow-x-auto md:overflow-hidden py-6 sm:py-8 -mx-2 sm:mx-0">
-                <!-- Soft Left & Right Fade Edges -->
+            <div class="relative -mx-2 sm:mx-0">
+                <!-- Soft Left & Right Fade Edges (Di luar area scroll agar tidak ikut bergeser ke tengah layar) -->
                 <div class="hidden sm:block absolute inset-y-0 left-0 w-10 sm:w-16 z-30 pointer-events-none" style="background: linear-gradient(to right, #F2FBFF, transparent);"></div>
                 <div class="hidden sm:block absolute inset-y-0 right-0 w-10 sm:w-16 z-30 pointer-events-none" style="background: linear-gradient(to left, #F2FBFF, transparent);"></div>
 
-                <div id="featured-themes-track" class="flex items-center will-change-transform px-2 md:px-0" style="gap: 0.85rem; width: max-content;">
+                <div id="featured-themes-marquee" class="relative overflow-x-auto lg:overflow-hidden py-3 sm:py-4">
+                    <div id="featured-themes-track" class="flex items-center will-change-transform px-2 lg:px-0" style="gap: 0.85rem; width: max-content;">
                     @foreach($themes->take(10) as $theme)
                         @php
                             $isPremium = !empty($theme['is_premium']) || ($theme['tier'] ?? '') === 'premium';
@@ -443,9 +451,10 @@
                         </div>
                     @endforeach
                 </div>
+                </div>
             </div>
 
-            <div class="mt-7 sm:mt-8 text-center">
+            <div class="mt-4 sm:mt-5 text-center">
                 <a
                     href="{{ route('themes.index') }}"
                     class="reveal-init reveal-scale delay-200 inline-block px-8 py-3 rounded-full text-sm sm:text-base text-white font-semibold bg-[#FF2E3A] hover:bg-[#E01E2A] shadow-[0_4px_14px_rgba(255,46,58,0.25)] hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-300 cursor-pointer"
@@ -665,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function() {
     const updateCardScales = function(currentTrackX) {
         if (cachedMarqueeWidth <= 0) return;
 
-        const isMobile = window.innerWidth < 768;
+        const isMobile = window.innerWidth < 1024;
         const viewportCenter = isMobile
             ? (marquee.scrollLeft + (cachedMarqueeWidth / 2))
             : ((cachedMarqueeWidth / 2) - currentTrackX);
@@ -689,7 +698,7 @@ document.addEventListener('DOMContentLoaded', function() {
 
     let ticking = false;
     const updateHorizontalSlide = function() {
-        if (window.innerWidth < 768 || cachedStageRange <= 40) {
+        if (window.innerWidth < 1024 || cachedStageRange <= 40 || cards.length === 0) {
             track.style.transform = 'translate3d(0, 0, 0)';
             ticking = false;
             return;
@@ -699,10 +708,11 @@ document.addEventListener('DOMContentLoaded', function() {
         const scrolledInside = -stageRect.top;
         const progress = Math.min(1, Math.max(0, scrolledInside / cachedStageRange));
 
-        // Mulai dari posisi kartu ke-8 di kanan (deretan tergeser ke kiri), lalu saat scroll turun bergeser ke kanan hingga kartu ke-1 tampil penuh di kiri
-        const maxShift = Math.max(260, cachedTrackWidth - cachedMarqueeWidth);
-        const startX = -maxShift;
-        const endX = Math.max(0, (cachedMarqueeWidth - cachedTrackWidth) / 2);
+        // Mulai dari kartu terakhir di tengah, lalu saat scroll turun bergeser hingga kartu pertama berada di tengah
+        const firstCenter = cachedCardCenters[0] || 0;
+        const lastCenter = cachedCardCenters[cards.length - 1] || firstCenter;
+        const startX = (cachedMarqueeWidth / 2) - lastCenter;
+        const endX = (cachedMarqueeWidth / 2) - firstCenter;
         const currentX = startX + ((endX - startX) * progress);
 
         track.style.transform = `translate3d(${currentX.toFixed(2)}px, 0, 0)`;
@@ -711,7 +721,7 @@ document.addEventListener('DOMContentLoaded', function() {
     };
 
     window.addEventListener('scroll', function() {
-        if (window.innerWidth < 768) return;
+        if (window.innerWidth < 1024) return;
         if (!ticking) {
             ticking = true;
             requestAnimationFrame(updateHorizontalSlide);
@@ -732,14 +742,17 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('resize', function() {
         measureLayout();
         updateHorizontalSlide();
-        if (window.innerWidth < 768) {
+        if (window.innerWidth < 1024) {
             updateCardScales(0);
         }
     }, { passive: true });
 
     measureLayout();
     updateHorizontalSlide();
-    if (window.innerWidth < 768) {
+    if (window.innerWidth < 1024 && cards.length > 0) {
+        const middleIndex = Math.floor(cards.length / 2);
+        const targetCenter = cachedCardCenters[middleIndex] || 0;
+        marquee.scrollLeft = Math.max(0, targetCenter - (cachedMarqueeWidth / 2));
         updateCardScales(0);
     }
 });
@@ -794,9 +807,9 @@ document.addEventListener('DOMContentLoaded', function() {
         if (stageRange > 40) {
             const progress = Math.min(1, Math.max(0, scrollY / stageRange));
             const bgShiftY = progress * 24;
-            const textShiftY = -(progress * 115);
-            const phonesShiftY = -(progress * 95);
-            const contentOpacity = Math.max(0, 1 - (progress * 1.12));
+            const textShiftY = -(progress * 65);
+            const phonesShiftY = -(progress * 55);
+            const contentOpacity = Math.max(0, 1 - (progress * 1.45));
 
             heroBg.style.transform = `translate3d(0, ${bgShiftY}px, 0)`;
 

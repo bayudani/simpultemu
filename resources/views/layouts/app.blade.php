@@ -100,6 +100,24 @@
             color: #FFFFFF !important;
             background-color: rgba(255, 255, 255, 0.12) !important;
         }
+        /* Smooth roll-down animation for mobile burger menu */
+        .mobile-menu {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transform: translateY(-8px);
+            transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.25s ease,
+                        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .mobile-menu.hidden {
+            display: none;
+        }
+        .mobile-menu.is-open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            transform: translateY(0);
+        }
     </style>
 </head>
 <body class="antialiased bg-[#F8FAFC] text-slate-800 font-sans selection:bg-[#DBF6FF] selection:text-[#FF2E3A] min-h-screen flex flex-col justify-between">
@@ -163,25 +181,29 @@
                 </div>
             </div>
         </nav>
-        <div class="mobile-menu hidden md:hidden mt-2 max-w-7xl mx-auto pointer-events-auto bg-white/95 backdrop-blur-2xl border border-slate-200/80 shadow-[0_12px_36px_rgba(0,0,0,0.12)] rounded-2xl p-3 sm:p-4 space-y-2 transition-all duration-300">
-            <div class="space-y-1">
-                <a href="{{ route('home') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
-                <a href="{{ route('themes.index') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('themes.*') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Katalog Tema</a>
-                <a href="{{ route('pricing') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('pricing') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Harga</a>
-                <a href="{{ route('how-it-works') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('how-it-works') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Cara Kerja</a>
-                <a href="{{ route('faq') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('faq') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">FAQ</a>
-            </div>
-            <div class="pt-3 mt-2 border-t border-slate-100 space-y-2">
-                @auth
-                    <a href="{{ route('dashboard') }}" class="block text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] transition-all duration-300 shadow-[0_4px_14px_rgba(255,46,58,0.25)]">Dashboard</a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="block w-full text-center px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#FF2E3A] hover:bg-slate-50 transition-all duration-300 cursor-pointer">Logout</button>
-                    </form>
-                @else
-                    <a href="{{ route('login') }}" class="block text-center px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all duration-300">Login</a>
-                    <a href="{{ route('register') }}" class="block text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] transition-all duration-300 shadow-[0_4px_14px_rgba(255,46,58,0.25)]">Daftar Sekarang</a>
-                @endauth
+        <div class="mobile-menu hidden md:hidden mt-2 max-w-7xl mx-auto pointer-events-auto">
+            <div class="overflow-hidden rounded-2xl shadow-[0_12px_36px_rgba(0,0,0,0.12)]">
+                <div class="bg-white/95 backdrop-blur-2xl border border-slate-200/80 rounded-2xl p-3 sm:p-4 space-y-2">
+                    <div class="space-y-1">
+                        <a href="{{ route('home') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('home') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Beranda</a>
+                        <a href="{{ route('themes.index') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('themes.*') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Katalog Tema</a>
+                        <a href="{{ route('pricing') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('pricing') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Harga</a>
+                        <a href="{{ route('how-it-works') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('how-it-works') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">Cara Kerja</a>
+                        <a href="{{ route('faq') }}" class="block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('faq') ? 'bg-[#FF2E3A]/10 text-[#FF2E3A] font-semibold' : 'text-slate-700 hover:bg-slate-50' }}">FAQ</a>
+                    </div>
+                    <div class="pt-3 mt-2 border-t border-slate-100 space-y-2">
+                        @auth
+                            <a href="{{ route('dashboard') }}" class="block text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] transition-all duration-300 shadow-[0_4px_14px_rgba(255,46,58,0.25)]">Dashboard</a>
+                            <form method="POST" action="{{ route('logout') }}">
+                                @csrf
+                                <button type="submit" class="block w-full text-center px-3 py-2 rounded-xl text-sm font-medium text-slate-600 hover:text-[#FF2E3A] hover:bg-slate-50 transition-all duration-300 cursor-pointer">Logout</button>
+                            </form>
+                        @else
+                            <a href="{{ route('login') }}" class="block text-center px-3 py-2 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50 transition-all duration-300">Login</a>
+                            <a href="{{ route('register') }}" class="block text-center px-4 py-2.5 rounded-full text-sm font-semibold text-white bg-[#FF2E3A] hover:bg-[#E01E2A] transition-all duration-300 shadow-[0_4px_14px_rgba(255,46,58,0.25)]">Daftar Sekarang</a>
+                        @endauth
+                    </div>
+                </div>
             </div>
         </div>
     </header>
@@ -301,10 +323,35 @@
         const hamburgerIcon = document.querySelector('.hamburger-icon');
         const closeIcon = document.querySelector('.close-icon');
 
+        let mobileMenuCloseTimer = null;
         menuBtn?.addEventListener('click', function() {
-            mobileMenu?.classList.toggle('hidden');
-            hamburgerIcon?.classList.toggle('hidden');
-            closeIcon?.classList.toggle('hidden');
+            if (!mobileMenu) return;
+            const isOpening = mobileMenu.classList.contains('hidden') || !mobileMenu.classList.contains('is-open');
+
+            if (mobileMenuCloseTimer) {
+                clearTimeout(mobileMenuCloseTimer);
+                mobileMenuCloseTimer = null;
+            }
+
+            if (isOpening) {
+                mobileMenu.classList.remove('hidden');
+                requestAnimationFrame(function() {
+                    requestAnimationFrame(function() {
+                        mobileMenu.classList.add('is-open');
+                    });
+                });
+                hamburgerIcon?.classList.add('hidden');
+                closeIcon?.classList.remove('hidden');
+            } else {
+                mobileMenu.classList.remove('is-open');
+                hamburgerIcon?.classList.remove('hidden');
+                closeIcon?.classList.add('hidden');
+                mobileMenuCloseTimer = setTimeout(function() {
+                    if (!mobileMenu.classList.contains('is-open')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                }, 320);
+            }
         });
 
         // Navbar transparan di awal (Beranda, Katalog Tema, Harga, Cara Kerja, FAQ), berubah menjadi kapsul putih saat di-scroll

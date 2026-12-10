@@ -371,6 +371,7 @@ function switchFloatingAuthTab(tab, event) {
         const hamburgerIcon = document.querySelector('.hamburger-icon');
         const closeIcon = document.querySelector('.close-icon');
         if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.remove('is-open');
             mobileMenu.classList.add('hidden');
             if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
             if (closeIcon) closeIcon.classList.add('hidden');
